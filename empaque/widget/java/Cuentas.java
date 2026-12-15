@@ -24,9 +24,12 @@ final class Cuentas {
     private static final String[] MN = {"ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"};
     private static final List<String> SIN_DECIMALES = Arrays.asList("COP", "CLP", "PYG", "CRC");
 
-    String mes, balance, ingresos, egresos, deuda, inversiones, actualizado;
+    String mes, dia, acumulado, hoyIng, hoyEgr, acumIng, acumEgr, balance, deuda, inversiones, actualizado;
     boolean negativo;
     int anotaciones;
+    Calendar hoy;
+    /** Día del mes → {ingresos, egresos} en la moneda de la vista. */
+    final Map<Integer, double[]> dias = new HashMap<>();
 
     private JSONObject base;
     private String vista;
@@ -41,8 +44,19 @@ final class Cuentas {
         Calendar hoy = Calendar.getInstance();
         String esteMes = new SimpleDateFormat("yyyy-MM", Locale.US).format(hoy.getTime());
         boolean mismoMes = esteMes.equals(base.optString("month"));
-        double ing = mismoMes ? base.optDouble("i", 0) : 0;
-        double egr = mismoMes ? base.optDouble("g", 0) : 0;
+        k.hoy = hoy;
+        JSONObject dd = mismoMes ? base.optJSONObject("dias") : null;
+        if (dd != null) {
+            java.util.Iterator<String> it = dd.keys();
+            while (it.hasNext()) {
+                String key = it.next();
+                JSONArray x = dd.optJSONArray(key);
+                try {
+                    if (x != null) k.dias.put(Integer.parseInt(key), new double[] {x.optDouble(0, 0), x.optDouble(1, 0)});
+                } catch (NumberFormatException ignored) {
+                }
+            }
+        }
 
         Map<Long, double[]> deudas = new HashMap<>();   // saldo en su moneda
         Map<Long, String> monedaDeuda = new HashMap<>();
@@ -75,11 +89,20 @@ final class Cuentas {
             String tipo = p.optString("k");
             double a = p.optDouble("amount", 0);
             switch (tipo) {
-                case "tx":
-                    if (!p.optString("date").startsWith(esteMes)) break;
-                    if ("ingreso".equals(p.optString("type"))) ing += k.conv(a, p.optString("cur"));
-                    else egr += k.conv(a, p.optString("cur"));
+                case "tx": {
+                    String f = p.optString("date");
+                    if (!f.startsWith(esteMes) || f.length() < 10) break;
+                    int dia;
+                    try {
+                        dia = Integer.parseInt(f.substring(8, 10));
+                    } catch (NumberFormatException e) {
+                        break;
+                    }
+                    double[] x = k.dias.get(dia);
+                    if (x == null) k.dias.put(dia, x = new double[2]);
+                    x["ingreso".equals(p.optString("type")) ? 0 : 1] += k.conv(a, p.optString("cur"));
                     break;
+                }
                 case "pago": {
                     Long id = buscar(p, nombreDeuda);
                     if (id != null) deudas.get(id)[0] = Math.max(0, deudas.get(id)[0] - a);
@@ -104,12 +127,27 @@ final class Cuentas {
         for (Map.Entry<Long, double[]> e : deudas.entrySet()) totalDeuda += k.conv(e.getValue()[0], monedaDeuda.get(e.getKey()));
         for (Map.Entry<Long, double[]> e : inv.entrySet()) totalInv += k.conv(e.getValue()[0], monedaInv.get(e.getKey()));
 
-        double bal = ing - egr;
-        k.negativo = bal < 0;
-        k.mes = MESES[hoy.get(Calendar.MONTH)] + " " + hoy.get(Calendar.YEAR);
-        k.balance = k.fmt(bal);
-        k.ingresos = k.fmt(ing);
-        k.egresos = k.fmt(egr);
+        int dHoy = hoy.get(Calendar.DAY_OF_MONTH);
+        double hi = 0, hg = 0, ai = 0, ag = 0;
+        for (Map.Entry<Integer, double[]> e : k.dias.entrySet()) {
+            if (e.getKey() > dHoy) continue;
+            ai += e.getValue()[0];
+            ag += e.getValue()[1];
+            if (e.getKey() == dHoy) {
+                hi = e.getValue()[0];
+                hg = e.getValue()[1];
+            }
+        }
+        String mesCorto = MN[hoy.get(Calendar.MONTH)];
+        k.mes = mayuscula(MESES[hoy.get(Calendar.MONTH)]) + " " + hoy.get(Calendar.YEAR);
+        k.dia = dHoy + " DE " + mesCorto.toUpperCase(Locale.ROOT);
+        k.acumulado = "Del 1 al " + dHoy + " de " + mesCorto;
+        k.hoyIng = "+" + k.fmt(hi);
+        k.hoyEgr = "−" + k.fmt(hg);
+        k.acumIng = "+" + k.fmt(ai);
+        k.acumEgr = "−" + k.fmt(ag);
+        k.negativo = ai - ag < 0;
+        k.balance = k.fmt(ai - ag);
         k.deuda = k.fmt(totalDeuda);
         k.inversiones = k.fmt(totalInv);
         Calendar at = Calendar.getInstance();
@@ -117,6 +155,16 @@ final class Cuentas {
         k.actualizado = at.get(Calendar.DAY_OF_MONTH) + " " + MN[at.get(Calendar.MONTH)] + ", "
                 + String.format(Locale.US, "%02d:%02d", at.get(Calendar.HOUR_OF_DAY), at.get(Calendar.MINUTE));
         return k;
+    }
+
+    static String mayuscula(String s) {
+        return s.isEmpty() ? s : s.substring(0, 1).toUpperCase(Locale.ROOT) + s.substring(1);
+    }
+
+    /** Título del mes actual, para cuando no hay cifras. */
+    static String mesActual() {
+        Calendar hoy = Calendar.getInstance();
+        return mayuscula(MESES[hoy.get(Calendar.MONTH)]) + " " + hoy.get(Calendar.YEAR);
     }
 
     /** La deuda o inversión a la que se refiere una anotación: por id, o por nombre. */

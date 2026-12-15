@@ -5,11 +5,14 @@ import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
 import android.content.Context;
 import android.content.Intent;
+import android.os.Bundle;
 import android.view.View;
 import android.widget.RemoteViews;
+import java.util.Calendar;
+import org.json.JSONArray;
 import org.json.JSONObject;
 
-/** Widget de pantalla de inicio: resumen del mes y botones para anotar. */
+/** Widget de pantalla de inicio: el mes como en el calendario de la app, el día de hoy y botones para anotar. */
 public class MisFinanzasWidget extends AppWidgetProvider {
 
     @Override
@@ -17,27 +20,52 @@ public class MisFinanzasWidget extends AppWidgetProvider {
         actualizar(c, m, ids);
     }
 
+    @Override
+    public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m, int id, Bundle opciones) {
+        actualizar(c, m, new int[] {id});
+    }
+
     static void actualizar(Context c, AppWidgetManager m, int[] ids) {
         JSONObject cfg = WidgetDatos.config(c);
-        org.json.JSONArray pendientes = WidgetDatos.pendientes(c);
+        JSONArray pendientes = WidgetDatos.pendientes(c);
         Cuentas k = cfg.optBoolean("oculto", false) ? null : Cuentas.calcular(WidgetDatos.resumen(c), pendientes);
         boolean ver = k != null;
         int pend = pendientes.length();
+        Paleta p = Paleta.de(c, cfg.optString("pal", "niebla"), cfg.optString("mode", "auto"));
+        Calendar hoy = Calendar.getInstance();
+        float densidad = Math.min(c.getResources().getDisplayMetrics().density, 2.75f);
 
         for (int id : ids) {
             RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.wg_mis_finanzas);
+
+            // Colores de la paleta elegida en la app.
+            v.setInt(R.id.wg_fondo, "setColorFilter", p.card);
+            v.setInt(R.id.wg_linea, "setBackgroundColor", p.line);
+            for (int t : new int[] {R.id.wg_mes, R.id.wg_dia, R.id.wg_t_bal, R.id.wg_b_inv}) v.setTextColor(t, p.ink);
+            for (int t : new int[] {R.id.wg_marca, R.id.wg_t_hoy, R.id.wg_t_acum, R.id.wg_extra, R.id.wg_aviso, R.id.wg_estado})
+                v.setTextColor(t, p.mut);
+            for (int t : new int[] {R.id.wg_hoy_i, R.id.wg_acum_i, R.id.wg_b_ingreso}) v.setTextColor(t, p.in);
+            for (int t : new int[] {R.id.wg_hoy_e, R.id.wg_acum_e, R.id.wg_b_egreso}) v.setTextColor(t, p.out);
+            v.setTextColor(R.id.wg_b_deuda, p.gold);
+            int boton = p.oscura ? R.drawable.wg_boton_oscuro : R.drawable.wg_boton;
+            for (int t : new int[] {R.id.wg_b_ingreso, R.id.wg_b_egreso, R.id.wg_b_deuda, R.id.wg_b_inv})
+                v.setInt(t, "setBackgroundResource", boton);
+
+            v.setImageViewBitmap(R.id.wg_calendario, Calendario.dibujar(p, hoy, ver ? k.dias : null, densidad));
+            v.setTextViewText(R.id.wg_mes, ver ? k.mes : Cuentas.mesActual());
             v.setViewVisibility(R.id.wg_cifras, ver ? View.VISIBLE : View.GONE);
             v.setViewVisibility(R.id.wg_aviso, ver ? View.GONE : View.VISIBLE);
             if (ver) {
-                v.setTextViewText(R.id.wg_mes, k.mes);
+                v.setTextViewText(R.id.wg_dia, k.dia);
+                v.setTextViewText(R.id.wg_hoy_i, k.hoyIng);
+                v.setTextViewText(R.id.wg_hoy_e, k.hoyEgr);
+                v.setTextViewText(R.id.wg_t_acum, k.acumulado);
+                v.setTextViewText(R.id.wg_acum_i, k.acumIng);
+                v.setTextViewText(R.id.wg_acum_e, k.acumEgr);
                 v.setTextViewText(R.id.wg_balance, k.balance);
-                v.setTextColor(R.id.wg_balance, c.getColor(k.negativo ? R.color.wg_egreso : R.color.wg_tinta));
-                v.setTextViewText(R.id.wg_ingresos, "Ingresos " + k.ingresos);
-                v.setTextViewText(R.id.wg_egresos, "Egresos " + k.egresos);
-                v.setTextViewText(R.id.wg_deuda, "Deuda " + k.deuda);
-                v.setTextViewText(R.id.wg_inv, "Inversiones " + k.inversiones);
+                v.setTextColor(R.id.wg_balance, k.negativo ? p.out : p.in);
+                v.setTextViewText(R.id.wg_extra, "Deuda " + k.deuda + "  ·  Inversiones " + k.inversiones);
             } else {
-                v.setTextViewText(R.id.wg_mes, "");
                 v.setTextViewText(R.id.wg_aviso, cfg.length() == 0
                         ? "Abre Mis finanzas una vez para enlazar el widget."
                         : "Cifras ocultas. Lo que anotes se guarda al abrir la app.");
@@ -53,10 +81,10 @@ public class MisFinanzasWidget extends AppWidgetProvider {
 
             Intent abrir = new Intent(c, MainActivity.class);
             abrir.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            v.setOnClickPendingIntent(R.id.wg_cabecera,
-                    PendingIntent.getActivity(c, 0, abrir, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
-            v.setOnClickPendingIntent(R.id.wg_cifras,
-                    PendingIntent.getActivity(c, 5, abrir, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
+            PendingIntent app = PendingIntent.getActivity(c, 0, abrir, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+            v.setOnClickPendingIntent(R.id.wg_cabecera, app);
+            v.setOnClickPendingIntent(R.id.wg_calendario, app);
+            v.setOnClickPendingIntent(R.id.wg_cifras, app);
             v.setOnClickPendingIntent(R.id.wg_b_ingreso, anotar(c, "ingreso", 1));
             v.setOnClickPendingIntent(R.id.wg_b_egreso, anotar(c, "gasto", 2));
             v.setOnClickPendingIntent(R.id.wg_b_deuda, anotar(c, "deuda", 3));

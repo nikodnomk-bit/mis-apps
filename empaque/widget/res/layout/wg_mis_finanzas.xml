@@ -1,178 +1,225 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/wg_raiz"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@drawable/wg_fondo"
-    android:orientation="vertical"
-    android:padding="14dp">
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/wg_fondo"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitXY"
+        android:src="@drawable/wg_fondo" />
 
     <LinearLayout
-        android:id="@+id/wg_cabecera"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="14dp">
 
-        <TextView
-            android:layout_width="0dp"
+        <LinearLayout
+            android:id="@+id/wg_cabecera"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/wg_mes"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:maxLines="1"
+                android:textSize="19sp"
+                android:fontFamily="serif"
+                android:textColor="@color/wg_tinta" />
+            <TextView
+                android:id="@+id/wg_marca"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/wg_titulo"
+                android:maxLines="1"
+                android:textSize="11sp"
+                android:textColor="@color/wg_suave" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/wg_calendario"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="4dp"
             android:layout_weight="1"
-            android:fontFamily="serif"
-            android:maxLines="1"
-            android:text="@string/wg_titulo"
-            android:textColor="@color/wg_tinta"
-            android:textSize="15sp" />
+            android:scaleType="fitCenter" />
 
-        <TextView
-            android:id="@+id/wg_mes"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:maxLines="1"
-            android:textColor="@color/wg_suave"
-            android:textSize="12sp" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/wg_cifras"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:orientation="vertical">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/wg_balance_mes"
-            android:textColor="@color/wg_suave"
-            android:textSize="11sp" />
-
-        <TextView
-            android:id="@+id/wg_balance"
+        <LinearLayout
+            android:id="@+id/wg_cifras"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:fontFamily="serif"
-            android:maxLines="1"
-            android:text="—"
-            android:textColor="@color/wg_tinta"
-            android:textSize="26sp" />
+            android:orientation="vertical">
 
+            <FrameLayout
+                android:id="@+id/wg_linea"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="6dp"
+                android:background="@color/wg_linea" />
+            <TextView
+                android:id="@+id/wg_dia"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:textSize="15sp"
+                android:fontFamily="serif"
+                android:letterSpacing="0.06"
+                android:textColor="@color/wg_tinta" />
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:orientation="horizontal">
-
             <TextView
-                android:id="@+id/wg_ingresos"
+                android:id="@+id/wg_t_hoy"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:ellipsize="end"
+                android:text="Este día"
                 android:maxLines="1"
-                android:textColor="@color/wg_ingreso"
-                android:textSize="12sp" />
-
+                android:textSize="12sp"
+                android:textColor="@color/wg_suave" />
             <TextView
-                android:id="@+id/wg_egresos"
-                android:layout_width="0dp"
+                android:id="@+id/wg_hoy_i"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:ellipsize="end"
-                android:gravity="end"
                 android:maxLines="1"
-                android:textColor="@color/wg_egreso"
-                android:textSize="12sp" />
+                android:textSize="12sp"
+                android:textColor="@color/wg_ingreso" />
+            <TextView
+                android:id="@+id/wg_hoy_e"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:textSize="12sp"
+                android:layout_marginStart="10dp"
+                android:textColor="@color/wg_egreso" />
         </LinearLayout>
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:orientation="horizontal">
-
             <TextView
-                android:id="@+id/wg_deuda"
+                android:id="@+id/wg_t_acum"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:ellipsize="end"
                 android:maxLines="1"
-                android:textColor="@color/wg_oro"
-                android:textSize="12sp" />
-
+                android:textSize="12sp"
+                android:textColor="@color/wg_suave" />
             <TextView
-                android:id="@+id/wg_inv"
+                android:id="@+id/wg_acum_i"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:textSize="12sp"
+                android:textColor="@color/wg_ingreso" />
+            <TextView
+                android:id="@+id/wg_acum_e"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:textSize="12sp"
+                android:layout_marginStart="10dp"
+                android:textColor="@color/wg_egreso" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/wg_t_bal"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:ellipsize="end"
-                android:gravity="end"
+                android:text="Balance"
                 android:maxLines="1"
-                android:textColor="@color/wg_tinta"
-                android:textSize="12sp" />
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/wg_tinta" />
+            <TextView
+                android:id="@+id/wg_balance"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/wg_ingreso" />
+        </LinearLayout>
+            <TextView
+                android:id="@+id/wg_extra"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:textSize="11sp"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:textColor="@color/wg_suave" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/wg_aviso"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/wg_enlazar"
+            android:textColor="@color/wg_suave"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/wg_estado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:maxLines="1"
+            android:textColor="@color/wg_suave"
+            android:textSize="11sp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/wg_b_ingreso"
+                style="@style/WgBoton"
+                android:layout_marginEnd="3dp"
+                android:text="@string/wg_b_ingreso"
+                android:textColor="@color/wg_ingreso" />
+
+            <TextView
+                android:id="@+id/wg_b_egreso"
+                style="@style/WgBoton"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp"
+                android:text="@string/wg_b_egreso"
+                android:textColor="@color/wg_egreso" />
+
+            <TextView
+                android:id="@+id/wg_b_deuda"
+                style="@style/WgBoton"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp"
+                android:text="@string/wg_b_deuda"
+                android:textColor="@color/wg_oro" />
+
+            <TextView
+                android:id="@+id/wg_b_inv"
+                style="@style/WgBoton"
+                android:layout_marginStart="3dp"
+                android:text="@string/wg_b_inv"
+                android:textColor="@color/wg_tinta" />
         </LinearLayout>
     </LinearLayout>
-
-    <TextView
-        android:id="@+id/wg_aviso"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="@string/wg_enlazar"
-        android:textColor="@color/wg_suave"
-        android:textSize="13sp"
-        android:visibility="gone" />
-
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
-
-    <TextView
-        android:id="@+id/wg_estado"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:maxLines="1"
-        android:textColor="@color/wg_suave"
-        android:textSize="11sp"
-        android:visibility="gone" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:orientation="horizontal">
-
-        <TextView
-            android:id="@+id/wg_b_ingreso"
-            style="@style/WgBoton"
-            android:layout_marginEnd="3dp"
-            android:text="@string/wg_b_ingreso"
-            android:textColor="@color/wg_ingreso" />
-
-        <TextView
-            android:id="@+id/wg_b_egreso"
-            style="@style/WgBoton"
-            android:layout_marginStart="3dp"
-            android:layout_marginEnd="3dp"
-            android:text="@string/wg_b_egreso"
-            android:textColor="@color/wg_egreso" />
-
-        <TextView
-            android:id="@+id/wg_b_deuda"
-            style="@style/WgBoton"
-            android:layout_marginStart="3dp"
-            android:layout_marginEnd="3dp"
-            android:text="@string/wg_b_deuda"
-            android:textColor="@color/wg_oro" />
-
-        <TextView
-            android:id="@+id/wg_b_inv"
-            style="@style/WgBoton"
-            android:layout_marginStart="3dp"
-            android:text="@string/wg_b_inv"
-            android:textColor="@color/wg_tinta" />
-    </LinearLayout>
-</LinearLayout>
+</FrameLayout>
