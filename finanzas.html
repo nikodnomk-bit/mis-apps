@@ -152,7 +152,7 @@ const mkS=()=>({country:'CO',rates:{USD:1,COP:4000},view:'COP',tx:[],debts:[],in
 let S=mkS();
 let DEK=null,wq=Promise.resolve();
 const save=()=>{if(!KEY||!DEK)return;const snap=JSON.stringify(S),k=KEY,key=DEK;
-wq=wq.then(async()=>{try{const o=await aesEnc(key,enc.encode(snap));localStorage.setItem(k,JSON.stringify({v:2,iv:o.iv,ct:o.ct}))}catch(e){}})};
+wq=wq.then(async()=>{try{const o=await aesEnc(key,enc.encode(snap));localStorage.setItem(k,JSON.stringify({v:2,iv:o.iv,ct:o.ct}))}catch(e){}});wgSync()};
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -229,7 +229,7 @@ function updInv(id){const v=num('u-'+id);if(isNaN(v)||v<0){ui.err='Escribe un va
 S.inv.find(x=>x.id===id).value=v;save();render()}
 
 function head(){const L=LOC(),segs=[...new Set([L,'USD'])];
-return '<header><h1>Mis finanzas</h1><div class="ctl"><div class="seg">'+segs.map(c=>'<button class="'+(S.view===c?'on':'')+'" onclick="setView(\''+c+'\')">'+c+'</button>').join('')+'</div>'+(L!=='USD'?'<label class="rate">1 USD = <input type="number" step="any" value="'+(Math.round((S.rates[L]||0)*100)/100)+'" onchange="setRate(this.value)" aria-label="Tasa de cambio: '+L+' por dólar"> '+L+'</label>':'')+'<button class="btn ghost" onclick="fetchRate(true)">Actualizar tasa</button></div><div class="lbl" style="width:100%">'+rateNote()+'</div></header>'+recBanner()+(ui.err?'<p class="err">'+ui.err+'</p>':'')}
+return '<header><h1>Mis finanzas</h1><div class="ctl"><div class="seg">'+segs.map(c=>'<button class="'+(S.view===c?'on':'')+'" onclick="setView(\''+c+'\')">'+c+'</button>').join('')+'</div>'+(L!=='USD'?'<label class="rate">1 USD = <input type="number" step="any" value="'+(Math.round((S.rates[L]||0)*100)/100)+'" onchange="setRate(this.value)" aria-label="Tasa de cambio: '+L+' por dólar"> '+L+'</label>':'')+'<button class="btn ghost" onclick="fetchRate(true)">Actualizar tasa</button></div><div class="lbl" style="width:100%">'+rateNote()+'</div></header>'+recBanner()+wgBanner()+(ui.err?'<p class="err">'+ui.err+'</p>':'')}
 
 const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 function nowT(){const t=new Date();return pad(t.getHours())+':'+pad(t.getMinutes())}
@@ -484,7 +484,7 @@ function vPais(){return '<h2>País</h2><div class="card"><select id="s-country" 
 (ui.cMsg?'<p class="lbl" style="margin:8px 0 0;color:var(--ink)">'+esc(ui.cMsg)+'</p>':'')+'</div>'}
 function vAj(){return '<h2>Paleta</h2><div class="card"><div class="pal">'+PAL.map(p=>'<button aria-pressed="'+(S.pal===p.id)+'" onclick="setPal(\''+p.id+'\')">'+p.c.map(c=>'<i style="background:'+c+'"></i>').join('')+'<span>'+p.n+'</span></button>').join('')+'</div></div>'+
 '<h2>Modo</h2><div class="card">'+segBtns(S.mode,[['auto','Automático'],['claro','Claro'],['oscuro','Oscuro']],'setMode')+'</div>'+
-'<h2>Transparencia</h2><div class="card">'+segBtns(S.glass,[['solido','Sólida'],['suave','Suave'],['cristal','Cristal']],'setGlass')+'<p class="lbl" style="margin:10px 0 0">Suave y Cristal vuelven translúcidos los recuadros y difuminan el fondo.</p></div>'+vPais()+vCuenta()}
+'<h2>Transparencia</h2><div class="card">'+segBtns(S.glass,[['solido','Sólida'],['suave','Suave'],['cristal','Cristal']],'setGlass')+'<p class="lbl" style="margin:10px 0 0">Suave y Cristal vuelven translúcidos los recuadros y difuminan el fondo.</p></div>'+vPais()+vWg()+vCuenta()}
 function render(){
 if(!KEY)return renderAuth();
 const T={resumen:vResumen,mov:vMov,deudas:vDeudas,inv:vInv,aj:vAj,mk:vMk},a=ui.anim;ui.anim=0;
@@ -537,7 +537,7 @@ try{const key=await dataKey(raw),r=localStorage.getItem(UK+id);let d=null,plain=
 if(r){const o=JSON.parse(r);if(o.v===2)d=JSON.parse(dec.decode(await aesDec(key,o)));else if(o&&Array.isArray(o.tx)){d=o;plain=true}}
 S=Object.assign(mkS(),fixOld(d)||{});DEK=key;ME=id;KEY=UK+id;if(plain||!r)save()}
 catch(e){KEY=null;DEK=null;try{sessionStorage.removeItem(SES)}catch(_){}return authErr('No se pudieron abrir los datos de esta cuenta (pueden estar dañados). Restaura una copia de seguridad.')}
-migrate();nav.style.display='';applyTheme();ui.anim=2;ui.tab='resumen';render();fetchRate(false);
+migrate();nav.style.display='';applyTheme();ui.anim=2;ui.tab='resumen';render();fetchRate(false);wgTraer();wgSync();
 setTimeout(()=>{if(!S.mk.at||Date.now()-S.mk.at>18e5)fetchMk(false)},1500)}
 async function openSession(id,raw){
 try{sessionStorage.setItem(SES,JSON.stringify({id:id,k:b64(raw)}))}catch(e){}
@@ -587,7 +587,7 @@ await openSession(id,raw)}
 function forgotAsk(){const n=$('#a-user').value.trim(),u=(reg().users||{})[uid(n)];
 if(!u)return authErr('No existe ese usuario en este dispositivo.');au.user=u.name;au.cf=true;au.err='';renderAuth()}
 function forgotDelete(){wipeUser(uid(au.user));au.cf=false;au.err='';au.msg='Cuenta borrada. Ya puedes crear una nueva.';au.user='';au.mode='';renderAuth()}
-function wipeUser(id){const R=reg();if(R.users)delete R.users[id];if(R.last===id)delete R.last;setReg(R);try{localStorage.removeItem(UK+id);sessionStorage.removeItem(SES)}catch(e){}}
+function wipeUser(id){wgLimpiar();const R=reg();if(R.users)delete R.users[id];if(R.last===id)delete R.last;setReg(R);try{localStorage.removeItem(UK+id);sessionStorage.removeItem(SES)}catch(e){}}
 
 function renderAuth(){
 nav.style.display='none';
@@ -678,6 +678,53 @@ async function delAccount(){
 const u=(reg().users||{})[ME];
 if(!u||!(await openAcct(u,$('#c-del').value))){note('del','La contraseña no es correcta.');return render()}
 wipeUser(ME);location.reload()}
+
+/* ===== Widget de Android: resumen en la pantalla de inicio y anotaciones rápidas ===== */
+const WG_DEF='resumen';
+const WG=(()=>{try{const C=window.Capacitor;return !!(C&&C.isNativePlatform&&C.isNativePlatform()&&C.getPlatform&&C.getPlatform()==='android'&&C.nativePromise)}catch(e){return false}})();
+const wgCall=(m,o)=>{try{return window.Capacitor.nativePromise('MisFinanzasWidget',m,o||{})}catch(e){return Promise.reject(e)}};
+let wgT=null;
+const wgVer=()=>(S.wg||WG_DEF)==='resumen';
+function wgSync(){if(!WG||!KEY)return;clearTimeout(wgT);wgT=setTimeout(()=>{try{
+const n=new Date(),m=n.getFullYear()+'-'+pad(n.getMonth()+1),i=sumM(m,'ingreso'),g=sumM(m,'gasto'),b=i-g,show=wgVer();
+const cfg={cur:LOC(),curs:usedCur(),cg:CG,ci:CI,ik:['Acciones','ETF','CDT','Fondo','Cripto','Otro'],oculto:!show};
+const res=show?{mes:MESES[n.getMonth()]+' '+n.getFullYear(),balance:fmt(b),neg:b<0,ingresos:fmt(i),egresos:fmt(g),
+deuda:fmt(S.debts.reduce((s,x)=>s+conv(balNow(x),x.cur),0)),inversiones:fmt(S.inv.reduce((s,x)=>s+conv(x.value,x.cur),0)),
+at:n.getDate()+' '+MN[n.getMonth()]+', '+pad(n.getHours())+':'+pad(n.getMinutes()),
+deudas:S.debts.filter(d=>balNow(d)>0).map(d=>({id:d.id,name:d.name})),inv:S.inv.map(x=>({id:x.id,name:x.name}))}:null;
+wgCall('sync',{config:JSON.stringify(cfg),resumen:res?JSON.stringify(res):''}).catch(()=>{})}catch(e){}},600)}
+function wgLimpiar(){if(WG)wgCall('sync',{config:'',resumen:''}).catch(()=>{})}
+const wgBuscar=(L,p)=>L.find(x=>x.id===p.ref)||(p.name?L.find(x=>String(x.name).trim().toLowerCase()===String(p.name).trim().toLowerCase()):null);
+const wgCur=c=>/^[A-Z]{3}$/.test(c||'')?c:LOC();
+// Devuelve false si no encontró la deuda o inversión a la que se refiere (queda en espera).
+function wgAplicar(p){const a=+p.amount,ok=a>0&&isFinite(a),date=/^\d{4}-\d\d-\d\d$/.test(p.date||'')?p.date:today;
+switch(p.k){
+case 'tx':if(ok&&(p.type==='ingreso'||p.type==='gasto')&&!S.tx.some(x=>x.id===p.id))S.tx.push({id:p.id,type:p.type,amount:a,cur:wgCur(p.cur),cat:String(p.cat||'Otros').slice(0,40),date:date,time:/^\d\d:\d\d$/.test(p.time||'')?p.time:'',note:String(p.note||'').trim().slice(0,80)});return true;
+case 'deuda':if(ok&&p.name&&!S.debts.some(x=>x.id===p.id))S.debts.push({id:p.id,name:String(p.name).slice(0,60),total:a,cur:wgCur(p.cur),rate:Math.max(0,+p.rate||0),rtype:p.rtype==='mensual'?'mensual':'anual',n:Math.max(0,Math.round(+p.n||0)),cuota:0,start:date,pays:[]});return true;
+case 'pago':{if(!ok)return true;const d=wgBuscar(S.debts,p);if(!d)return false;if(!d.pays.some(x=>x.wid===p.id))d.pays.push({date:date,amount:a,wid:p.id});return true}
+case 'inv':{const c=+p.cost;if(!p.name||!(c>=0)||S.inv.some(x=>x.id===p.id))return true;const v=(p.value==null||p.value==='')?c:+p.value;
+S.inv.push({id:p.id,name:String(p.name).slice(0,60),kind:String(p.kind||'Otro').slice(0,20),cost:c,value:v>=0?v:c,cur:wgCur(p.cur)});return true}
+case 'valor':{const v=+p.value;if(!(v>=0))return true;const x=wgBuscar(S.inv,p);if(!x)return false;x.value=v;return true}}
+return true}
+let wgBusy=false;
+async function wgTraer(){if(!WG||!KEY||!DEK||wgBusy)return;wgBusy=true;try{
+let r;try{r=await wgCall('pendientes')}catch(e){return}
+const L=(r&&r.items)||[],hechos=[],miss=[];
+L.forEach(p=>{if(!p||typeof p.id!=='number')return;(wgAplicar(p)?hechos:miss).push(p)});
+ui.wgMiss=miss;
+if(hechos.length){save();await wq;await wgCall('borrar',{ids:hechos.map(p=>p.id)}).catch(()=>{});
+ui.wgMsg=hechos.length===1?'Se guardó 1 anotación que hiciste en el widget.':'Se guardaron '+hechos.length+' anotaciones que hiciste en el widget.';
+setTimeout(()=>{ui.wgMsg='';bgRender()},8000)}
+if(hechos.length||miss.length)bgRender()}finally{wgBusy=false}}
+function wgDescartar(id){wgCall('borrar',{ids:[id]}).catch(()=>{});ui.wgMiss=(ui.wgMiss||[]).filter(p=>p.id!==id);render()}
+function wgBanner(){if(!WG||ui.tab!=='resumen')return '';let h=ui.wgMsg?'<div class="card"><div class="lbl" style="color:var(--ink)">'+esc(ui.wgMsg)+'</div></div>':'';
+(ui.wgMiss||[]).forEach(p=>{const pg=p.k==='pago';h+='<div class="card" style="border-color:var(--gold)"><div class="item" style="border:0;padding:0"><div><b>'+(pg?'Pago a “':'Valor de “')+esc(p.name||'')+'”</b><small>Lo anotaste en el widget, pero no hay '+(pg?'una deuda':'una inversión')+' con ese nombre. Queda en espera hasta que exista o lo descartes.</small></div><button class="btn ghost" onclick="wgDescartar('+Number(p.id)+')">Descartar</button></div></div>'});return h}
+function setWg(v){S.wg=v;save();render()}
+function vWg(){if(!WG)return '';const v=wgVer();
+return '<h2>Widget</h2><div class="card">'+segBtns(v?'resumen':'oculto',[['resumen','Mostrar cifras'],['oculto','Ocultar cifras']],'setWg')+
+'<p class="lbl" style="margin:10px 0 0">'+(v?'El widget muestra el balance del mes, la deuda y las inversiones. Para que pueda leerlas, esas cifras y los nombres de tus deudas e inversiones se guardan sin cifrar en este celular.':'El widget no muestra cifras ni nombres; solo sirve para anotar.')+
+' Lo que anotas desde el widget espera en el celular y se guarda en tus datos cifrados cuando abres la app.</p></div>'}
+if(WG)document.addEventListener('visibilitychange',()=>{if(!document.hidden){wgTraer();wgSync()}});
 
 /* ---- Arranque ---- */
 (async function(){let ses=null;try{ses=JSON.parse(sessionStorage.getItem(SES))}catch(e){}
