@@ -19,22 +19,23 @@ public class MisFinanzasWidget extends AppWidgetProvider {
 
     static void actualizar(Context c, AppWidgetManager m, int[] ids) {
         JSONObject cfg = WidgetDatos.config(c);
-        JSONObject res = WidgetDatos.resumen(c);
-        boolean ver = res != null && !cfg.optBoolean("oculto", false);
-        int pend = WidgetDatos.pendientes(c).length();
+        org.json.JSONArray pendientes = WidgetDatos.pendientes(c);
+        Cuentas k = cfg.optBoolean("oculto", false) ? null : Cuentas.calcular(WidgetDatos.resumen(c), pendientes);
+        boolean ver = k != null;
+        int pend = pendientes.length();
 
         for (int id : ids) {
             RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.wg_mis_finanzas);
             v.setViewVisibility(R.id.wg_cifras, ver ? View.VISIBLE : View.GONE);
             v.setViewVisibility(R.id.wg_aviso, ver ? View.GONE : View.VISIBLE);
             if (ver) {
-                v.setTextViewText(R.id.wg_mes, res.optString("mes"));
-                v.setTextViewText(R.id.wg_balance, res.optString("balance"));
-                v.setTextColor(R.id.wg_balance, c.getColor(res.optBoolean("neg") ? R.color.wg_egreso : R.color.wg_tinta));
-                v.setTextViewText(R.id.wg_ingresos, "Ingresos " + res.optString("ingresos"));
-                v.setTextViewText(R.id.wg_egresos, "Egresos " + res.optString("egresos"));
-                v.setTextViewText(R.id.wg_deuda, "Deuda " + res.optString("deuda"));
-                v.setTextViewText(R.id.wg_inv, "Inversiones " + res.optString("inversiones"));
+                v.setTextViewText(R.id.wg_mes, k.mes);
+                v.setTextViewText(R.id.wg_balance, k.balance);
+                v.setTextColor(R.id.wg_balance, c.getColor(k.negativo ? R.color.wg_egreso : R.color.wg_tinta));
+                v.setTextViewText(R.id.wg_ingresos, "Ingresos " + k.ingresos);
+                v.setTextViewText(R.id.wg_egresos, "Egresos " + k.egresos);
+                v.setTextViewText(R.id.wg_deuda, "Deuda " + k.deuda);
+                v.setTextViewText(R.id.wg_inv, "Inversiones " + k.inversiones);
             } else {
                 v.setTextViewText(R.id.wg_mes, "");
                 v.setTextViewText(R.id.wg_aviso, cfg.length() == 0
@@ -42,9 +43,11 @@ public class MisFinanzasWidget extends AppWidgetProvider {
                         : "Cifras ocultas. Lo que anotes se guarda al abrir la app.");
             }
             String estado;
-            if (pend == 1) estado = "1 anotación por guardar: abre la app";
-            else if (pend > 1) estado = pend + " anotaciones por guardar: abre la app";
-            else estado = ver ? "Actualizado " + res.optString("at") : "";
+            if (ver && pend == 1) estado = "Incluye 1 anotación del widget";
+            else if (ver && pend > 1) estado = "Incluye " + pend + " anotaciones del widget";
+            else if (pend == 1) estado = "1 anotación se guarda al abrir la app";
+            else if (pend > 1) estado = pend + " anotaciones se guardan al abrir la app";
+            else estado = ver ? "Actualizado " + k.actualizado : "";
             v.setTextViewText(R.id.wg_estado, estado);
             v.setViewVisibility(R.id.wg_estado, estado.isEmpty() ? View.GONE : View.VISIBLE);
 

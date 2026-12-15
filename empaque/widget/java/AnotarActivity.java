@@ -232,9 +232,9 @@ public class AnotarActivity extends AppCompatActivity {
             o.put("id", WidgetDatos.nuevoId(this));
             WidgetDatos.agregar(this, o);
             WidgetDatos.refrescar(this);
-            Toast.makeText(this, resumen + ". Se guarda al abrir Mis finanzas.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, resumen + ". Ya se ve en el widget.", Toast.LENGTH_SHORT).show();
             finish();
-        } catch (JSONException e) {
+        } catch (JSONException | RuntimeException e) {
             Toast.makeText(this, "No se pudo anotar. Inténtalo de nuevo.", Toast.LENGTH_LONG).show();
         }
     }

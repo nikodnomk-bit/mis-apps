@@ -30,11 +30,11 @@ final class WidgetDatos {
         }
     }
 
-    /** Resumen de cifras ya formateadas, o null si no hay. */
+    /** Cifras que manda la app (cifradas en el celular), o null si no hay. */
     static JSONObject resumen(Context c) {
-        String s = prefs(c).getString("resumen", "");
+        String s = Cifra.descifrar(prefs(c).getString("resumen", ""));
         try {
-            return s.isEmpty() ? null : new JSONObject(s);
+            return s == null ? null : new JSONObject(s);
         } catch (JSONException e) {
             return null;
         }
@@ -43,15 +43,16 @@ final class WidgetDatos {
     static void guardar(Context c, String config, String resumen) {
         SharedPreferences.Editor e = prefs(c).edit();
         if (config == null || config.isEmpty()) e.remove("config"); else e.putString("config", config);
-        if (resumen == null || resumen.isEmpty()) e.remove("resumen"); else e.putString("resumen", resumen);
+        String r = resumen == null || resumen.isEmpty() ? null : Cifra.cifrar(resumen);
+        if (r == null) e.remove("resumen"); else e.putString("resumen", r);
         e.commit();
     }
 
     /** Anotaciones hechas desde el widget que la app aún no ha guardado en los datos cifrados. */
     static synchronized JSONArray pendientes(Context c) {
-        String s = prefs(c).getString("pendientes", "[]");
+        String s = Cifra.descifrar(prefs(c).getString("pendientes", ""));
         try {
-            return new JSONArray(s);
+            return s == null ? new JSONArray() : new JSONArray(s);
         } catch (JSONException e) {
             return new JSONArray();
         }
@@ -60,7 +61,7 @@ final class WidgetDatos {
     static synchronized void agregar(Context c, JSONObject o) {
         JSONArray a = pendientes(c);
         a.put(o);
-        prefs(c).edit().putString("pendientes", a.toString()).commit();
+        escribirPendientes(c, a);
     }
 
     static synchronized void borrar(Context c, Set<Long> ids) {
@@ -69,7 +70,13 @@ final class WidgetDatos {
             JSONObject o = a.optJSONObject(i);
             if (o != null && !ids.contains(o.optLong("id"))) b.put(o);
         }
-        prefs(c).edit().putString("pendientes", b.toString()).commit();
+        escribirPendientes(c, b);
+    }
+
+    private static void escribirPendientes(Context c, JSONArray a) {
+        String s = Cifra.cifrar(a.toString());
+        if (s == null) throw new IllegalStateException("No se pudo cifrar lo anotado");
+        prefs(c).edit().putString("pendientes", s).commit();
     }
 
     /** Identificador único, en milisegundos como los de la app. */
