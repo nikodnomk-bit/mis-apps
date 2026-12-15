@@ -1,0 +1,7 @@
+{
+  "appId": "co.misfinanzas.app",
+  "appName": "Mis finanzas",
+  "webDir": "www",
+  "android": { "allowMixedContent": false },
+  "plugins": { "CapacitorHttp": { "enabled": true } }
+}
