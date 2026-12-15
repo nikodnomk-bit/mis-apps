@@ -686,12 +686,11 @@ const wgCall=(m,o)=>{try{return window.Capacitor.nativePromise('MisFinanzasWidge
 let wgT=null;
 const wgVer=()=>(S.wg||WG_DEF)==='resumen';
 function wgSync(){if(!WG||!KEY)return;clearTimeout(wgT);wgT=setTimeout(()=>{try{
-const n=new Date(),m=n.getFullYear()+'-'+pad(n.getMonth()+1),i=sumM(m,'ingreso'),g=sumM(m,'gasto'),b=i-g,show=wgVer();
+const n=new Date(),m=n.getFullYear()+'-'+pad(n.getMonth()+1),i=sumM(m,'ingreso'),g=sumM(m,'gasto'),show=wgVer();
 const cfg={cur:LOC(),curs:usedCur(),cg:CG,ci:CI,ik:['Acciones','ETF','CDT','Fondo','Cripto','Otro'],oculto:!show};
-const res=show?{mes:MESES[n.getMonth()]+' '+n.getFullYear(),balance:fmt(b),neg:b<0,ingresos:fmt(i),egresos:fmt(g),
-deuda:fmt(S.debts.reduce((s,x)=>s+conv(balNow(x),x.cur),0)),inversiones:fmt(S.inv.reduce((s,x)=>s+conv(x.value,x.cur),0)),
-at:n.getDate()+' '+MN[n.getMonth()]+', '+pad(n.getHours())+':'+pad(n.getMinutes()),
-deudas:S.debts.filter(d=>balNow(d)>0).map(d=>({id:d.id,name:d.name})),inv:S.inv.map(x=>({id:x.id,name:x.name}))}:null;
+const rt={};usedCur().forEach(c=>{const r=rateOf(c);if(r)rt[c]=r});
+const res=show?{month:m,loc:LCL(),view:S.view,rates:rt,i:i,g:g,at:Date.now(),
+deudas:S.debts.map(d=>({id:d.id,name:d.name,cur:d.cur,bal:balNow(d)})).filter(d=>d.bal>0),inv:S.inv.map(x=>({id:x.id,name:x.name,cur:x.cur,value:x.value}))}:null;
 wgCall('sync',{config:JSON.stringify(cfg),resumen:res?JSON.stringify(res):''}).catch(()=>{})}catch(e){}},600)}
 function wgLimpiar(){if(WG)wgCall('sync',{config:'',resumen:''}).catch(()=>{})}
 const wgBuscar=(L,p)=>L.find(x=>x.id===p.ref)||(p.name?L.find(x=>String(x.name).trim().toLowerCase()===String(p.name).trim().toLowerCase()):null);
@@ -722,8 +721,8 @@ function wgBanner(){if(!WG||ui.tab!=='resumen')return '';let h=ui.wgMsg?'<div cl
 function setWg(v){S.wg=v;save();render()}
 function vWg(){if(!WG)return '';const v=wgVer();
 return '<h2>Widget</h2><div class="card">'+segBtns(v?'resumen':'oculto',[['resumen','Mostrar cifras'],['oculto','Ocultar cifras']],'setWg')+
-'<p class="lbl" style="margin:10px 0 0">'+(v?'El widget muestra el balance del mes, la deuda y las inversiones. Para que pueda leerlas, esas cifras y los nombres de tus deudas e inversiones se guardan sin cifrar en este celular.':'El widget no muestra cifras ni nombres; solo sirve para anotar.')+
-' Lo que anotas desde el widget espera en el celular y se guarda en tus datos cifrados cuando abres la app.</p></div>'}
+'<p class="lbl" style="margin:10px 0 0">'+(v?'El widget muestra el balance del mes, la deuda y las inversiones, y cambia al instante cuando anotas desde él. Esas cifras y los nombres de tus deudas e inversiones se guardan cifrados con una llave del celular que solo esta app puede usar; quien tenga tu celular desbloqueado las verá en la pantalla de inicio.':'El widget no muestra cifras ni nombres; solo sirve para anotar.')+
+' Lo que anotas desde el widget queda cifrado en el celular y pasa a tus datos cuando abres la app.</p></div>'}
 if(WG)document.addEventListener('visibilitychange',()=>{if(!document.hidden){wgTraer();wgSync()}});
 
 /* ---- Arranque ---- */
