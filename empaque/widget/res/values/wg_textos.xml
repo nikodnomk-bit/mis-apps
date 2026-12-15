@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wg_titulo">◆  Mis finanzas</string>
+    <string name="wg_balance_mes">Balance del mes</string>
+    <string name="wg_enlazar">Abre Mis finanzas una vez para enlazar el widget.</string>
+    <string name="wg_descripcion">Tu balance del mes y botones para anotar ingresos, egresos, deudas e inversiones.</string>
+    <string name="wg_b_ingreso">+ Ingreso</string>
+    <string name="wg_b_egreso">− Egreso</string>
+    <string name="wg_b_deuda">Deuda</string>
+    <string name="wg_b_inv">Inversión</string>
+</resources>

@@ -36,6 +36,7 @@ jobs:
           node copiar.js
           npx cap add android
           npx cap sync android
+          node widget/instalar.js
       - name: Compilar APK
         working-directory: empaque/android
         run: ./gradlew assembleDebug --no-daemon

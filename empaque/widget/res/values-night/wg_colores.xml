@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="wg_fondo">#141B23</color>
+    <color name="wg_linea">#232D38</color>
+    <color name="wg_boton">#1E2832</color>
+    <color name="wg_tinta">#E6EBF0</color>
+    <color name="wg_suave">#8A97A8</color>
+    <color name="wg_ingreso">#5BB8A0</color>
+    <color name="wg_egreso">#DB7B6F</color>
+    <color name="wg_oro">#D0AE66</color>
+    <color name="wg_acento">#9DB9DA</color>
+</resources>
