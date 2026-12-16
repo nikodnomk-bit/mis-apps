@@ -1,0 +1,8 @@
+{
+  "appId": "co.misnoticias.app",
+  "appName": "Mis noticias",
+  "webDir": "www",
+  "backgroundColor": "#0A0B10",
+  "android": { "allowMixedContent": false },
+  "plugins": { "CapacitorHttp": { "enabled": true } }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "mis-noticias",
+  "productName": "Mis noticias",
+  "version": "1.0.0",
+  "description": "Mis noticias: noticias, reels y libros en un solo feed",
+  "author": "nikodnomk-bit",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "copiar": "node copiar.js",
+    "windows": "node copiar.js && electron-builder --win nsis portable --publish never",
+    "android": "node copiar.js && cap sync android"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "3.0.5",
+    "@capacitor/cli": "9.2.0",
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "@capacitor/android": "9.2.0",
+    "@capacitor/core": "9.2.0"
+  },
+  "build": {
+    "appId": "co.misnoticias.app",
+    "productName": "Mis noticias",
+    "icon": "assets/icono-windows.png",
+    "directories": {
+      "output": "salida"
+    },
+    "files": [
+      "electron/**",
+      "www/**",
+      "package.json"
+    ],
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Mis noticias",
+      "artifactName": "MisNoticias-${version}-instalador.${ext}"
+    },
+    "portable": {
+      "artifactName": "MisNoticias-${version}-portable.exe"
+    }
+  }
+}

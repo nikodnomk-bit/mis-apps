@@ -98,6 +98,25 @@ def imagen(item, crudo):
     return segura(m.group(1)) if m else ""
 
 
+# Para fuentes generales ("auto": true) el tema se deduce de la dirección de la nota.
+TEMA_URL = [
+    (r"/(deportes|futbol|deporte)/", "deportes"),
+    (r"/(economia|negocios|finanzas|mis-finanzas)/", "economia"),
+    (r"/(mundo|internacional|el-mundo)/", "mundo"),
+    (r"/(tecnologia|tecnosfera)/", "tecnologia"),
+    (r"/(cultura|entretenimiento|gente|libros|musica|cine)/", "cultura"),
+    (r"/(ciencia|salud|medio-ambiente|ambiente|vida|educacion)/", "ciencia"),
+    (r"/(loterias|loteria|horoscopo|confidenciales)/", None),
+]
+
+
+def tema_por_url(url, defecto):
+    for patron, tema in TEMA_URL:
+        if re.search(patron, url.lower()):
+            return tema
+    return defecto
+
+
 def leer_rss(f):
     """Devuelve la lista de noticias de una fuente RSS o Atom."""
     raiz = ET.fromstring(bajar(f["url"]))
@@ -123,9 +142,12 @@ def leer_rss(f):
             if src is not None and (src.text or "").strip():
                 fuente = limpiar(src.text)
             titulo = re.sub(r"\s+-\s+[^-]{2,60}$", "", titulo)   # quita " - Nombre del medio"
+        tema = tema_por_url(enlace, f["tema"]) if f.get("auto") else f["tema"]
+        if not tema:
+            continue
         salida.append({
             "t": titulo[:220], "u": enlace, "r": resumen, "i": imagen(it, crudo),
-            "f": fuente, "tema": f["tema"], "lang": f["idioma"], "reg": f["region"],
+            "f": fuente, "tema": tema, "lang": f["idioma"], "reg": f["region"],
             "d": (d or AHORA).strftime("%Y-%m-%dT%H:%M:%SZ"),
         })
     return salida
