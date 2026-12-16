@@ -38,6 +38,7 @@ jobs:
           node copiar.js
           npx cap add android
           npx cap sync android
+          node widget/instalar.js
       - name: Poner el ícono de la app
         run: npx capacitor-assets generate --android --iconBackgroundColor '#FF5A3C' --iconBackgroundColorDark '#8B5CFF' --splashBackgroundColor '#0A0B10' --splashBackgroundColorDark '#0A0B10'
       - name: Compilar APK

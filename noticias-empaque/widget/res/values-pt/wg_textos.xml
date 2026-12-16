@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wg_descripcion">As notícias mais relevantes do dia</string>
+    <string name="wg_vacio">Abra o Mis noticias para carregar as notícias do dia.</string>
+    <string name="wg_siguiente">Próxima notícia</string>
+</resources>

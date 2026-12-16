@@ -607,6 +607,32 @@ function togArr(k,v){const a=S[k];const i=a.indexOf(v);if(i>=0)a.splice(i,1);els
 function togSrc(f){togArr('offSrc',f)}
 function togLang(l){const a=S.nlangs;const i=a.indexOf(l);if(i>=0){if(a.length===1)return;a.splice(i,1)}else a.push(l);saveS();render()}
 
+
+/* ===== Widget de Android: las noticias más relevantes del día ===== */
+const STOPW=new Set('sobre entre tiene tienen desde hasta despues segun porque cuando donde durante contra mientras puede pueden otros otras todos todas parte nuevo nueva nuevos nuevas years their about after would there which these could under while where being first sera seran estan esta este estos estas fueron habia hacia ademas tambien antes luego mismo misma quien quienes cuales cuanto mucho mucha muchos muchas noticias ultima ultimo video becas convoca convocatoria acuicultura estudiantes millones dolares euros pesos'.split(' '));
+function normT(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+const TPRI={colombia:1.6,mundo:1.3,economia:1.1,ciencia:.7,tecnologia:.6,acuicultura:.4,cultura:.2,becas:0,actualidad:.8};
+const ENT=/\b(pelicula|peliculas|cine|estreno|taquilla|netflix|marvel|avengers|doomsday|dune|poscreditos|postcreditos|criticas|reviews|movie|film|actor|actriz|cantante|concierto|reality|farandula|celebridad|zodiacal|signo|horoscopo|telenovela|filme|serie de|trailer|box office)\b/;
+function topNews(max){if(!FEED)return[];const now=Date.now();
+ const base=FEED.noticias.filter(n=>S.nlangs.includes(n.lang)&&!S.off.includes(n.tema)&&!S.offSrc.includes(n.f)&&okUrl(n.u)&&n.tema!=='deportes');
+ let day=base.filter(n=>now-new Date(n.d)<24*36e5);if(day.length<8)day=base.slice(0,80);
+ const W=day.map(n=>new Set(normT(n.t).split(/[^a-z0-9ñ]+/).filter(w=>w.length>4&&!STOPW.has(w))));
+ const shared=(a,b)=>{let c=0;for(const w of a)if(b.has(w))c++;return c};
+ const sc=day.map((n,i)=>{const src=new Set([n.f]);let s=0;day.forEach((m,j)=>{if(j!==i&&!src.has(m.f)&&shared(W[i],W[j])>=2){s++;src.add(m.f)}});
+  const age=(now-new Date(n.d))/36e5;return Math.min(s,5)*2+(n.r?.5:0)+(n.reg==='nacional'?.8:0)+(n.lang===S.lang?.6:0)+Math.max(0,2-age/6)+(TPRI[n.tema]||0)*1.6-(ENT.test(normT(n.t))?6:0)});
+ const ord=day.map((n,i)=>i).sort((a,b)=>sc[b]-sc[a]);const out=[],per={};
+ for(const i of ord){const n=day[i];if((per[n.tema]||0)>=(n.tema==='colombia'||n.tema==='mundo'?2:1))continue;if(out.some(k=>shared(W[k],W[i])>=2))continue;out.push(i);per[n.tema]=(per[n.tema]||0)+1;if(out.length>=(max||5))break}
+ return out.map(i=>day[i])}
+const WG=(()=>{try{const C=window.Capacitor;return !!(C&&C.isNativePlatform&&C.isNativePlatform()&&C.getPlatform&&C.getPlatform()==='android'&&C.nativePromise)}catch(e){return false}})();
+function syncWidget(){if(!WG)return;clearTimeout(syncWidget.t);syncWidget.t=setTimeout(()=>{try{
+ const hm=d=>{try{return new Date(d).toLocaleTimeString(S.lang,{hour:'numeric',minute:'2-digit'})}catch(e){return ''}};
+ const items=topNews(5).map(n=>({t:n.t,f:n.f,tn:tn(n.tema),c:tc(n.tema),u:n.u,h:hm(n.d)}));
+ const sel=books().length?deck('b'):[];
+ const acc=S.acc==='custom'?hexOk(S.accC):(ACC[S.acc]||ACC.coral)[0];
+ const datos={titulo:'Mis noticias',fecha:today()+(FEED?' · '+hm(FEED.actualizado):''),theme:S.theme,acc:acc,alpha:+S.alpha||.9,items:items,
+  lect:sel[0]?t('libroSem')+': '+sel[0].titulo:''};
+ window.Capacitor.nativePromise('MisNoticiasWidget','sync',{datos:JSON.stringify(datos)}).catch(()=>{})}catch(e){}},400)}
+
 /* ===== Navegación ===== */
 const TABS=[['inicio','home'],['reels','reels'],['lecturas','lect'],['guardados','saved'],['ajustes','gear']];
 function go(tab,arg){if(ui.tab===tab&&tab==='inicio'){$('#main').scrollTo({top:0});return}ui.tab=tab;closeSheet();render(arg)}
@@ -615,11 +641,12 @@ function render(arg){
  $('#nav').innerHTML=TABS.map(x=>'<button class="'+(ui.tab===x[0]?'on':'')+'" onclick="go(\''+x[0]+'\')">'+ic(x[1]+(ui.tab===x[0]?'A':''))+'<span>'+esc(t(x[0]))+'</span></button>').join('');
  const inReels=ui.tab==='reels';
  $('#reels').classList.toggle('on',inReels);$('#rtop').classList.toggle('on',inReels);document.body.classList.toggle('dark-nav',inReels);
- if(inReels){paintReels(arg);return}
+ if(inReels){paintReels(arg);syncWidget();return}
  document.querySelectorAll('#reels iframe').forEach(f=>f.remove());
  const m=$('#main');const keep=m.dataset.tab===ui.tab?m.scrollTop:0;
  m.innerHTML=ui.tab==='inicio'?vInicio():ui.tab==='lecturas'?vLect():ui.tab==='guardados'?vGuard():vAjustes();
  m.dataset.tab=ui.tab;if(ui.tab==='inicio')paintFeed();
+ syncWidget();
  m.scrollTop=keep}
 addEventListener('online',()=>{render();refresh(false)});
 addEventListener('offline',()=>render());
