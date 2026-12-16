@@ -526,10 +526,10 @@ const normRK=t=>t.toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1').replace(/
 async function mkRk(raw){const k=newRK(),salt=crypto.getRandomValues(new Uint8Array(16));return{key:k,rec:{it:IT,salt:hex(salt),w:await aesEnc(await kek(k,salt,IT),raw)}}}
 async function openRk(u,txt){const k=normRK(txt);if(k.length!==32||!u.rk)return null;try{return await aesDec(await kek(k,unhex(u.rk.salt),u.rk.it),u.rk.w)}catch(e){return null}}
 const curRk=()=>(au.rk&&au.rk.key)||ui.rkShow||'';
-const rkBox=k=>'<div id="rk-text" style="font:600 1.05rem/1.7 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;word-break:break-all;padding:14px;border:1px solid var(--line);border-radius:12px;text-align:center;user-select:all">'+fmtRK(k)+'</div><div class="grid" style="margin-top:8px"><button class="btn ghost" onclick="copyRk(this)">Copiar</button><button class="btn ghost" onclick="downloadRk()">Descargar .txt</button></div>';
+const rkBox=k=>'<div id="rk-text" style="font:600 1.05rem/1.7 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;word-break:break-all;padding:14px;border:1px solid var(--line);border-radius:12px;text-align:center;user-select:all">'+fmtRK(k)+'</div><div class="grid" style="margin-top:8px"><button class="btn ghost" onclick="copyRk(this)">Copiar</button><button class="btn ghost" onclick="downloadRk(this)">Descargar .txt</button></div>';
 async function copyRk(b){try{await navigator.clipboard.writeText(fmtRK(curRk()));b.textContent='Copiada'}catch(e){const r=document.createRange();r.selectNodeContents($('#rk-text'));const g=getSelection();g.removeAllRanges();g.addRange(r);b.textContent='Selecciónala y cópiala'}}
-function downloadRk(){const u=ME||(au.rk&&au.rk.id)||'',t='Clave de recuperación de Mis finanzas\nUsuario: '+u+'\nClave: '+fmtRK(curRk())+'\n\nGuarda este archivo fuera de tu teléfono o computador. Con esta clave puedes abrir tus datos si olvidas la contraseña.\n';
-const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='clave-recuperacion-finanzas.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function downloadRk(b){const u=ME||(au.rk&&au.rk.id)||'',t='Clave de recuperación de Mis finanzas\nUsuario: '+u+'\nClave: '+fmtRK(curRk())+'\n\nGuarda este archivo fuera de tu teléfono o computador. Con esta clave puedes abrir tus datos si olvidas la contraseña.\n';
+bajar('clave-recuperacion-finanzas.txt',enc.encode(t),'text/plain').then(r=>{if(b)b.textContent=r?'Guardada en '+(r.lugar||'Descargas'):'Descargada'}).catch(()=>{if(b)b.textContent='No se pudo guardar'})}
 function recBanner(){if(ui.tab!=='resumen'||!ME)return '';const u=(reg().users||{})[ME];if(!u||u.rk)return '';
 return '<div class="card" style="border-color:var(--gold)"><div class="item" style="border:0;padding:0"><div><b>Crea tu clave de recuperación</b><small>Sin ella, si olvidas tu contraseña perderás tus datos.</small></div><button class="btn" onclick="go(\'aj\')">Crear</button></div></div>'}
 async function startApp(id,raw){
@@ -658,8 +658,8 @@ async function exportData(){
 const pw=$('#b-pw').value;if(pw.length<6){note('bk','La contraseña de la copia debe tener al menos 6 caracteres.');return render()}
 const salt=crypto.getRandomValues(new Uint8Array(16)),o=await aesEnc(await kek(pw,salt,IT),enc.encode(JSON.stringify(S)));
 const file={app:'finanzas',v:2,enc:true,it:IT,salt:hex(salt),iv:o.iv,ct:o.ct,exported:new Date().toISOString()};
-const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(file)],{type:'application/json'}));a.download='finanzas-copia-'+today+'.json';document.body.appendChild(a);a.click();a.remove();
-setTimeout(()=>URL.revokeObjectURL(a.href),4000);note('bk','Copia cifrada descargada. Guárdala y no olvides su contraseña.');render()}
+const nm='finanzas-copia-'+today+'.json';try{const r=await bajar(nm,enc.encode(JSON.stringify(file)),'application/json');
+note('bk',r?'Copia cifrada guardada en '+(r.lugar||'Descargas')+' como '+nm+'. No olvides su contraseña.':'Copia cifrada descargada. Guárdala y no olvides su contraseña.')}catch(e){note('bk','No se pudo guardar la copia. Intenta de nuevo.')}render()}
 const okData=d=>d&&Array.isArray(d.tx)&&Array.isArray(d.debts);
 const impInfo=d=>({d:d,n:[d.tx.length,d.debts.length,(d.inv||[]).length]});
 function importData(inp){
@@ -762,7 +762,7 @@ const htCall=(m,o)=>{try{return window.Capacitor.nativePromise('MisFinanzasHerra
 async function bajar(nombre,bytes,mime){if(WG){const r=await htCall('guardarArchivo',{nombre:nombre,mime:mime,datos:b64(bytes)});return r&&r.uri?r:{uri:''}}
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:mime}));a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return null}
 async function descargarExtracto(){if(ui.xBusy)return;ui.xBusy=true;ui.xMsg='';ui.xUri='';try{const x=extracto(),r=await bajar(x.name,x.bytes,XMIME);
-ui.xMsg=(r?'Guardado en Descargas como '+x.name+'.':'Listo: '+x.name+'.')+(x.n?'':' No hay movimientos en ese periodo, pero van tus deudas e inversiones.');ui.xUri=r?r.uri:''}
+ui.xMsg=(r?'Guardado en '+(r.lugar||'Descargas')+' como '+x.name+'.':'Listo: '+x.name+'.')+(x.n?'':' No hay movimientos en ese periodo, pero van tus deudas e inversiones.');ui.xUri=r?r.uri:''}
 catch(e){ui.xMsg='No se pudo guardar el archivo. Intenta de nuevo.'}finally{ui.xBusy=false}render()}
 function abrirExtracto(){if(ui.xUri)htCall('abrir',{uri:ui.xUri,mime:XMIME}).catch(()=>{ui.xMsg='No encontré una app para abrir archivos de Excel en este celular.';render()})}
 function vExtracto(){const[d,h]=exRango();

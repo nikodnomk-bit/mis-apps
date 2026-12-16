@@ -14,7 +14,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:padding="14dp">
+        android:padding="12dp">
 
         <LinearLayout
             android:id="@+id/wg_cabecera"
@@ -102,6 +102,8 @@
                 android:textColor="@color/wg_egreso" />
         </LinearLayout>
         <LinearLayout
+            android:id="@+id/wg_fila_acum"
+           
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
@@ -223,12 +225,12 @@
 
             <ImageView
                 android:id="@+id/wg_b_voz"
-                android:layout_width="38dp"
-                android:layout_height="38dp"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
                 android:layout_marginStart="3dp"
                 android:background="@drawable/wg_boton"
                 android:contentDescription="@string/wg_b_voz"
-                android:padding="9dp"
+                android:padding="8dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/wg_mic" />
         </LinearLayout>

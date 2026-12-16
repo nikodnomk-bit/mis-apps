@@ -37,6 +37,10 @@ public class MisFinanzasWidget extends AppWidgetProvider {
 
         for (int id : ids) {
             RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.wg_mis_finanzas);
+            // En 3x3 (o más bajo) se compacta: calendario más bajo y sin las filas que menos se miran.
+            Bundle op = m.getAppWidgetOptions(id);
+            int alto = op == null ? 0 : op.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
+            boolean compacto = alto == 0 || alto < 330;
 
             // Colores de la paleta elegida en la app.
             v.setInt(R.id.wg_fondo, "setColorFilter", p.card);
@@ -53,7 +57,7 @@ public class MisFinanzasWidget extends AppWidgetProvider {
             v.setInt(R.id.wg_b_voz, "setBackgroundResource", boton);
             v.setInt(R.id.wg_b_voz, "setColorFilter", p.ink);
 
-            v.setImageViewBitmap(R.id.wg_calendario, Calendario.dibujar(p, hoy, ver ? k.dias : null, densidad));
+            v.setImageViewBitmap(R.id.wg_calendario, Calendario.dibujar(p, hoy, ver ? k.dias : null, densidad, compacto));
             v.setTextViewText(R.id.wg_mes, ver ? k.mes : Cuentas.mesActual());
             v.setViewVisibility(R.id.wg_cifras, ver ? View.VISIBLE : View.GONE);
             v.setViewVisibility(R.id.wg_aviso, ver ? View.GONE : View.VISIBLE);
@@ -67,6 +71,8 @@ public class MisFinanzasWidget extends AppWidgetProvider {
                 v.setTextViewText(R.id.wg_balance, k.balance);
                 v.setTextColor(R.id.wg_balance, k.negativo ? p.out : p.in);
                 v.setTextViewText(R.id.wg_extra, "Deuda " + k.deuda + "  ·  Inversiones " + k.inversiones);
+                v.setViewVisibility(R.id.wg_fila_acum, compacto ? View.GONE : View.VISIBLE);
+                v.setViewVisibility(R.id.wg_extra, compacto ? View.GONE : View.VISIBLE);
             } else {
                 v.setTextViewText(R.id.wg_aviso, cfg.length() == 0
                         ? "Abre Mis finanzas una vez para enlazar el widget."
@@ -77,7 +83,7 @@ public class MisFinanzasWidget extends AppWidgetProvider {
             else if (ver && pend > 1) estado = "Incluye " + pend + " anotaciones del widget";
             else if (pend == 1) estado = "1 anotación se guarda al abrir la app";
             else if (pend > 1) estado = pend + " anotaciones se guardan al abrir la app";
-            else estado = ver ? "Actualizado " + k.actualizado : "";
+            else estado = ver && !compacto ? "Actualizado " + k.actualizado : "";
             v.setTextViewText(R.id.wg_estado, estado);
             v.setViewVisibility(R.id.wg_estado, estado.isEmpty() ? View.GONE : View.VISIBLE);
 

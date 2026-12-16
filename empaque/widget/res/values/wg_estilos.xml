@@ -2,7 +2,7 @@
 <resources>
     <style name="WgBoton">
         <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">38dp</item>
+        <item name="android:layout_height">34dp</item>
         <item name="android:layout_weight">1</item>
         <item name="android:background">@drawable/wg_boton</item>
         <item name="android:gravity">center</item>
