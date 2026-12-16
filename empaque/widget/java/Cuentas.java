@@ -2,6 +2,7 @@ package co.misfinanzas.app;
 
 import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Currency;
@@ -24,10 +25,26 @@ final class Cuentas {
     private static final String[] MN = {"ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"};
     private static final List<String> SIN_DECIMALES = Arrays.asList("COP", "CLP", "PYG", "CRC");
 
-    String mes, dia, acumulado, hoyIng, hoyEgr, acumIng, acumEgr, balance, deuda, inversiones, actualizado;
+    String mes, dia, acumulado, hoyIng, hoyEgr, acumIng, acumEgr, balance, deuda, inversiones, actualizado, precios;
     boolean negativo;
     int anotaciones;
     Calendar hoy;
+    /** Día del mes que se muestra abajo: el que se tocó en el calendario, o hoy. */
+    int diaVisto;
+    /** Movimientos del día que se muestra, en orden. */
+    final List<Mov> movimientos = new ArrayList<>();
+
+    /** Un movimiento del día: categoría y monto ya escrito en su moneda. */
+    static final class Mov {
+        final String cat, monto;
+        final boolean gasto;
+
+        Mov(String cat, String monto, boolean gasto) {
+            this.cat = cat;
+            this.monto = monto;
+            this.gasto = gasto;
+        }
+    }
     /** Día del mes → {ingresos, egresos} en la moneda de la vista. */
     final Map<Integer, double[]> dias = new HashMap<>();
 
@@ -36,6 +53,11 @@ final class Cuentas {
 
     /** Devuelve null si la app aún no ha mandado cifras. */
     static Cuentas calcular(JSONObject base, JSONArray pendientes) {
+        return calcular(base, pendientes, 0);
+    }
+
+    /** diaSel: día del mes tocado en el widget; 0 para hoy. */
+    static Cuentas calcular(JSONObject base, JSONArray pendientes, int diaSel) {
         if (base == null) return null;
         Cuentas k = new Cuentas();
         k.base = base;
@@ -56,6 +78,18 @@ final class Cuentas {
                 } catch (NumberFormatException ignored) {
                 }
             }
+        }
+
+        int dHoy = hoy.get(Calendar.DAY_OF_MONTH);
+        int dVer = diaSel >= 1 && diaSel <= hoy.getActualMaximum(Calendar.DAY_OF_MONTH) ? diaSel : dHoy;
+        k.diaVisto = dVer;
+        JSONObject mv = mismoMes ? base.optJSONObject("movs") : null;
+        JSONArray lista = mv == null ? null : mv.optJSONArray(String.valueOf(dVer));
+        for (int i = 0; lista != null && i < lista.length(); i++) {
+            JSONArray x = lista.optJSONArray(i);
+            if (x == null) continue;
+            boolean g = x.optInt(0, 1) == 1;
+            k.movimientos.add(new Mov(x.optString(3, ""), (g ? "−" : "+") + k.fmt(x.optDouble(1, 0), x.optString(2, k.vista)), g));
         }
 
         Map<Long, double[]> deudas = new HashMap<>();   // saldo en su moneda
@@ -100,7 +134,12 @@ final class Cuentas {
                     }
                     double[] x = k.dias.get(dia);
                     if (x == null) k.dias.put(dia, x = new double[2]);
-                    x["ingreso".equals(p.optString("type")) ? 0 : 1] += k.conv(a, p.optString("cur"));
+                    boolean g = !"ingreso".equals(p.optString("type"));
+                    x[g ? 1 : 0] += k.conv(a, p.optString("cur"));
+                    if (dia == dVer) {
+                        String cur = p.optString("cur");
+                        k.movimientos.add(new Mov(p.optString("cat", ""), (g ? "−" : "+") + k.fmt(a, cur.isEmpty() ? k.vista : cur), g));
+                    }
                     break;
                 }
                 case "pago": {
@@ -127,21 +166,21 @@ final class Cuentas {
         for (Map.Entry<Long, double[]> e : deudas.entrySet()) totalDeuda += k.conv(e.getValue()[0], monedaDeuda.get(e.getKey()));
         for (Map.Entry<Long, double[]> e : inv.entrySet()) totalInv += k.conv(e.getValue()[0], monedaInv.get(e.getKey()));
 
-        int dHoy = hoy.get(Calendar.DAY_OF_MONTH);
         double hi = 0, hg = 0, ai = 0, ag = 0;
         for (Map.Entry<Integer, double[]> e : k.dias.entrySet()) {
-            if (e.getKey() > dHoy) continue;
+            if (e.getKey() > dVer) continue;
             ai += e.getValue()[0];
             ag += e.getValue()[1];
-            if (e.getKey() == dHoy) {
+            if (e.getKey() == dVer) {
                 hi = e.getValue()[0];
                 hg = e.getValue()[1];
             }
         }
         String mesCorto = MN[hoy.get(Calendar.MONTH)];
         k.mes = mayuscula(MESES[hoy.get(Calendar.MONTH)]) + " " + hoy.get(Calendar.YEAR);
-        k.dia = dHoy + " DE " + mesCorto.toUpperCase(Locale.ROOT);
-        k.acumulado = "Del 1 al " + dHoy + " de " + mesCorto;
+        k.dia = dVer + " DE " + mesCorto.toUpperCase(Locale.ROOT);
+        k.acumulado = "Del 1 al " + dVer + " de " + mesCorto;
+        k.precios = k.precios(String.format(Locale.US, "%s-%02d", esteMes, dVer));
         k.hoyIng = "+" + k.fmt(hi);
         k.hoyEgr = "−" + k.fmt(hg);
         k.acumIng = "+" + k.fmt(ai);
@@ -185,15 +224,78 @@ final class Cuentas {
     }
 
     private String fmt(double a) {
+        return fmt(a, vista);
+    }
+
+    private String fmt(double a, String moneda) {
+        return fmt(a, moneda, SIN_DECIMALES.contains(moneda) ? 0 : 2);
+    }
+
+    private String fmt(double a, String moneda, int dec) {
         try {
             NumberFormat f = NumberFormat.getCurrencyInstance(Locale.forLanguageTag(base.optString("loc", "es-CO")));
-            f.setCurrency(Currency.getInstance(vista));
-            int dec = SIN_DECIMALES.contains(vista) ? 0 : 2;
+            f.setCurrency(Currency.getInstance(moneda));
             f.setMinimumFractionDigits(dec);
             f.setMaximumFractionDigits(dec);
             return f.format(a);
         } catch (RuntimeException e) {
-            return vista + " " + Math.round(a);
+            return moneda + " " + Math.round(a);
+        }
+    }
+
+    /**
+     * Dólar y oro del día (yyyy-MM-dd), tal como los guardó la app. Si ese día no tiene dato se usa el
+     * último anterior y se dice de qué fecha es. El widget no los busca en internet.
+     */
+    String precios(String dia) {
+        JSONObject px = base.optJSONObject("px");
+        if (px == null) return "";
+        List<String> partes = new ArrayList<>();
+        JSONObject u = px.optJSONObject("usd");
+        if (u != null) {
+            String c = u.optString("c", vista), k = u.optString("k");
+            if ("tuya".equals(k)) {
+                if (u.optDouble("v", 0) > 0) partes.add("Dólar " + fmt(u.optDouble("v"), c) + " (tu tasa)");
+            } else {
+                String[] v = buscarPrecio(u.optJSONObject("h"), dia);
+                // La TRM rige hasta la siguiente (fines de semana y festivos usan la anterior): solo se aclara la fecha si es vieja.
+                if (v != null) partes.add(("trm".equals(k) ? "TRM " + fmt(Double.parseDouble(v[1]), c, 0) : "Dólar " + fmt(Double.parseDouble(v[1]), c))
+                        + ("trm".equals(k) && diasEntre(v[0], dia) <= 4 ? "" : deOtroDia(v[0], dia)));
+            }
+        }
+        String[] o = buscarPrecio(px.optJSONObject("xau"), dia);
+        if (o != null) partes.add("Oro " + fmt(Double.parseDouble(o[1]), "USD", 0) + "/oz" + deOtroDia(o[0], dia));
+        if (partes.isEmpty()) return u == null && px.optJSONObject("xau") == null ? "" : "Sin dólar ni oro guardados para este día";
+        return String.join("  ·  ", partes);
+    }
+
+    /** {fecha, valor} del último precio guardado en o antes de ese día, o null. */
+    static String[] buscarPrecio(JSONObject h, String dia) {
+        if (h == null) return null;
+        String mejor = null;
+        java.util.Iterator<String> it = h.keys();
+        while (it.hasNext()) {
+            String f = it.next();
+            if (f.compareTo(dia) <= 0 && (mejor == null || f.compareTo(mejor) > 0) && h.optDouble(f, 0) > 0) mejor = f;
+        }
+        return mejor == null ? null : new String[] {mejor, String.valueOf(h.optDouble(mejor))};
+    }
+
+    private static long diasEntre(String a, String b) {
+        try {
+            java.text.SimpleDateFormat f = new java.text.SimpleDateFormat("yyyy-MM-dd", Locale.US);
+            return Math.round((f.parse(b).getTime() - f.parse(a).getTime()) / 86400000.0);
+        } catch (java.text.ParseException | RuntimeException e) {
+            return 99;
+        }
+    }
+
+    private static String deOtroDia(String f, String dia) {
+        if (f.equals(dia) || f.length() < 10) return "";
+        try {
+            return " (" + Integer.parseInt(f.substring(8, 10)) + " " + MN[Integer.parseInt(f.substring(5, 7)) - 1] + ")";
+        } catch (RuntimeException e) {
+            return "";
         }
     }
 }

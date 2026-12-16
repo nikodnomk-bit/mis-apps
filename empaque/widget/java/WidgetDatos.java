@@ -87,6 +87,29 @@ final class WidgetDatos {
         return id;
     }
 
+    /** Día tocado en el calendario del widget. Vale solo el mismo día en que se tocó; después vuelve a hoy. */
+    static int diaElegido(Context c) {
+        String hoy = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(new java.util.Date());
+        SharedPreferences p = prefs(c);
+        if (!hoy.equals(p.getString("diaTocadoEl", ""))) return 0;
+        String d = p.getString("diaElegido", "");
+        if (d.length() != 10 || !d.startsWith(hoy.substring(0, 8))) return 0;
+        try {
+            return Integer.parseInt(d.substring(8, 10));
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
+    static void elegirDia(Context c, int dia) {
+        java.util.Date ahora = new java.util.Date();
+        String hoy = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(ahora);
+        prefs(c).edit()
+                .putString("diaElegido", hoy.substring(0, 8) + String.format(java.util.Locale.US, "%02d", dia))
+                .putString("diaTocadoEl", hoy)
+                .commit();
+    }
+
     static void refrescar(Context c) {
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         int[] ids = m.getAppWidgetIds(new ComponentName(c, MisFinanzasWidget.class));

@@ -188,7 +188,7 @@ try{const c=new AbortController(),t=setTimeout(()=>c.abort(),7000);
 const r=await fetch('https://open.er-api.com/v6/latest/USD',{signal:c.signal});clearTimeout(t);
 const j=await r.json();if(!(j&&j.rates&&j.rates[LOC()]>0))throw new Error('sin tasa');
 const R={USD:1};Object.keys(j.rates).forEach(k=>{const v=j.rates[k];if(v>0)R[k]=Math.round(v*1e6)/1e6});
-S.rates=R;S.rateAt=today;ui.rateMsg='';save();
+S.rates=R;S.rateAt=today;recDia('FX:'+LOC(),today,R[LOC()]);ui.rateMsg='';save();
 }catch(e){ui.rateMsg=manual?'No se pudo obtener la tasa de internet. Se mantiene la guardada.':''}
 render()}
 const rateNote=()=>ui.rateMsg||(S.rateAt?'Tasa automática del '+S.rateAt+' (open.er-api.com).':'Tasa escrita por ti. Pulsa Actualizar tasa para traerla de internet.');
@@ -393,6 +393,8 @@ const cop=v=>new Intl.NumberFormat(LCL(),{style:'currency',currency:LOC(),minimu
 const pc=v=>(v==null||isNaN(v))?'':'<span class="'+(v>=0?'in':'out')+'">'+(v>=0?'▲ +':'▼ −')+Math.abs(v).toFixed(2)+'%</span>';
 const row=(n,sub,pr,dp)=>'<div class="item"><div>'+n+'<small>'+sub+'</small></div><div style="text-align:right"><b>'+pr+'</b><br>'+pc(dp)+'</div></div>';
 async function jget(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
+// Precio por fecha (para que el widget muestre el del día que toques). Guarda hasta 60 fechas.
+function recDia(k,f,v){if(!(v>0)||!/^\d{4}-\d\d-\d\d$/.test(f||''))return;S.mk.h=S.mk.h||{};const h=S.mk.h[k]=S.mk.h[k]||{};h[f]=v;const ks=Object.keys(h).sort();while(ks.length>60)delete h[ks.shift()]}
 function recH(k,p){const h=S.mk.h[k]=S.mk.h[k]||{};h[today]=p;const ks=Object.keys(h).sort();while(ks.length>60)delete h[ks.shift()];
 const pv=ks.filter(d=>d<today).pop();return pv?(p-h[pv])/h[pv]*100:null}
 async function fetchMk(manual){const M=S.mk;
@@ -400,9 +402,9 @@ if(!navigator.onLine){ui.mkMsg=manual?'Sin conexión: se muestran los últimos d
 ui.mkBusy=true;ui.mkMsg='Actualizando…';if(ui.tab==='mk'||ui.tab==='resumen')bgRender();
 const errs=[];
 if(S.country!=='CO')M.trm=null;
-if(S.country==='CO')try{const r=await jget('https://www.datos.gov.co/resource/32sa-8pi3.json?$order=vigenciadesde%20DESC&$limit=2');
+if(S.country==='CO')try{const r=await jget('https://www.datos.gov.co/resource/32sa-8pi3.json?$order=vigenciadesde%20DESC&$limit=45');
 const a=r.map(x=>({v:parseFloat(x.valor),d:String(x.vigenciadesde).slice(0,10)})).filter(x=>x.v>0);
-if(!a.length)throw new Error('vacío');M.trm={v:a[0].v,d:a[0].d,dp:a[1]?(a[0].v-a[1].v)/a[1].v*100:null}}catch(e){errs.push('TRM')}
+if(!a.length)throw new Error('vacío');M.trm={v:a[0].v,d:a[0].d,dp:a[1]?(a[0].v-a[1].v)/a[1].v*100:null};a.forEach(x=>recDia('TRM',x.d,x.v))}catch(e){errs.push('TRM')}
 await Promise.all(MET.map(async m=>{try{const j=await jget('https://api.gold-api.com/price/'+m[0]);if(!(j.price>0))throw new Error('vacío');M.m[m[0]]={p:j.price,dp:recH(m[0],j.price)}}catch(e){errs.push(m[1])}}));
 if(M.key)await Promise.all(M.syms.map(async s=>{try{const j=await jget('https://finnhub.io/api/v1/quote?symbol='+encodeURIComponent(s)+'&token='+encodeURIComponent(M.key));if(!(j.c>0))throw new Error('vacío');M.q[s]={p:j.c,dp:j.dp}}catch(e){errs.push(s)}}));
 if(S.cb.url)try{const j=await jget(S.cb.url);if(!j||!j.days)throw new Error('formato');const ks=Object.keys(j.days).sort().slice(-30),d={};ks.forEach(k=>d[k]=j.days[k]);S.cb.data={updated:j.updated,days:d}}catch(e){errs.push('Corabastos')}
@@ -912,12 +914,19 @@ const WG=(()=>{try{const C=window.Capacitor;return !!(C&&C.isNativePlatform&&C.i
 const wgCall=(m,o)=>{try{return window.Capacitor.nativePromise('MisFinanzasWidget',m,o||{})}catch(e){return Promise.reject(e)}};
 let wgT=null;
 const wgVer=()=>(S.wg||WG_DEF)==='resumen';
+// Dólar y oro guardados por fecha, para el día que se toque en el widget (el widget no se conecta a internet).
+function wgPrecios(){const H=(S.mk&&S.mk.h)||{},cp=o=>Object.assign({},o||{}),M=S.mk||{};let usd=null;
+if(S.country==='CO'){const h=cp(H.TRM);if(M.trm&&M.trm.v>0&&M.trm.d)h[M.trm.d]=M.trm.v;usd={k:'trm',c:'COP',h:h}}
+else if(LOC()!=='USD'){const h=cp(H['FX:'+LOC()]),r=S.rates[LOC()];if(r>0&&S.rateAt)h[S.rateAt]=r;usd=S.rateAt||Object.keys(h).length?{k:'fx',c:LOC(),h:h}:(r>0?{k:'tuya',c:LOC(),v:r}:null)}
+const xau=cp(H.XAU);return{usd:usd,xau:xau}}
 function wgSync(){if(!WG||!KEY)return;clearTimeout(wgT);wgT=setTimeout(()=>{try{
 const n=new Date(),m=n.getFullYear()+'-'+pad(n.getMonth()+1),show=wgVer(),dias={};
 S.tx.filter(x=>x.date.slice(0,7)===m).forEach(x=>{const d=String(Number(x.date.slice(8,10))),v=dias[d]=dias[d]||[0,0];v[x.type==='gasto'?1:0]+=conv(x.amount,x.cur)});
 const cfg={cur:LOC(),curs:usedCur(),cg:CG,ci:CI,ik:['Acciones','ETF','CDT','Fondo','Cripto','Otro'],oculto:!show,pal:S.pal,mode:S.mode,loc:LCL()};
 const rt={};usedCur().forEach(c=>{const r=rateOf(c);if(r)rt[c]=r});
-const res=show?{month:m,loc:LCL(),view:S.view,rates:rt,dias:dias,at:Date.now(),
+const movs={};S.tx.filter(x=>x.date.slice(0,7)===m).sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'12:00').localeCompare(b.time||'12:00')||a.id-b.id)
+.forEach(x=>{const d=String(Number(x.date.slice(8,10)));(movs[d]=movs[d]||[]).push([x.type==='gasto'?1:0,x.amount,x.cur,String(x.cat||'')])});
+const res=show?{month:m,loc:LCL(),view:S.view,rates:rt,dias:dias,movs:movs,px:wgPrecios(),at:Date.now(),
 deudas:S.debts.map(d=>({id:d.id,name:d.name,cur:d.cur,bal:balNow(d)})).filter(d=>d.bal>0),inv:S.inv.map(x=>({id:x.id,name:x.name,cur:x.cur,value:x.value}))}:null;
 wgCall('sync',{config:JSON.stringify(cfg),resumen:res?JSON.stringify(res):''}).catch(()=>{})}catch(e){}},600)}
 function wgLimpiar(){if(WG)wgCall('sync',{config:'',resumen:''}).catch(()=>{})}
