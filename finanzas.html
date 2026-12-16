@@ -346,12 +346,12 @@ return '<div class="card hero"><label class="lbl">Mes <input type="month" value=
 '<div class="split"><i style="width:'+(i/tot*100)+'%;background:var(--in)"></i><i style="width:'+(g/tot*100)+'%;background:var(--out)"></i></div>'+
 '<div class="row2"><span class="in">Ingresos '+fmt(i)+'</span><span class="out">Egresos '+fmt(g)+'</span></div></div>'+
 '<div class="mini"><div class="card"><div class="lbl">Deuda pendiente</div><div class="num" style="color:var(--gold)">'+fmt(debt)+'</div></div><div class="card"><div class="lbl">Inversiones (valor actual)</div><div class="num">'+fmt(inv)+'</div></div></div>'+
-debtSum()+mkNotes()+chartCard()+''+
-'<h2>Egresos por categoría</h2><div class="card">'+(cl.length?cl.map(c=>'<div><div class="row2" style="margin:0;color:var(--ink)"><span>'+c[0]+'</span><span>'+fmt(c[1])+'</span></div><div class="bar"><i style="width:'+(c[1]/cm*100)+'%"></i></div></div>').join(''):'<div class="empty">Aún no hay egresos este mes. Registra el primero en Movimientos.</div>')+'</div>'}
+vConsejos()+debtSum()+mkNotes()+chartCard()+''+
+'<h2>Egresos por categoría</h2><div class="card">'+(cl.length?cl.map(c=>'<div><div class="row2" style="margin:0;color:var(--ink)"><span>'+c[0]+'</span><span>'+fmt(c[1])+'</span></div><div class="bar"><i style="width:'+(c[1]/cm*100)+'%"></i></div></div>').join(''):'<div class="empty">Aún no hay egresos este mes. Registra el primero en Movimientos.</div>')+'</div>'+vExtracto()}
 
 function vMov(){
 const list=S.tx.slice().sort((a,b)=>(b.date+(b.time||'')).localeCompare(a.date+(a.time||''))||b.id-a.id).slice(0,40);
-return '<div class="card"><div class="seg" style="margin-bottom:10px"><button class="'+(ui.type==='gasto'?'on':'')+'" onclick="setType(\'gasto\')">Egreso</button><button class="'+(ui.type==='ingreso'?'on':'')+'" onclick="setType(\'ingreso\')">Ingreso</button></div>'+
+return vVoz()+'<div class="card"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><div class="seg"><button class="'+(ui.type==='gasto'?'on':'')+'" onclick="setType(\'gasto\')">Egreso</button><button class="'+(ui.type==='ingreso'?'on':'')+'" onclick="setType(\'ingreso\')">Ingreso</button></div>'+vozBtn()+'</div>'+
 '<div class="grid"><input id="t-amt" type="number" inputmode="decimal" step="any" placeholder="Monto" aria-label="Monto">'+curSel('t-cur')+
 '<select id="t-cat" aria-label="Categoría">'+opts(ui.type==='gasto'?CG:CI)+'</select><input id="t-date" type="date" value="'+(ui.newDate||today)+'" aria-label="Fecha">'+
 '<input id="t-time" type="time" value="'+nowT()+'" aria-label="Hora"><input id="t-note" placeholder="Nota (opcional)" maxlength="80"><button class="btn full" onclick="addTx()">Guardar '+(ui.type==='gasto'?'egreso':'ingreso')+'</button></div></div>'+
@@ -680,6 +680,173 @@ if(!u||!(await openAcct(u,$('#c-del').value))){note('del','La contraseña no es 
 wipeUser(ME);location.reload()}
 
 /* ===== Widget de Android: resumen en la pantalla de inicio y anotaciones rápidas ===== */
+/* ===== Extracto en Excel: el archivo se arma en el dispositivo, sin internet ===== */
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=~0;for(let i=0;i<b.length;i++)c=CRCT[(c^b[i])&255]^(c>>>8);return(~c)>>>0};
+// ZIP sin compresión: suficiente para un .xlsx y no necesita librerías.
+function zipStore(files){const parts=[],cen=[];let off=0;
+files.forEach(([name,text])=>{const nb=enc.encode(name),d=enc.encode(text),c=crc32(d);
+const h=new Uint8Array(30+nb.length),v=new DataView(h.buffer);
+v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x0800,true);v.setUint16(12,0x21,true);v.setUint32(14,c,true);v.setUint32(18,d.length,true);v.setUint32(22,d.length,true);v.setUint16(26,nb.length,true);h.set(nb,30);
+const e=new Uint8Array(46+nb.length),w=new DataView(e.buffer);
+w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint16(8,0x0800,true);w.setUint16(14,0x21,true);w.setUint32(16,c,true);w.setUint32(20,d.length,true);w.setUint32(24,d.length,true);w.setUint16(28,nb.length,true);w.setUint32(42,off,true);e.set(nb,46);
+parts.push(h,d);cen.push(e);off+=h.length+d.length});
+const cl=cen.reduce((s,x)=>s+x.length,0),end=new Uint8Array(22),z=new DataView(end.buffer);
+z.setUint32(0,0x06054b50,true);z.setUint16(8,files.length,true);z.setUint16(10,files.length,true);z.setUint32(12,cl,true);z.setUint32(16,off,true);
+const out=new Uint8Array(off+cl+22);let p=0;[...parts,...cen,end].forEach(x=>{out.set(x,p);p+=x.length});return out}
+const xe=t=>String(t).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const xcol=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+// Estilos: 1 encabezado, 2 número sin decimales, 3 con decimales, 4 fecha, 5 porcentaje, 6 título, 7 y 8 números en negrita.
+const XS={h:1,n0:2,n2:3,d:4,p:5,t:6,b0:7,b2:8};
+const xdate=s=>{const p=String(s).split('-').map(Number);return(Date.UTC(p[0],p[1]-1,p[2])-Date.UTC(1899,11,30))/DAY};
+function xsheet(rows,widths,freeze){const cells=rows.map((r,i)=>'<row r="'+(i+1)+'">'+(r||[]).map((c,j)=>{if(c==null||c==='')return '';
+const o=typeof c==='object'?c:{v:c},ref=xcol(j)+(i+1),s=o.s?' s="'+o.s+'"':'';
+if(typeof o.v==='number')return isFinite(o.v)?'<c r="'+ref+'"'+s+'><v>'+(Math.round(o.v*1e6)/1e6)+'</v></c>':'';
+return '<c r="'+ref+'"'+s+' t="inlineStr"><is><t xml:space="preserve">'+xe(o.v)+'</t></is></c>'}).join('')+'</row>').join('');
+return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+
+(freeze?'<sheetViews><sheetView workbookViewId="0"><pane ySplit="'+freeze+'" topLeftCell="A'+(freeze+1)+'" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>':'')+
+'<cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+cells+'</sheetData></worksheet>'}
+function xlsx(sheets){const ns='http://schemas.openxmlformats.org/',f=[];
+f.push(['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sheets.map((s,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>']);
+f.push(['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="'+ns+'package/2006/relationships"><Relationship Id="rId1" Type="'+ns+'officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>']);
+f.push(['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="'+ns+'spreadsheetml/2006/main" xmlns:r="'+ns+'officeDocument/2006/relationships"><sheets>'+sheets.map((s,i)=>'<sheet name="'+xe(s.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>']);
+f.push(['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="'+ns+'package/2006/relationships">'+sheets.map((s,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+ns+'officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="rId'+(sheets.length+1)+'" Type="'+ns+'officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>']);
+const xf=(n,ft,fl)=>'<xf numFmtId="'+n+'" fontId="'+ft+'" fillId="'+fl+'" borderId="0" xfId="0"'+(n?' applyNumberFormat="1"':'')+(ft?' applyFont="1"':'')+(fl?' applyFill="1"':'')+'/>';
+f.push(['xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="'+ns+'spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="yyyy-mm-dd"/><numFmt numFmtId="165" formatCode="0.0%"/></numFmts>'+
+'<fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font></fonts>'+
+'<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEDE7DE"/><bgColor indexed="64"/></patternFill></fill></fills>'+
+'<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'+
+'<cellXfs count="9">'+xf(0,0,0)+xf(0,1,2)+xf(3,0,0)+xf(4,0,0)+xf(164,0,0)+xf(165,0,0)+xf(0,2,0)+xf(3,1,0)+xf(4,1,0)+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>']);
+sheets.forEach((s,i)=>f.push(['xl/worksheets/sheet'+(i+1)+'.xml',s.xml]));
+return zipStore(f)}
+
+const nfm=c=>ZD.includes(c||S.view)?XS.n0:XS.n2,bfm=c=>ZD.includes(c||S.view)?XS.b0:XS.b2;
+const H=a=>a.map(t=>({v:t,s:XS.h}));
+function exRango(){const d=ui.xd||today.slice(0,8)+'01',h=ui.xh||today;return d<=h?[d,h]:[h,d]}
+function setExR(k){const y=today.slice(0,4);
+if(k==='mes'){ui.xd=today.slice(0,8)+'01';ui.xh=today}
+else if(k==='ant'){const p=lastMonths(today.slice(0,7),2)[0],e=new Date(+p.slice(0,4),+p.slice(5,7),0);ui.xd=p+'-01';ui.xh=p+'-'+pad(e.getDate())}
+else if(k==='ano'){ui.xd=y+'-01-01';ui.xh=today}
+else{const ds=[...S.tx.map(x=>x.date),...S.debts.flatMap(d=>d.pays.map(p=>p.date))].sort();ui.xd=ds[0]||today;ui.xh=today}
+ui.xr=k;ui.xMsg='';render()}
+function extracto(){const[d,h]=exRango(),V=S.view,en=x=>x>=d&&x<=h;
+const tx=S.tx.filter(x=>en(x.date)).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||''))||a.id-b.id);
+const ing=tx.filter(x=>x.type==='ingreso').reduce((s,x)=>s+conv(x.amount,x.cur),0),egr=tx.filter(x=>x.type==='gasto').reduce((s,x)=>s+conv(x.amount,x.cur),0);
+const pagos=[];S.debts.forEach(x=>x.pays.forEach(p=>{if(en(p.date))pagos.push({date:p.date,name:x.name,amount:p.amount,cur:x.cur})}));pagos.sort((a,b)=>a.date.localeCompare(b.date));
+const pg=pagos.reduce((s,p)=>s+conv(p.amount,p.cur),0),deuda=S.debts.reduce((s,x)=>s+conv(balNow(x),x.cur),0),inv=S.inv.reduce((s,x)=>s+conv(x.value,x.cur),0);
+const n=nfm(V),b=bfm(V),R=[[{v:'Extracto de Mis finanzas',s:XS.t}],['Periodo','Del '+dayLabel(d)+' al '+dayLabel(h)],['Cifras en',V],['Generado',dayLabel(today)+', '+fmtT(nowT())],[],
+H(['Concepto','Valor']),['Ingresos',{v:ing,s:n}],['Egresos',{v:egr,s:n}],[{v:'Balance',s:XS.h},{v:ing-egr,s:b}],['Pagos a deudas en el periodo',{v:pg,s:n}],['Deuda pendiente hoy',{v:deuda,s:n}],['Inversiones (valor actual)',{v:inv,s:n}],[],
+H(['Mes','Ingresos','Egresos','Balance'])];
+const ms=[...new Set(tx.map(x=>x.date.slice(0,7)))].sort();
+ms.forEach(m=>{const i=tx.filter(x=>x.type==='ingreso'&&x.date.slice(0,7)===m).reduce((s,x)=>s+conv(x.amount,x.cur),0),g=tx.filter(x=>x.type==='gasto'&&x.date.slice(0,7)===m).reduce((s,x)=>s+conv(x.amount,x.cur),0);
+R.push([MESES[+m.slice(5,7)-1].replace(/^./,c=>c.toUpperCase())+' '+m.slice(0,4),{v:i,s:n},{v:g,s:n},{v:i-g,s:n}])});
+if(!ms.length)R.push(['Sin movimientos en este periodo']);
+[['gasto','Egresos por categoría',egr],['ingreso','Ingresos por categoría',ing]].forEach(([t,tit,tot])=>{const c={};tx.filter(x=>x.type===t).forEach(x=>c[x.cat]=(c[x.cat]||0)+conv(x.amount,x.cur));
+const l=Object.entries(c).sort((a,z)=>z[1]-a[1]);if(!l.length)return;R.push([],H([tit,'Valor','% del total']));l.forEach(e=>R.push([e[0],{v:e[1],s:n},{v:tot?e[1]/tot:0,s:XS.p}]))});
+const otras=usedCur().filter(c=>c!==V&&rateOf(c)&&rateOf(V));
+if(otras.length)R.push([],['Las cifras en otras monedas se pasaron a '+V+' con las tasas guardadas en la app: '+otras.map(c=>'1 '+c+' = '+(Math.round(rateOf(V)/rateOf(c)*100)/100)+' '+V).join(', ')+'.']);
+const M=[H(['Fecha','Hora','Tipo','Categoría','Nota','Monto','Moneda','Monto en '+V])];
+tx.forEach(x=>{const s=x.type==='gasto'?-1:1;M.push([{v:xdate(x.date),s:XS.d},x.time||'',x.type==='gasto'?'Egreso':'Ingreso',x.cat,x.note||'',{v:s*x.amount,s:nfm(x.cur)},x.cur,{v:s*conv(x.amount,x.cur),s:n}])});
+const De=[H(['Deuda','Moneda','Valor del crédito','Tasa %','Tipo de tasa','Cuotas','Cuota estimada','Pagado en total','Pagado en el periodo','Saldo hoy','Fin estimado'])];
+S.debts.forEach(x=>{const pj=proj(x),pt=x.pays.reduce((s,p)=>s+p.amount,0),pp=x.pays.filter(p=>en(p.date)).reduce((s,p)=>s+p.amount,0),f=nfm(x.cur);
+De.push([x.name,x.cur,{v:x.total,s:f},{v:x.rate||0},x.rtype==='mensual'?'Mensual':'Anual',x.n||'',{v:cuotaOf(x),s:f},{v:pt,s:f},{v:pp,s:f},{v:balNow(x),s:f},pj.done?'Pagada':pj.never?'La cuota no cubre los intereses':pj.end?{v:xdate(pj.end),s:XS.d}:''])});
+const Pa=[H(['Fecha','Deuda','Pago','Moneda','Pago en '+V])];pagos.forEach(p=>Pa.push([{v:xdate(p.date),s:XS.d},p.name,{v:p.amount,s:nfm(p.cur)},p.cur,{v:conv(p.amount,p.cur),s:n}]));
+const In=[H(['Inversión','Clase','Moneda','Invertido','Valor actual','Ganancia','Rentabilidad'])];
+S.inv.forEach(x=>{const f=nfm(x.cur);In.push([x.name,x.kind||'',x.cur,{v:x.cost,s:f},{v:x.value,s:f},{v:x.value-x.cost,s:f},x.cost>0?{v:(x.value-x.cost)/x.cost,s:XS.p}:''])});
+const bytes=xlsx([{name:'Resumen',xml:xsheet(R,[34,22,16,16])},{name:'Movimientos',xml:xsheet(M,[12,8,10,16,30,16,9,18],1)},
+{name:'Deudas',xml:xsheet(De,[26,9,17,8,12,8,16,16,18,16,16],1)},{name:'Pagos a deudas',xml:xsheet(Pa,[12,26,16,9,18],1)},{name:'Inversiones',xml:xsheet(In,[26,12,9,16,16,16,13],1)}]);
+return{bytes:bytes,name:'extracto-finanzas-'+d+'-a-'+h+'.xlsx',n:tx.length}}
+const XMIME='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+const htCall=(m,o)=>{try{return window.Capacitor.nativePromise('MisFinanzasHerramientas',m,o||{})}catch(e){return Promise.reject(e)}};
+// En el celular el archivo va a Descargas con código propio de la app; en el navegador y en Windows se descarga como siempre.
+async function bajar(nombre,bytes,mime){if(WG){const r=await htCall('guardarArchivo',{nombre:nombre,mime:mime,datos:b64(bytes)});return r&&r.uri?r:{uri:''}}
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:mime}));a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return null}
+async function descargarExtracto(){if(ui.xBusy)return;ui.xBusy=true;ui.xMsg='';ui.xUri='';try{const x=extracto(),r=await bajar(x.name,x.bytes,XMIME);
+ui.xMsg=(r?'Guardado en Descargas como '+x.name+'.':'Listo: '+x.name+'.')+(x.n?'':' No hay movimientos en ese periodo, pero van tus deudas e inversiones.');ui.xUri=r?r.uri:''}
+catch(e){ui.xMsg='No se pudo guardar el archivo. Intenta de nuevo.'}finally{ui.xBusy=false}render()}
+function abrirExtracto(){if(ui.xUri)htCall('abrir',{uri:ui.xUri,mime:XMIME}).catch(()=>{ui.xMsg='No encontré una app para abrir archivos de Excel en este celular.';render()})}
+function vExtracto(){const[d,h]=exRango();
+return '<h2>Extracto en Excel</h2><div class="card">'+segBtns(ui.xr||'mes',[['mes','Este mes'],['ant','Mes anterior'],['ano','Este año'],['todo','Todo']],'setExR')+
+'<div class="grid" style="margin-top:10px"><label class="lbl">Desde<input type="date" value="'+d+'" onchange="ui.xd=this.value;ui.xr=\'x\';ui.xMsg=\'\';render()"></label><label class="lbl">Hasta<input type="date" value="'+h+'" onchange="ui.xh=this.value;ui.xr=\'x\';ui.xMsg=\'\';render()"></label>'+
+'<button class="btn full" onclick="descargarExtracto()">'+(ui.xBusy?'Preparando…':'Descargar Excel')+'</button></div>'+
+'<p class="lbl" style="margin:10px 0 0">Trae movimientos, resumen por mes y categoría, deudas con sus pagos e inversiones. El archivo no va cifrado: guárdalo en un lugar seguro.</p>'+
+(ui.xMsg?'<p class="lbl" style="margin:8px 0 0;color:var(--ink)">'+esc(ui.xMsg)+(ui.xUri?' <button class="btn ghost" onclick="abrirExtracto()">Abrir</button>':'')+'</p>':'')+'</div>'}
+/* ===== Dictar por voz: en el celular, con el reconocedor de Android; la frase se entiende en el dispositivo ===== */
+const vozDia=o=>{const t=new Date();t.setDate(t.getDate()+Math.max(-2,Math.min(0,o.dias|0)));return t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())};
+function vozBuscar(o){const m=+o.monto>0?+o.monto:0;
+return S.tx.filter(x=>(!o.tipo||x.type===o.tipo)&&(!o.catExplicita||x.cat===o.cat)&&(!m||(x.cur===o.moneda?Math.abs(x.amount-m)<0.5:Math.abs(conv(x.amount,x.cur)-conv(m,o.moneda))<1)))
+.sort((a,b)=>(b.date+(b.time||'')).localeCompare(a.date+(a.time||''))||b.id-a.id)[0]||null}
+async function dictar(){if(!WG||ui.vzBusy)return;ui.vzBusy=true;ui.vz={msg:'Escuchando…'};render();let r;
+try{r=await htCall('escuchar',{idioma:LCL(),cg:JSON.stringify(CG),ci:JSON.stringify(CI),moneda:LOC()})}
+catch(e){ui.vzBusy=false;ui.vz={msg:/sin_reconocedor/.test(String(e&&e.message||e))?'Este celular no tiene reconocimiento de voz. Activa la app de Google para usar Dictar.':'No se pudo usar el micrófono. Intenta de nuevo.'};return render()}
+ui.vzBusy=false;if(!r||!r.texto){ui.vz=null;return render()}
+let o={};try{o=JSON.parse(r.orden||'{}')}catch(e){}o.texto=r.texto;
+if(o.accion==='borrar'){const c=vozBuscar(o);ui.vz={o:o,borrar:c?c.id:null,msg:c?'':'No encontré un movimiento que coincida con lo que dijiste.'}}
+else ui.vz={o:o,msg:+o.monto>0?'':'No entendí el valor. Puedes dictar otra vez o corregirlo a mano.'};render()}
+function vozGuardar(){const o=ui.vz&&ui.vz.o,a=o?+o.monto:0;if(!(a>0)||!(o.tipo==='gasto'||o.tipo==='ingreso'))return;
+const date=vozDia(o),cur=/^[A-Z]{3}$/.test(o.moneda||'')?o.moneda:LOC(),L=o.tipo==='gasto'?CG:CI;
+S.tx.push({id:Date.now(),type:o.tipo,amount:a,cur:cur,cat:L.includes(o.cat)?o.cat:L[L.length-1],date:date,time:o.dias?'':nowT(),note:String(o.nota||'').slice(0,80)});
+save();ui.month=date.slice(0,7);ui.wend=ui.month;ui.day=date;ui.vz={msg:(o.tipo==='gasto'?'Egreso':'Ingreso')+' de '+fmt(a,cur)+' guardado.'};render()}
+function vozBorrar(){const id=ui.vz&&ui.vz.borrar;if(!id)return;const x=S.tx.find(t=>t.id===id);if(!x)return;
+S.tx=S.tx.filter(t=>t.id!==id);save();ui.vz={msg:(x.type==='gasto'?'Egreso':'Ingreso')+' de '+fmt(x.amount,x.cur)+' borrado.'};render()}
+function vozCorregir(){const o=ui.vz&&ui.vz.o;if(!o)return;ui.vz=null;ui.type=o.tipo==='ingreso'?'ingreso':'gasto';ui.newDate=vozDia(o);ui.tab='mov';render();
+if(+o.monto>0)$('#t-amt').value=o.monto;const c=$('#t-cur');if(c&&[...c.options].some(p=>p.value===o.moneda))c.value=o.moneda;
+const k=$('#t-cat');if(k&&[...k.options].some(p=>p.value===o.cat))k.value=o.cat;if(o.nota)$('#t-note').value=o.nota;if(o.dias)$('#t-time').value='';$('#t-amt').focus()}
+const vozBtn=()=>WG?'<button class="btn ghost" onclick="dictar()" aria-label="Dictar un movimiento por voz">'+(ui.vzBusy?'Escuchando…':'Dictar')+'</button>':'';
+function vVoz(){const v=ui.vz;if(!v)return '';const o=v.o,cerrar='<button class="btn ghost" onclick="ui.vz=null;render()">'+(o?'Cancelar':'Cerrar')+'</button>';
+let h='';
+if(o&&o.accion==='borrar'&&v.borrar){const x=S.tx.find(t=>t.id===v.borrar);if(!x){ui.vz=null;return ''}
+h='<b>¿Borro este movimiento?</b><small>'+(x.type==='gasto'?'Egreso':'Ingreso')+' de '+fmt(x.amount,x.cur)+' · '+esc(x.cat)+(x.note?' · '+esc(x.note):'')+' · '+x.date+'</small></div><div style="text-align:right"><button class="btn" onclick="vozBorrar()">Sí, borrar</button> '+cerrar}
+else if(o&&o.accion!=='borrar'&&+o.monto>0){
+h='<b>¿Guardo este '+(o.tipo==='ingreso'?'ingreso':'egreso')+'?</b><small>'+fmt(+o.monto,o.moneda)+' · '+esc(o.cat)+(o.nota?' · '+esc(o.nota):'')+' · '+(o.dias===-1?'ayer':o.dias===-2?'anteayer':'hoy')+'</small></div><div style="text-align:right"><button class="btn" onclick="vozGuardar()">Guardar</button> <button class="btn ghost" onclick="vozCorregir()">Corregir</button> '+cerrar}
+else h='<b>'+esc(v.msg||'')+'</b></div><div style="text-align:right">'+(o&&o.accion!=='borrar'?'<button class="btn ghost" onclick="vozCorregir()">Corregir</button> ':'')+cerrar;
+return '<div class="card" style="border-color:var(--gold)"><div class="item" style="border:0;padding:0;gap:10px;flex-wrap:wrap"><div>'+h+'</div></div>'+(o&&o.texto?'<p class="lbl" style="margin:8px 0 0">Escuché: “'+esc(o.texto)+'”</p>':'')+'</div>'}
+/* ===== Consejos: reglas sencillas calculadas en el dispositivo, sin enviar datos ===== */
+const NEC=['Vivienda','Alimentación','Transporte','Salud','Educación','Servicios'];
+const pct=x=>Math.round(x*100)+'%';
+function consejos(){const L=[],mes=today.slice(0,7),prev=lastMonths(mes,4).slice(0,3),conD=prev.filter(m=>S.tx.some(x=>x.date.slice(0,7)===m)),n=conD.length;
+const pagM=m=>S.debts.reduce((s,d)=>s+d.pays.filter(p=>p.date.slice(0,7)===m).reduce((t,p)=>t+conv(p.amount,d.cur),0),0);
+const avg=f=>n?conD.reduce((s,m)=>s+f(m),0)/n:0;
+const aI=avg(m=>sumM(m,'ingreso')),aG=avg(m=>sumM(m,'gasto')),aP=avg(pagM),meses=n===1?'el último mes':'los últimos '+n+' meses';
+const act=S.debts.map(d=>({d:d,b:balNow(d)})).filter(x=>x.b>0);
+// 1. Deudas que no bajan con la cuota actual.
+act.forEach(({d,b})=>{const c=cuotaOf(d),i=b*imOf(d);if(c>0&&c<=i)L.push({w:1,p:10,t:'La cuota de “'+d.name+'” no alcanza para que baje',d:'Los intereses son de unos '+fmt(conv(i,d.cur))+' al mes y la cuota estimada es '+fmt(conv(c,d.cur))+'. Conviene subir la cuota o pedir al banco que la refinancie.'})});
+// 2. Una categoría que este mes ya pasa su promedio.
+if(n>=2){const c0={};S.tx.filter(x=>x.type==='gasto'&&x.date.slice(0,7)===mes).forEach(x=>c0[x.cat]=(c0[x.cat]||0)+conv(x.amount,x.cur));
+let best=null;Object.keys(c0).forEach(k=>{const a=avg(m=>S.tx.filter(x=>x.type==='gasto'&&x.cat===k&&x.date.slice(0,7)===m).reduce((s,x)=>s+conv(x.amount,x.cur),0)),dif=c0[k]-a;
+if(a>0&&c0[k]>a*1.25&&dif>aG*0.05&&(!best||dif>best.dif))best={k:k,v:c0[k],a:a,dif:dif}});
+if(best)L.push({w:1,p:8,t:'En '+best.k+' ya llevas '+fmt(best.v)+' este mes',d:'Es '+pct(best.v/best.a-1)+' más que tu promedio de '+meses+' ('+fmt(best.a)+').'})}
+// 3. Cuánto te queda de lo que ganas.
+if(n&&aI>0){const r=(aI-aG-aP)/aI;
+if(r<0)L.push({w:1,p:9,t:'En '+meses+' salió más dinero del que entró',d:'En promedio, '+fmt(-(aI-aG-aP))+' más al mes, contando gastos y pagos de deudas. Revisa qué gasto puedes bajar primero.'});
+else if(r<0.1)L.push({w:1,p:6,t:'Te queda el '+pct(r)+' de lo que ganas',d:'Es el promedio de '+meses+', después de gastos y pagos de deudas. Una meta común es apartar el 20%.'});
+else if(r>=0.2)L.push({w:0,p:2,t:'Buen ritmo: te queda el '+pct(r)+' de lo que ganas',d:'Es el promedio de '+meses+', después de gastos y pagos de deudas. Está en la meta común del 20% o más.'});
+// 4. Regla 50/30/20.
+const nec=avg(m=>S.tx.filter(x=>x.type==='gasto'&&NEC.includes(x.cat)&&x.date.slice(0,7)===m).reduce((s,x)=>s+conv(x.amount,x.cur),0))+aP,gus=aG+aP-nec;
+if(nec/aI>0.6)L.push({w:1,p:5,t:'Lo básico se lleva el '+pct(nec/aI)+' de tus ingresos',d:'Cuenta vivienda, comida, transporte, salud, educación, servicios y cuotas de deudas. La guía 50/30/20 sugiere cerca del 50%.'});
+else if(gus/aI>0.35)L.push({w:1,p:5,t:'Ocio y otros gastos son el '+pct(gus/aI)+' de tus ingresos',d:'La guía 50/30/20 sugiere que los gustos no pasen del 30%, para poder ahorrar el 20%.'})}
+// 5. Respaldo para emergencias.
+const gm=aG+aP;if(n&&gm>0){const liq=S.inv.filter(x=>x.kind==='CDT'||x.kind==='Fondo').reduce((s,x)=>s+conv(x.value,x.cur),0),mm=liq/gm;
+if(mm<3)L.push({w:1,p:4,t:liq>0?'Tu respaldo cubre '+(Math.round(mm*10)/10).toString().replace('.',',')+' meses de gastos':'Aún no tienes un respaldo para emergencias anotado',d:'Se suele recomendar tener entre 3 y 6 meses de gastos ('+fmt(gm*3)+' a '+fmt(gm*6)+') en algo fácil de retirar, como un CDT corto o un fondo. Solo cuento lo que anotaste como CDT o Fondo.'});
+else L.push({w:0,p:1,t:'Tu respaldo cubre '+Math.round(mm)+' meses de gastos',d:'Está dentro de lo recomendado (3 a 6 meses), contando tus CDT y fondos.'})}
+// 6. Qué deuda pagar primero.
+if(act.length>=2){const o=act.slice().sort((a,b)=>eaOf(b.d)-eaOf(a.d)),hi=o[0],lo=o[o.length-1];
+if(eaOf(hi.d)-eaOf(lo.d)>0.01)L.push({w:2,p:3,t:'Si te sobra dinero, abona primero a “'+hi.d.name+'”',d:'Tiene la tasa más alta ('+(Math.round(eaOf(hi.d)*1000)/10).toString().replace('.',',')+'% efectivo anual). Así pagas menos intereses en total.'})}
+// 7. Peso de las cuotas.
+const cu=act.reduce((s,x)=>s+conv(cuotaOf(x.d),x.d.cur),0),base=n?aI:sumM(mes,'ingreso');
+if(cu>0&&base>0&&cu/base>0.35)L.push({w:1,p:7,t:'Tus cuotas son el '+pct(cu/base)+' de tus ingresos',d:'Lo usual es mantenerlas por debajo del 30% al 35%. Antes de tomar otro crédito, conviene bajar esta cifra.'});
+// 8. Inversiones muy concentradas.
+const ti=S.inv.reduce((s,x)=>s+conv(x.value,x.cur),0);if(S.inv.length>=2&&ti>0){const g=S.inv.map(x=>({x:x,v:conv(x.value,x.cur)})).sort((a,b)=>b.v-a.v)[0];
+if(g.v/ti>0.6)L.push({w:2,p:2,t:'“'+g.x.name+'” es el '+pct(g.v/ti)+' de tus inversiones',d:'Repartir entre varias inversiones baja el riesgo si a una le va mal.'})}
+// 9. Mucho en "Otros".
+const gMes=sumM(mes,'gasto'),otros=S.tx.filter(x=>x.type==='gasto'&&x.cat==='Otros'&&x.date.slice(0,7)===mes).reduce((s,x)=>s+conv(x.amount,x.cur),0);
+if(gMes>0&&otros/gMes>0.25)L.push({w:2,p:1,t:'El '+pct(otros/gMes)+' de tus egresos del mes está en Otros',d:'Si los pasas a una categoría, estos consejos serán más precisos.'});
+return{L:L.sort((a,b)=>b.p-a.p),n:n}}
+function vConsejos(){const c=consejos(),L=c.L,ver=ui.csAll?L:L.slice(0,3);
+return '<h2>Consejos</h2><div class="card">'+(L.length?ver.map(x=>'<div class="item"><div><b style="color:'+(x.w===1?'var(--gold)':x.w===0?'var(--in)':'var(--ink)')+'">'+esc(x.t)+'</b><small>'+esc(x.d)+'</small></div></div>').join('')+
+(L.length>3?'<button class="btn ghost" style="margin-top:8px" onclick="ui.csAll=!ui.csAll;render()">'+(ui.csAll?'Ver menos':'Ver '+(L.length-3)+' más')+'</button>':''):
+'<div class="empty">'+(c.n?'Todo en orden por ahora: no veo nada que necesite tu atención.':'Cuando tengas al menos un mes completo de movimientos, aquí verás consejos sobre tus gastos, tu ahorro y tus deudas.')+'</div>')+
+'<p class="lbl" style="margin:10px 0 0">Se calculan en tu dispositivo con tus datos, sin enviarlos a ningún lado. Son guías generales, no asesoría profesional.</p></div>'}
 const WG_DEF='resumen';
 const WG=(()=>{try{const C=window.Capacitor;return !!(C&&C.isNativePlatform&&C.isNativePlatform()&&C.getPlatform&&C.getPlatform()==='android'&&C.nativePromise)}catch(e){return false}})();
 const wgCall=(m,o)=>{try{return window.Capacitor.nativePromise('MisFinanzasWidget',m,o||{})}catch(e){return Promise.reject(e)}};
@@ -688,7 +855,7 @@ const wgVer=()=>(S.wg||WG_DEF)==='resumen';
 function wgSync(){if(!WG||!KEY)return;clearTimeout(wgT);wgT=setTimeout(()=>{try{
 const n=new Date(),m=n.getFullYear()+'-'+pad(n.getMonth()+1),show=wgVer(),dias={};
 S.tx.filter(x=>x.date.slice(0,7)===m).forEach(x=>{const d=String(Number(x.date.slice(8,10))),v=dias[d]=dias[d]||[0,0];v[x.type==='gasto'?1:0]+=conv(x.amount,x.cur)});
-const cfg={cur:LOC(),curs:usedCur(),cg:CG,ci:CI,ik:['Acciones','ETF','CDT','Fondo','Cripto','Otro'],oculto:!show,pal:S.pal,mode:S.mode};
+const cfg={cur:LOC(),curs:usedCur(),cg:CG,ci:CI,ik:['Acciones','ETF','CDT','Fondo','Cripto','Otro'],oculto:!show,pal:S.pal,mode:S.mode,loc:LCL()};
 const rt={};usedCur().forEach(c=>{const r=rateOf(c);if(r)rt[c]=r});
 const res=show?{month:m,loc:LCL(),view:S.view,rates:rt,dias:dias,at:Date.now(),
 deudas:S.debts.map(d=>({id:d.id,name:d.name,cur:d.cur,bal:balNow(d)})).filter(d=>d.bal>0),inv:S.inv.map(x=>({id:x.id,name:x.name,cur:x.cur,value:x.value}))}:null;
