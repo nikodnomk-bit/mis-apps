@@ -220,6 +220,17 @@
                 android:layout_marginStart="3dp"
                 android:text="@string/wg_b_inv"
                 android:textColor="@color/wg_tinta" />
+
+            <ImageView
+                android:id="@+id/wg_b_voz"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:layout_marginStart="3dp"
+                android:background="@drawable/wg_boton"
+                android:contentDescription="@string/wg_b_voz"
+                android:padding="9dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/wg_mic" />
         </LinearLayout>
     </LinearLayout>
 </FrameLayout>

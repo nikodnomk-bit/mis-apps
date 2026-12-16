@@ -30,9 +30,10 @@ import org.json.JSONObject;
 public class AnotarActivity extends AppCompatActivity {
 
     static final String EXTRA_TIPO = "tipo"; // ingreso, gasto, deuda, inversion
+    static final String EXTRA_VOZ = "voz"; // lo que entendió VozActivity, para confirmarlo
 
-    private static final String[] CG = {"Vivienda", "Alimentación", "Transporte", "Salud", "Educación", "Servicios", "Ocio", "Otros"};
-    private static final String[] CI = {"Salario", "Honorarios", "Ventas", "Otros ingresos"};
+    static final String[] CG = {"Vivienda", "Alimentación", "Transporte", "Salud", "Educación", "Servicios", "Ocio", "Otros"};
+    static final String[] CI = {"Salario", "Honorarios", "Ventas", "Otros ingresos"};
     private static final String[] IK = {"Acciones", "ETF", "CDT", "Fondo", "Cripto", "Otro"};
 
     private String tipo;
@@ -43,6 +44,7 @@ public class AnotarActivity extends AppCompatActivity {
     private EditText monto, nombre, nota, tasa, cuotas, valorActual;
     private Spinner moneda, categoria, lista, tipoTasa, claseInv;
     private JSONArray conocidos;
+    private int dias; // 0 hoy, -1 ayer, -2 anteayer (solo por voz)
 
     @Override
     protected void onCreate(Bundle b) {
@@ -63,6 +65,23 @@ public class AnotarActivity extends AppCompatActivity {
         titulo.setTextSize(21);
         titulo.setTypeface(Typeface.SERIF);
         raiz.addView(titulo);
+
+        JSONObject voz = null;
+        try {
+            String v = getIntent().getStringExtra(EXTRA_VOZ);
+            if (v != null) voz = new JSONObject(v);
+        } catch (JSONException e) {
+            voz = null;
+        }
+        if (voz != null) {
+            TextView oido = new TextView(this);
+            oido.setText("Escuché: “" + voz.optString("texto") + "”. Revisa antes de guardar.");
+            oido.setTextSize(13);
+            oido.setAlpha(0.75f);
+            oido.setPadding(0, dp(6), 0, 0);
+            raiz.addView(oido);
+            dias = Math.max(-2, Math.min(0, voz.optInt("dias", 0)));
+        }
 
         if (tipo.equals("deuda") || tipo.equals("inversion")) {
             RadioGroup rg = new RadioGroup(this);
@@ -113,6 +132,24 @@ public class AnotarActivity extends AppCompatActivity {
         getWindow().setLayout((int) (getResources().getDisplayMetrics().widthPixels * 0.92),
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         armar();
+        if (voz != null && monto != null) {
+            double m = voz.optDouble("monto", 0);
+            if (m > 0) monto.setText(m == Math.rint(m) ? String.valueOf((long) m) : String.valueOf(m).replace('.', ','));
+            elegirValor(moneda, voz.optString("moneda"));
+            elegirValor(categoria, voz.optString("cat"));
+            if (nota != null) nota.setText(voz.optString("nota"));
+            if (dias != 0) titulo.setText(titulo() + (dias == -1 ? " de ayer" : " de anteayer"));
+        }
+    }
+
+    private static void elegirValor(Spinner s, String valor) {
+        if (s == null || valor == null || valor.isEmpty()) return;
+        for (int i = 0; i < s.getCount(); i++) {
+            if (valor.equals(String.valueOf(s.getItemAtPosition(i)))) {
+                s.setSelection(i);
+                return;
+            }
+        }
     }
 
     private String titulo() {
@@ -183,8 +220,9 @@ public class AnotarActivity extends AppCompatActivity {
         try {
             JSONObject o = new JSONObject();
             Date ahora = new Date();
-            o.put("date", new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(ahora));
-            o.put("time", new SimpleDateFormat("HH:mm", Locale.US).format(ahora));
+            Date dia = new Date(ahora.getTime() + dias * 86_400_000L);
+            o.put("date", new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(dia));
+            o.put("time", dias == 0 ? new SimpleDateFormat("HH:mm", Locale.US).format(ahora) : "");
             double a = leer(monto);
             String resumen;
 

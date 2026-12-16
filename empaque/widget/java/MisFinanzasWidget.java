@@ -50,6 +50,8 @@ public class MisFinanzasWidget extends AppWidgetProvider {
             int boton = p.oscura ? R.drawable.wg_boton_oscuro : R.drawable.wg_boton;
             for (int t : new int[] {R.id.wg_b_ingreso, R.id.wg_b_egreso, R.id.wg_b_deuda, R.id.wg_b_inv})
                 v.setInt(t, "setBackgroundResource", boton);
+            v.setInt(R.id.wg_b_voz, "setBackgroundResource", boton);
+            v.setInt(R.id.wg_b_voz, "setColorFilter", p.ink);
 
             v.setImageViewBitmap(R.id.wg_calendario, Calendario.dibujar(p, hoy, ver ? k.dias : null, densidad));
             v.setTextViewText(R.id.wg_mes, ver ? k.mes : Cuentas.mesActual());
@@ -89,6 +91,10 @@ public class MisFinanzasWidget extends AppWidgetProvider {
             v.setOnClickPendingIntent(R.id.wg_b_egreso, anotar(c, "gasto", 2));
             v.setOnClickPendingIntent(R.id.wg_b_deuda, anotar(c, "deuda", 3));
             v.setOnClickPendingIntent(R.id.wg_b_inv, anotar(c, "inversion", 4));
+            Intent voz = new Intent(c, VozActivity.class);
+            voz.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            v.setOnClickPendingIntent(R.id.wg_b_voz,
+                    PendingIntent.getActivity(c, 5, voz, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
             m.updateAppWidget(id, v);
         }
     }

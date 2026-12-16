@@ -8,4 +8,5 @@
     <string name="wg_b_egreso">− Egreso</string>
     <string name="wg_b_deuda">Deuda</string>
     <string name="wg_b_inv">Inversión</string>
+    <string name="wg_b_voz">Dictar por voz</string>
 </resources>

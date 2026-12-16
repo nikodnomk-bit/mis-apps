@@ -10,30 +10,51 @@ for (const f of fs.readdirSync(path.join(__dirname, 'java'))) {
 }
 fs.cpSync(path.join(__dirname, 'res'), path.join(main, 'res'), { recursive: true });
 
-// Registrar el widget y la ventana para anotar en el manifiesto.
+// Registrar en el manifiesto el widget, sus ventanas y lo que necesitan el Excel y la voz.
 const mf = path.join(main, 'AndroidManifest.xml');
 let m = fs.readFileSync(mf, 'utf8');
-if (!m.includes('.MisFinanzasWidget')) {
-  const extra = `
-        <receiver android:name=".MisFinanzasWidget" android:exported="false" android:label="Mis finanzas">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_mis_finanzas_info" />
-        </receiver>
-
-        <activity
-            android:name=".AnotarActivity"
-            android:exported="false"
-            android:excludeFromRecents="true"
-            android:taskAffinity=""
-            android:theme="@style/WgAnotar"
-            android:windowSoftInputMode="stateVisible|adjustResize" />
-    </application>`;
-  if (!m.includes('</application>')) throw new Error('No encontré </application> en AndroidManifest.xml');
-  m = m.replace('</application>', extra.trimStart().replace(/^/, '    '));
-  fs.writeFileSync(mf, m);
+if (!m.includes('</application>')) throw new Error('No encontré </application> en AndroidManifest.xml');
+const enApp = (marca, xml) => {
+  if (!m.includes(marca)) m = m.replace('</application>', xml.trim().split('\n').map(l => '        ' + l).join('\n') + '\n    </application>');
+};
+enApp('.MisFinanzasWidget', `
+<receiver android:name=".MisFinanzasWidget" android:exported="false" android:label="Mis finanzas">
+    <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+    </intent-filter>
+    <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_mis_finanzas_info" />
+</receiver>`);
+enApp('.AnotarActivity', `
+<activity
+    android:name=".AnotarActivity"
+    android:exported="false"
+    android:excludeFromRecents="true"
+    android:taskAffinity=""
+    android:theme="@style/WgAnotar"
+    android:windowSoftInputMode="stateVisible|adjustResize" />`);
+enApp('.VozActivity', `
+<activity
+    android:name=".VozActivity"
+    android:exported="false"
+    android:excludeFromRecents="true"
+    android:taskAffinity=""
+    android:theme="@style/WgVoz" />`);
+enApp('.ArchivosProvider', `
+<provider
+    android:name=".ArchivosProvider"
+    android:authorities="\${applicationId}.misfinanzas.archivos"
+    android:exported="false"
+    android:grantUriPermissions="true">
+    <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/wg_archivos" />
+</provider>`);
+// Android 11 o más nuevo: permite ver si hay reconocimiento de voz instalado.
+if (!m.includes('android.speech.action.RECOGNIZE_SPEECH')) {
+  const q = '    <queries>\n        <intent>\n            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />\n        </intent>\n    </queries>\n\n';
+  const i = m.indexOf('<application');
+  if (i < 0) throw new Error('No encontré <application en AndroidManifest.xml');
+  m = m.slice(0, i) + q.trimStart() + '    ' + m.slice(i);
 }
+fs.writeFileSync(mf, m);
 
 // Registrar el puente entre la app web y el widget.
 const ma = path.join(pkg, 'MainActivity.java');
@@ -41,12 +62,13 @@ let a = fs.readFileSync(ma, 'utf8');
 if (!a.includes('WidgetPlugin')) {
   const antes = 'super.onCreate(savedInstanceState);';
   if (a.includes(antes)) {
-    a = a.replace(antes, 'registerPlugin(WidgetPlugin.class);\n        ' + antes);
+    a = a.replace(antes, 'registerPlugin(WidgetPlugin.class);\n        registerPlugin(HerramientasPlugin.class);\n        ' + antes);
   } else if (/extends BridgeActivity\s*\{\s*\}/.test(a)) {
     a = a.replace(/extends BridgeActivity\s*\{\s*\}/, `extends BridgeActivity {
     @Override
     protected void onCreate(android.os.Bundle savedInstanceState) {
         registerPlugin(WidgetPlugin.class);
+        registerPlugin(HerramientasPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }`);
@@ -55,4 +77,4 @@ if (!a.includes('WidgetPlugin')) {
   }
   fs.writeFileSync(ma, a);
 }
-console.log('Widget agregado al proyecto Android');
+console.log('Widget, Excel y voz agregados al proyecto Android');
