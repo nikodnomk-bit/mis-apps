@@ -108,6 +108,7 @@ public class HerramientasPlugin extends Plugin {
 
     @PluginMethod
     public void escuchar(PluginCall call) {
+        Idioma.desde(getContext());
         Intent i = VozActivity.intento(call.getString("idioma", "es-CO"));
         if (i.resolveActivity(getContext().getPackageManager()) == null) {
             call.reject("sin_reconocedor");

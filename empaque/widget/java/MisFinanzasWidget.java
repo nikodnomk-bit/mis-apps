@@ -51,6 +51,7 @@ public class MisFinanzasWidget extends AppWidgetProvider {
 
     static void actualizar(Context c, AppWidgetManager m, int[] ids) {
         JSONObject cfg = WidgetDatos.config(c);
+        Idioma.fijar(cfg.optString("lang", "es"));
         JSONArray pendientes = WidgetDatos.pendientes(c);
         Cuentas k = cfg.optBoolean("oculto", false) ? null
                 : Cuentas.calcular(WidgetDatos.resumen(c), pendientes, WidgetDatos.diaElegido(c));
@@ -84,6 +85,15 @@ public class MisFinanzasWidget extends AppWidgetProvider {
             v.setInt(R.id.wg_b_voz, "setBackgroundResource", boton);
             v.setInt(R.id.wg_b_voz, "setColorFilter", p.ink);
 
+            // Textos fijos en el idioma de la app.
+            v.setTextViewText(R.id.wg_marca, Idioma.t("◆  Mis finanzas"));
+            v.setTextViewText(R.id.wg_t_hoy, Idioma.t("Este día"));
+            v.setTextViewText(R.id.wg_t_bal, Idioma.t("Balance"));
+            v.setTextViewText(R.id.wg_b_ingreso, Idioma.t("+ Ingreso"));
+            v.setTextViewText(R.id.wg_b_egreso, Idioma.t("− Egreso"));
+            v.setTextViewText(R.id.wg_b_deuda, Idioma.t("Deuda"));
+            v.setTextViewText(R.id.wg_b_inv, Idioma.t("Inversión"));
+            v.setContentDescription(R.id.wg_b_voz, Idioma.t("Dictar por voz"));
             dibujarMes(c, v, p, hoy, k, densidad, compacto);
             v.setTextViewText(R.id.wg_mes, ver ? k.mes : Cuentas.mesActual());
             v.setViewVisibility(R.id.wg_cifras, ver ? View.VISIBLE : View.GONE);
@@ -98,7 +108,7 @@ public class MisFinanzasWidget extends AppWidgetProvider {
                 v.setTextViewText(R.id.wg_balance, k.balance);
                 v.setTextColor(R.id.wg_balance, k.negativo ? p.out : p.in);
                 // En 3x3 el balance va junto al día para dejar sitio a los movimientos y los precios.
-                v.setTextViewText(R.id.wg_dia_bal, "Balance " + k.balance);
+                v.setTextViewText(R.id.wg_dia_bal, Idioma.t("Balance") + " " + k.balance);
                 v.setTextColor(R.id.wg_dia_bal, k.negativo ? p.out : p.in);
                 v.setViewVisibility(R.id.wg_dia_bal, compacto ? View.VISIBLE : View.GONE);
                 v.setViewVisibility(R.id.wg_fila_bal, compacto ? View.GONE : View.VISIBLE);
@@ -108,20 +118,20 @@ public class MisFinanzasWidget extends AppWidgetProvider {
                 v.setViewVisibility(R.id.wg_movs3, compacto ? View.GONE : View.VISIBLE);
                 v.setTextViewText(R.id.wg_precios, k.precios);
                 v.setViewVisibility(R.id.wg_precios, k.precios.isEmpty() ? View.GONE : View.VISIBLE);
-                v.setTextViewText(R.id.wg_extra, "Deuda " + k.deuda + "  ·  Inversiones " + k.inversiones);
+                v.setTextViewText(R.id.wg_extra, Idioma.t("Deuda") + " " + k.deuda + "  ·  " + Idioma.t("Inversiones") + " " + k.inversiones);
                 v.setViewVisibility(R.id.wg_fila_acum, compacto ? View.GONE : View.VISIBLE);
                 v.setViewVisibility(R.id.wg_extra, compacto ? View.GONE : View.VISIBLE);
             } else {
                 v.setTextViewText(R.id.wg_aviso, cfg.length() == 0
-                        ? "Abre Mis finanzas una vez para enlazar el widget."
-                        : "Cifras ocultas. Lo que anotes se guarda al abrir la app.");
+                        ? Idioma.t("Abre Mis finanzas una vez para enlazar el widget.")
+                        : Idioma.t("Cifras ocultas. Lo que anotes se guarda al abrir la app."));
             }
             String estado;
-            if (ver && pend == 1) estado = "Incluye 1 anotación del widget";
-            else if (ver && pend > 1) estado = "Incluye " + pend + " anotaciones del widget";
-            else if (pend == 1) estado = "1 anotación se guarda al abrir la app";
-            else if (pend > 1) estado = pend + " anotaciones se guardan al abrir la app";
-            else estado = ver && !compacto ? "Actualizado " + k.actualizado : "";
+            if (ver && pend == 1) estado = Idioma.t("Incluye 1 anotación del widget");
+            else if (ver && pend > 1) estado = Idioma.f("Incluye %d anotaciones del widget", pend);
+            else if (pend == 1) estado = Idioma.t("1 anotación se guarda al abrir la app");
+            else if (pend > 1) estado = Idioma.f("%d anotaciones se guardan al abrir la app", pend);
+            else estado = ver && !compacto ? Idioma.t("Actualizado") + " " + k.actualizado : "";
             v.setTextViewText(R.id.wg_estado, estado);
             v.setViewVisibility(R.id.wg_estado, estado.isEmpty() ? View.GONE : View.VISIBLE);
 
@@ -145,7 +155,7 @@ public class MisFinanzasWidget extends AppWidgetProvider {
     /** Pone cada día en su celda, con su toque, y oculta las semanas que el mes no usa. */
     private static void dibujarMes(Context c, RemoteViews v, Paleta p, Calendar hoy, Cuentas k, float densidad, boolean compacto) {
         for (int i = 0; i < 7; i++) {
-            v.setTextViewText(LETRAS[i], Calendario.DIAS[i]);
+            v.setTextViewText(LETRAS[i], Idioma.letras()[i]);
             v.setTextColor(LETRAS[i], i == 0 ? p.domingo : p.mut);
         }
         Calendar uno = (Calendar) hoy.clone();
@@ -164,7 +174,7 @@ public class MisFinanzasWidget extends AppWidgetProvider {
             v.setViewVisibility(CELDAS[i], View.VISIBLE);
             v.setImageViewBitmap(CELDAS[i], Calendario.dia(p, d, i % 7 == 0, d == dHoy, d == visto,
                     k == null ? null : k.dias.get(d), densidad, compacto));
-            v.setContentDescription(CELDAS[i], "Ver el " + d);
+            v.setContentDescription(CELDAS[i], Idioma.t("Ver el día") + " " + d);
             Intent t = new Intent(c, MisFinanzasWidget.class);
             t.setAction(ACCION_DIA);
             t.putExtra(EXTRA_DIA, d);
@@ -176,18 +186,18 @@ public class MisFinanzasWidget extends AppWidgetProvider {
     /** Movimientos del día: categoría y monto en verde o rojo. En una línea (3x3) o hasta tres. */
     private static CharSequence movimientos(Cuentas k, Paleta p, boolean unaLinea) {
         int n = k.movimientos.size();
-        if (n == 0) return "Sin movimientos este día.";
+        if (n == 0) return Idioma.t("Sin movimientos este día.");
         SpannableStringBuilder b = new SpannableStringBuilder();
         int mostrar = unaLinea || n <= 3 ? n : 2;
         for (int i = 0; i < mostrar; i++) {
             Cuentas.Mov m = k.movimientos.get(i);
             if (i > 0) b.append(unaLinea ? "  ·  " : "\n");
-            b.append(m.cat.isEmpty() ? "Sin categoría" : m.cat).append(" ");
+            b.append(m.cat.isEmpty() ? Idioma.t("Sin categoría") : Idioma.t(m.cat)).append(" ");
             int ini = b.length();
             b.append(m.monto);
             b.setSpan(new ForegroundColorSpan(m.gasto ? p.out : p.in), ini, b.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
-        if (mostrar < n) b.append("\ny ").append(String.valueOf(n - mostrar)).append(" más");
+        if (mostrar < n) b.append("\n").append(Idioma.f("y %d más", n - mostrar));
         return b;
     }
 

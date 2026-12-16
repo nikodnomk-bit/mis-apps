@@ -52,6 +52,7 @@ public class AnotarActivity extends AppCompatActivity {
         tipo = getIntent().getStringExtra(EXTRA_TIPO);
         if (tipo == null) tipo = "gasto";
         cfg = WidgetDatos.config(this);
+        Idioma.fijar(cfg.optString("lang", "es"));
         res = cfg.optBoolean("oculto", false) ? null : WidgetDatos.resumen(this);
 
         ScrollView sv = new ScrollView(this);
@@ -75,7 +76,7 @@ public class AnotarActivity extends AppCompatActivity {
         }
         if (voz != null) {
             TextView oido = new TextView(this);
-            oido.setText("Escuché: “" + voz.optString("texto") + "”. Revisa antes de guardar.");
+            oido.setText(Idioma.t("Escuché:") + " “" + voz.optString("texto") + "”. " + Idioma.t("Revisa antes de guardar."));
             oido.setTextSize(13);
             oido.setAlpha(0.75f);
             oido.setPadding(0, dp(6), 0, 0);
@@ -90,8 +91,8 @@ public class AnotarActivity extends AppCompatActivity {
             RadioButton z = new RadioButton(this);
             a.setId(View.generateViewId());
             z.setId(View.generateViewId());
-            a.setText(tipo.equals("deuda") ? "Pago a una deuda" : "Nueva inversión");
-            z.setText(tipo.equals("deuda") ? "Nueva deuda" : "Actualizar valor");
+            a.setText(Idioma.t(tipo.equals("deuda") ? "Pago a una deuda" : "Nueva inversión"));
+            z.setText(Idioma.t(tipo.equals("deuda") ? "Nueva deuda" : "Actualizar valor"));
             rg.addView(a);
             rg.addView(z);
             rg.check(a.getId());
@@ -108,7 +109,7 @@ public class AnotarActivity extends AppCompatActivity {
         raiz.addView(campos);
 
         TextView aviso = new TextView(this);
-        aviso.setText("Se guarda en tus datos cifrados la próxima vez que abras Mis finanzas.");
+        aviso.setText(Idioma.t("Se guarda en tus datos cifrados la próxima vez que abras Mis finanzas."));
         aviso.setTextSize(12);
         aviso.setAlpha(0.7f);
         aviso.setPadding(0, dp(10), 0, 0);
@@ -118,10 +119,10 @@ public class AnotarActivity extends AppCompatActivity {
         acciones.setGravity(Gravity.END);
         acciones.setPadding(0, dp(8), 0, 0);
         Button cancelar = new Button(this, null, android.R.attr.borderlessButtonStyle);
-        cancelar.setText("Cancelar");
+        cancelar.setText(Idioma.t("Cancelar"));
         cancelar.setOnClickListener(v -> finish());
         Button guardar = new Button(this, null, android.R.attr.borderlessButtonStyle);
-        guardar.setText("Guardar");
+        guardar.setText(Idioma.t("Guardar"));
         guardar.setTextColor(getColor(R.color.wg_oro));
         guardar.setOnClickListener(v -> guardar());
         acciones.addView(cancelar);
@@ -138,14 +139,16 @@ public class AnotarActivity extends AppCompatActivity {
             elegirValor(moneda, voz.optString("moneda"));
             elegirValor(categoria, voz.optString("cat"));
             if (nota != null) nota.setText(voz.optString("nota"));
-            if (dias != 0) titulo.setText(titulo() + (dias == -1 ? " de ayer" : " de anteayer"));
+            if (dias != 0) titulo.setText(titulo() + " · " + Idioma.t(dias == -1 ? "ayer" : "anteayer"));
         }
     }
 
     private static void elegirValor(Spinner s, String valor) {
         if (s == null || valor == null || valor.isEmpty()) return;
+        String[] originales = s.getTag() instanceof String[] ? (String[]) s.getTag() : null;
         for (int i = 0; i < s.getCount(); i++) {
-            if (valor.equals(String.valueOf(s.getItemAtPosition(i)))) {
+            String x = originales != null && i < originales.length ? originales[i] : String.valueOf(s.getItemAtPosition(i));
+            if (valor.equals(x)) {
                 s.setSelection(i);
                 return;
             }
@@ -154,10 +157,10 @@ public class AnotarActivity extends AppCompatActivity {
 
     private String titulo() {
         switch (tipo) {
-            case "ingreso": return "Anotar ingreso";
-            case "deuda": return "Anotar en deudas";
-            case "inversion": return "Anotar en inversiones";
-            default: return "Anotar egreso";
+            case "ingreso": return Idioma.t("Anotar ingreso");
+            case "deuda": return Idioma.t("Anotar en deudas");
+            case "inversion": return Idioma.t("Anotar en inversiones");
+            default: return Idioma.t("Anotar egreso");
         }
     }
 
@@ -170,35 +173,35 @@ public class AnotarActivity extends AppCompatActivity {
         switch (tipo) {
             case "ingreso":
             case "gasto":
-                monto = numero("Monto");
+                monto = numero(Idioma.t("Monto"));
                 moneda = monedas();
-                categoria = opciones(lista(tipo.equals("ingreso") ? "ci" : "cg", tipo.equals("ingreso") ? CI : CG));
-                nota = texto("Nota (opcional)", 80);
+                categoria = opciones(lista(tipo.equals("ingreso") ? "ci" : "cg", tipo.equals("ingreso") ? CI : CG), true);
+                nota = texto(Idioma.t("Nota (opcional)"), 80);
                 break;
             case "deuda":
                 if (!alterno) {
-                    elegir("deudas", "Nombre de la deuda, igual que en la app");
-                    monto = numero("Valor del pago");
+                    elegir("deudas", Idioma.t("Nombre de la deuda, igual que en la app"));
+                    monto = numero(Idioma.t("Valor del pago"));
                 } else {
-                    nombre = texto("Nombre (ej. Crédito de libre inversión)", 60);
-                    monto = numero("Valor del crédito");
+                    nombre = texto(Idioma.t("Nombre (ej. Crédito de libre inversión)"), 60);
+                    monto = numero(Idioma.t("Valor del crédito"));
                     moneda = monedas();
-                    tasa = numero("Tasa de interés (%)");
-                    tipoTasa = opciones(new String[] {"Efectiva anual", "Efectiva mensual"});
-                    cuotas = numero("Número de cuotas");
+                    tasa = numero(Idioma.t("Tasa de interés (%)"));
+                    tipoTasa = opciones(new String[] {"Efectiva anual", "Efectiva mensual"}, true);
+                    cuotas = numero(Idioma.t("Número de cuotas"));
                     cuotas.setInputType(InputType.TYPE_CLASS_NUMBER);
                 }
                 break;
             default:
                 if (!alterno) {
-                    nombre = texto("Nombre (ej. Acciones Bancolombia, CDT, ETF)", 60);
-                    claseInv = opciones(lista("ik", IK));
+                    nombre = texto(Idioma.t("Nombre (ej. Acciones Bancolombia, CDT, ETF)"), 60);
+                    claseInv = opciones(lista("ik", IK), true);
                     moneda = monedas();
-                    monto = numero("Valor invertido");
-                    valorActual = numero("Valor actual (opcional)");
+                    monto = numero(Idioma.t("Valor invertido"));
+                    valorActual = numero(Idioma.t("Valor actual (opcional)"));
                 } else {
-                    elegir("inv", "Nombre de la inversión, igual que en la app");
-                    monto = numero("Nuevo valor actual");
+                    elegir("inv", Idioma.t("Nombre de la inversión, igual que en la app"));
+                    monto = numero(Idioma.t("Nuevo valor actual"));
                 }
         }
     }
@@ -210,7 +213,7 @@ public class AnotarActivity extends AppCompatActivity {
             conocidos = a;
             List<String> n = new ArrayList<>();
             for (int i = 0; i < a.length(); i++) n.add(a.optJSONObject(i).optString("name"));
-            lista = opciones(n.toArray(new String[0]));
+            lista = opciones(n.toArray(new String[0]), false);
         } else {
             nombre = texto(pista, 60);
         }
@@ -227,58 +230,58 @@ public class AnotarActivity extends AppCompatActivity {
             String resumen;
 
             if (tipo.equals("ingreso") || tipo.equals("gasto")) {
-                if (!(a > 0)) { error(monto, "Escribe un monto mayor a cero."); return; }
+                if (!(a > 0)) { error(monto, Idioma.t("Escribe un monto mayor a cero.")); return; }
                 o.put("k", "tx").put("type", tipo).put("amount", a).put("cur", sel(moneda))
                         .put("cat", sel(categoria)).put("note", nota.getText().toString().trim());
-                resumen = (tipo.equals("ingreso") ? "Ingreso" : "Egreso") + " anotado";
+                resumen = Idioma.t(tipo.equals("ingreso") ? "Ingreso anotado" : "Egreso anotado");
             } else if (tipo.equals("deuda") && !alterno) {
-                if (!referencia(o, "deuda")) return;
-                if (!(a > 0)) { error(monto, "Escribe el valor del pago."); return; }
+                if (!referencia(o, "Escribe el nombre de la deuda.")) return;
+                if (!(a > 0)) { error(monto, Idioma.t("Escribe el valor del pago.")); return; }
                 o.put("k", "pago").put("amount", a);
-                resumen = "Pago anotado";
+                resumen = Idioma.t("Pago anotado");
             } else if (tipo.equals("deuda")) {
                 String n = nombre.getText().toString().trim();
-                if (n.isEmpty()) { error(nombre, "Escribe el nombre."); return; }
-                if (!(a > 0)) { error(monto, "Escribe el valor del crédito."); return; }
+                if (n.isEmpty()) { error(nombre, Idioma.t("Escribe el nombre.")); return; }
+                if (!(a > 0)) { error(monto, Idioma.t("Escribe el valor del crédito.")); return; }
                 double t = leer(tasa);
                 if (Double.isNaN(t)) t = 0;
-                if (t < 0) { error(tasa, "La tasa no puede ser negativa."); return; }
+                if (t < 0) { error(tasa, Idioma.t("La tasa no puede ser negativa.")); return; }
                 double k = leer(cuotas);
-                if (!(k >= 1)) { error(cuotas, "Escribe el número de cuotas."); return; }
+                if (!(k >= 1)) { error(cuotas, Idioma.t("Escribe el número de cuotas.")); return; }
                 o.put("k", "deuda").put("name", n).put("amount", a).put("cur", sel(moneda)).put("rate", t)
                         .put("rtype", tipoTasa.getSelectedItemPosition() == 1 ? "mensual" : "anual")
                         .put("n", Math.round(k));
-                resumen = "Deuda anotada";
+                resumen = Idioma.t("Deuda anotada");
             } else if (!alterno) {
                 String n = nombre.getText().toString().trim();
-                if (n.isEmpty()) { error(nombre, "Escribe el nombre."); return; }
-                if (!(a >= 0)) { error(monto, "Escribe el valor invertido."); return; }
+                if (n.isEmpty()) { error(nombre, Idioma.t("Escribe el nombre.")); return; }
+                if (!(a >= 0)) { error(monto, Idioma.t("Escribe el valor invertido.")); return; }
                 o.put("k", "inv").put("name", n).put("kind", sel(claseInv)).put("cur", sel(moneda)).put("cost", a);
                 double v = leer(valorActual);
                 if (!Double.isNaN(v)) {
-                    if (v < 0) { error(valorActual, "Escribe un valor actual válido."); return; }
+                    if (v < 0) { error(valorActual, Idioma.t("Escribe un valor actual válido.")); return; }
                     o.put("value", v);
                 }
-                resumen = "Inversión anotada";
+                resumen = Idioma.t("Inversión anotada");
             } else {
-                if (!referencia(o, "inversión")) return;
-                if (!(a >= 0)) { error(monto, "Escribe un valor actual válido."); return; }
+                if (!referencia(o, "Escribe el nombre de la inversión.")) return;
+                if (!(a >= 0)) { error(monto, Idioma.t("Escribe un valor actual válido.")); return; }
                 o.put("k", "valor").put("value", a);
-                resumen = "Valor anotado";
+                resumen = Idioma.t("Valor anotado");
             }
 
             o.put("id", WidgetDatos.nuevoId(this));
             WidgetDatos.agregar(this, o);
             WidgetDatos.refrescar(this);
-            Toast.makeText(this, resumen + ". Ya se ve en el widget.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, resumen + ". " + Idioma.t("Ya se ve en el widget."), Toast.LENGTH_SHORT).show();
             finish();
         } catch (JSONException | RuntimeException e) {
-            Toast.makeText(this, "No se pudo anotar. Inténtalo de nuevo.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, Idioma.t("No se pudo anotar. Inténtalo de nuevo."), Toast.LENGTH_LONG).show();
         }
     }
 
     /** Pone el id y el nombre de la deuda o inversión elegida. */
-    private boolean referencia(JSONObject o, String que) throws JSONException {
+    private boolean referencia(JSONObject o, String falta) throws JSONException {
         if (lista != null && conocidos != null) {
             JSONObject x = conocidos.optJSONObject(lista.getSelectedItemPosition());
             if (x == null) return false;
@@ -286,7 +289,7 @@ public class AnotarActivity extends AppCompatActivity {
             return true;
         }
         String n = nombre.getText().toString().trim();
-        if (n.isEmpty()) { error(nombre, "Escribe el nombre de la " + que + "."); return false; }
+        if (n.isEmpty()) { error(nombre, Idioma.t(falta)); return false; }
         o.put("name", n);
         return true;
     }
@@ -321,15 +324,19 @@ public class AnotarActivity extends AppCompatActivity {
 
     private Spinner monedas() {
         String[] m = lista("curs", new String[] {"COP", "USD"});
-        Spinner s = opciones(m);
+        Spinner s = opciones(m, false);
         String local = cfg.optString("cur", m[0]);
         for (int i = 0; i < m.length; i++) if (m[i].equals(local)) s.setSelection(i);
         return s;
     }
 
-    private Spinner opciones(String[] items) {
+    /** Lista desplegable. Con traducir, se ve en el idioma de la app pero se guarda el nombre original. */
+    private Spinner opciones(String[] items, boolean traducir) {
         Spinner s = new Spinner(this);
-        ArrayAdapter<String> ad = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, items);
+        String[] vistos = items.clone();
+        if (traducir) for (int i = 0; i < vistos.length; i++) vistos[i] = Idioma.t(vistos[i]);
+        s.setTag(items);
+        ArrayAdapter<String> ad = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, vistos);
         ad.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         s.setAdapter(ad);
         s.setPadding(0, dp(8), 0, dp(4));
@@ -354,7 +361,10 @@ public class AnotarActivity extends AppCompatActivity {
     }
 
     private static String sel(Spinner s) {
-        Object o = s == null ? null : s.getSelectedItem();
+        if (s == null) return "";
+        int i = s.getSelectedItemPosition();
+        if (s.getTag() instanceof String[] && i >= 0 && i < ((String[]) s.getTag()).length) return ((String[]) s.getTag())[i];
+        Object o = s.getSelectedItem();
         return o == null ? "" : o.toString();
     }
 

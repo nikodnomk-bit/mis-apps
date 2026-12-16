@@ -22,7 +22,7 @@ public class VozActivity extends AppCompatActivity {
         Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
         i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
         i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, idioma);
-        i.putExtra(RecognizerIntent.EXTRA_PROMPT, "Di por ejemplo: gasté 20 mil en transporte");
+        i.putExtra(RecognizerIntent.EXTRA_PROMPT, Idioma.t("Di por ejemplo: gasté 20 mil en transporte"));
         i.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1);
         return i;
     }
@@ -32,10 +32,11 @@ public class VozActivity extends AppCompatActivity {
         super.onCreate(b);
         if (b != null) return; // ya está escuchando
         JSONObject cfg = WidgetDatos.config(this);
+        Idioma.fijar(cfg.optString("lang", "es"));
         try {
             startActivityForResult(intento(cfg.optString("loc", "es-CO")), PEDIDO);
         } catch (ActivityNotFoundException e) {
-            Toast.makeText(this, "Este celular no tiene reconocimiento de voz. Instala o activa la app de Google.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, Idioma.t("Este celular no tiene reconocimiento de voz. Instala o activa la app de Google."), Toast.LENGTH_LONG).show();
             finish();
         }
     }
@@ -57,7 +58,7 @@ public class VozActivity extends AppCompatActivity {
         JSONObject o = Voz.interpretar(texto, lista(cfg.optJSONArray("cg"), AnotarActivity.CG),
                 lista(cfg.optJSONArray("ci"), AnotarActivity.CI), cfg.optString("cur", "COP"));
         if ("borrar".equals(o.optString("accion"))) {
-            Toast.makeText(this, "Para borrar por voz, abre Mis finanzas y usa Dictar en Registro.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, Idioma.t("Para borrar por voz, abre Mis finanzas y usa Dictar en Registro."), Toast.LENGTH_LONG).show();
             finish();
             return;
         }

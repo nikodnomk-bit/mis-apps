@@ -20,9 +20,6 @@ import org.json.JSONObject;
  */
 final class Cuentas {
 
-    private static final String[] MESES = {"enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
-            "agosto", "septiembre", "octubre", "noviembre", "diciembre"};
-    private static final String[] MN = {"ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"};
     private static final List<String> SIN_DECIMALES = Arrays.asList("COP", "CLP", "PYG", "CRC");
 
     String mes, dia, acumulado, hoyIng, hoyEgr, acumIng, acumEgr, balance, deuda, inversiones, actualizado, precios;
@@ -176,10 +173,9 @@ final class Cuentas {
                 hg = e.getValue()[1];
             }
         }
-        String mesCorto = MN[hoy.get(Calendar.MONTH)];
-        k.mes = mayuscula(MESES[hoy.get(Calendar.MONTH)]) + " " + hoy.get(Calendar.YEAR);
-        k.dia = dVer + " DE " + mesCorto.toUpperCase(Locale.ROOT);
-        k.acumulado = "Del 1 al " + dVer + " de " + mesCorto;
+        k.mes = mayuscula(Idioma.mes(hoy.get(Calendar.MONTH))) + " " + hoy.get(Calendar.YEAR);
+        k.dia = Idioma.dia(dVer, hoy.get(Calendar.MONTH));
+        k.acumulado = Idioma.acumulado(dVer, hoy.get(Calendar.MONTH));
         k.precios = k.precios(String.format(Locale.US, "%s-%02d", esteMes, dVer));
         k.hoyIng = "+" + k.fmt(hi);
         k.hoyEgr = "−" + k.fmt(hg);
@@ -191,7 +187,7 @@ final class Cuentas {
         k.inversiones = k.fmt(totalInv);
         Calendar at = Calendar.getInstance();
         at.setTime(new Date(base.optLong("at", System.currentTimeMillis())));
-        k.actualizado = at.get(Calendar.DAY_OF_MONTH) + " " + MN[at.get(Calendar.MONTH)] + ", "
+        k.actualizado = Idioma.fechaCorta(at.get(Calendar.DAY_OF_MONTH), at.get(Calendar.MONTH)) + ", "
                 + String.format(Locale.US, "%02d:%02d", at.get(Calendar.HOUR_OF_DAY), at.get(Calendar.MINUTE));
         return k;
     }
@@ -203,7 +199,7 @@ final class Cuentas {
     /** Título del mes actual, para cuando no hay cifras. */
     static String mesActual() {
         Calendar hoy = Calendar.getInstance();
-        return mayuscula(MESES[hoy.get(Calendar.MONTH)]) + " " + hoy.get(Calendar.YEAR);
+        return mayuscula(Idioma.mes(hoy.get(Calendar.MONTH))) + " " + hoy.get(Calendar.YEAR);
     }
 
     /** La deuda o inversión a la que se refiere una anotación: por id, o por nombre. */
@@ -255,17 +251,17 @@ final class Cuentas {
         if (u != null) {
             String c = u.optString("c", vista), k = u.optString("k");
             if ("tuya".equals(k)) {
-                if (u.optDouble("v", 0) > 0) partes.add("Dólar " + fmt(u.optDouble("v"), c) + " (tu tasa)");
+                if (u.optDouble("v", 0) > 0) partes.add(Idioma.t("Dólar") + " " + fmt(u.optDouble("v"), c) + " " + Idioma.t("(tu tasa)"));
             } else {
                 String[] v = buscarPrecio(u.optJSONObject("h"), dia);
                 // La TRM rige hasta la siguiente (fines de semana y festivos usan la anterior): solo se aclara la fecha si es vieja.
-                if (v != null) partes.add(("trm".equals(k) ? "TRM " + fmt(Double.parseDouble(v[1]), c, 0) : "Dólar " + fmt(Double.parseDouble(v[1]), c))
+                if (v != null) partes.add(("trm".equals(k) ? "TRM " + fmt(Double.parseDouble(v[1]), c, 0) : Idioma.t("Dólar") + " " + fmt(Double.parseDouble(v[1]), c))
                         + ("trm".equals(k) && diasEntre(v[0], dia) <= 4 ? "" : deOtroDia(v[0], dia)));
             }
         }
         String[] o = buscarPrecio(px.optJSONObject("xau"), dia);
-        if (o != null) partes.add("Oro " + fmt(Double.parseDouble(o[1]), "USD", 0) + "/oz" + deOtroDia(o[0], dia));
-        if (partes.isEmpty()) return u == null && px.optJSONObject("xau") == null ? "" : "Sin dólar ni oro guardados para este día";
+        if (o != null) partes.add(Idioma.t("Oro") + " " + fmt(Double.parseDouble(o[1]), "USD", 0) + "/oz" + deOtroDia(o[0], dia));
+        if (partes.isEmpty()) return u == null && px.optJSONObject("xau") == null ? "" : Idioma.t("Sin dólar ni oro guardados para este día");
         return String.join("  ·  ", partes);
     }
 
@@ -293,7 +289,7 @@ final class Cuentas {
     private static String deOtroDia(String f, String dia) {
         if (f.equals(dia) || f.length() < 10) return "";
         try {
-            return " (" + Integer.parseInt(f.substring(8, 10)) + " " + MN[Integer.parseInt(f.substring(5, 7)) - 1] + ")";
+            return " (" + Idioma.fechaCorta(Integer.parseInt(f.substring(8, 10)), Integer.parseInt(f.substring(5, 7)) - 1) + ")";
         } catch (RuntimeException e) {
             return "";
         }

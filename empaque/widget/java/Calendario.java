@@ -11,7 +11,6 @@ import android.graphics.Typeface;
  */
 final class Calendario {
 
-    static final String[] DIAS = {"D", "L", "M", "M", "J", "V", "S"};
 
     private Calendario() {}
 
