@@ -771,6 +771,57 @@ return '<h2>Extracto en Excel</h2><div class="card">'+segBtns(ui.xr||'mes',[['me
 '<button class="btn full" onclick="descargarExtracto()">'+(ui.xBusy?'Preparando…':'Descargar Excel')+'</button></div>'+
 '<p class="lbl" style="margin:10px 0 0">Trae movimientos, resumen por mes y categoría, deudas con sus pagos e inversiones. El archivo no va cifrado: guárdalo en un lugar seguro.</p>'+
 (ui.xMsg?'<p class="lbl" style="margin:8px 0 0;color:var(--ink)">'+esc(ui.xMsg)+(ui.xUri?' <button class="btn ghost" onclick="abrirExtracto()">Abrir</button>':'')+'</p>':'')+'</div>'}
+/* Intérprete de frases en JavaScript, igual al de Voz.java, para Windows y el navegador. */
+const VZ=(()=>{const B=['borra','borrar','borre','borres','elimina','eliminar','elimine','quita','quitar','quite','deshaz','deshacer','anula','anular','anule'],
+I=['recibi','recibo','recibimos','pagaron','pagan','consignaron','llego','entro','entraron','cobre','gane','ganamos','ingreso','ingresos','vendi','vendimos','salario','sueldo','nomina','quincena','honorarios'],
+G=['gaste','gasto','gastos','gastamos','pague','pagamos','pago','compre','compramos','egreso','egresos','cobraron','invite','mercado'],
+V=['anota','anotar','anote','registra','registrar','registre','agrega','agregar','agregue','pon','poner','apunta','apuntar','me','hoy','ayer','anteayer','antier'],
+R=['en','de','del','por','para','el','la','los','las','un','una','unos','unas','y','a','al','que','mi','mis','con','lo','pesos','peso','plata','valor','movimiento','ultimo','ultima'],
+K=['salario','sueldo','nomina','quincena','honorarios','mercado'],
+C=[['transporte','taxi','uber','didi','cabify','indriver','bus','buseta','transmilenio','metro','sitp','gasolina','combustible','pasaje','pasajes','parqueadero','parqueo','peaje','moto','carro','tanqueada'],
+['alimentacion','comida','almuerzo','almuerzos','desayuno','cena','comer','mercado','supermercado','restaurante','cafe','domicilio','domicilios','rappi','panaderia','fruta','frutas','onces','mecato'],
+['vivienda','arriendo','arrendamiento','alquiler','renta','hipoteca','administracion','casa','apartamento'],
+['salud','medico','medicina','medicinas','medicamento','medicamentos','farmacia','drogueria','eps','cita','odontologo','dentista','examen','examenes','gimnasio','prepagada'],
+['educacion','colegio','universidad','curso','cursos','libro','libros','matricula','pension','clase','clases','semestre'],
+['servicios','luz','agua','gas','internet','celular','telefono','plan','energia','netflix','spotify','streaming','factura','recibo'],
+['ocio','cine','fiesta','rumba','viaje','paseo','salida','bar','cerveza','cervezas','trago','tragos','concierto','juego','juegos','regalo','ropa','zapatos'],
+['salario','salario','sueldo','nomina','quincena','prima'],['honorarios','honorarios','freelance','consultoria','asesoria','proyecto','cliente'],['ventas','venta','ventas','vendi','vendimos']],N={};
+['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciseis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidos','veintitres','veinticuatro','veinticinco','veintiseis','veintisiete','veintiocho','veintinueve'].forEach((w,i)=>N[w]=i);
+N.un=1;N.una=1;N.veintiun=21;['treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'].forEach((w,i)=>N[w]=30+10*i);N.cien=100;N.ciento=100;
+['doscientos','trescientos','cuatrocientos','quinientos','seiscientos','setecientos','ochocientos','novecientos'].forEach((w,i)=>{N[w]=200+100*i;N[w.replace('os','as')]=200+100*i});
+const st=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase(),has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+function cifra(s){if(!/^[0-9][0-9.,]*$/.test(s))return NaN;s=s.replace(/[.,]+$/,'');const u=Math.max(s.lastIndexOf('.'),s.lastIndexOf(','));if(u<0)return parseFloat(s);
+const sep=s[u],dec=s.slice(u+1),rep=s.indexOf(sep)!==u,mez=s.includes('.')&&s.includes(',');if(rep||(!mez&&dec.length===3))return parseFloat(s.replace(/[.,]/g,''));
+const ent=s.slice(0,u).replace(/[.,]/g,'');return parseFloat((ent||'0')+'.'+dec)}
+return function(texto,cg,ci,base){const orig=String(texto||'').trim();
+const lim=orig.toLowerCase().replace(/[$€¿?¡!"“”]/g,' ').replace(/(\d)([a-záéíóúñ])/g,'$1 $2').replace(/([a-záéíóúñ])(\d)/g,'$1 $2').replace(/[;:]/g,' ');
+const tok=[],nor=[];(lim.trim()?lim.trim().split(/\s+/):[]).forEach(t=>{let c=t.replace(/^[.,]+|[.,]+$/g,'');if(!c)return;if(/^[0-9]/.test(c)&&!/^[0-9][0-9.,]*$/.test(c))c=c.replace(/[^0-9.,]/g,'');tok.push(c);nor.push(st(c))});
+const n=tok.length,us=new Array(n).fill(false);let borrar=false,tipo='',pt=Infinity;
+for(let i=0;i<n;i++){const w=nor[i];if(B.includes(w)){borrar=true;us[i]=true}let ing=I.includes(w),gas=G.includes(w);if(w==='pago'&&i>0&&nor[i-1]==='me'){ing=true;gas=false}
+if((ing||gas)&&i<pt){tipo=ing?'ingreso':'gasto';pt=i}if((ing||gas)&&!K.includes(w))us[i]=true;if(V.includes(w))us[i]=true}
+let monto=0,ini=-1,fin=-1,tot=0,act=0,ult=1,hay=false;
+for(let i=0;i<n;i++){const w=nor[i],v=cifra(w),p=has(N,w)?N[w]:null,nx=i+1<n?nor[i+1]:'',mil=['mil','k','luca','lucas','lukas'].includes(w),mll=['millon','millones','palo','palos','melon','melones'].includes(w),
+medio=hay&&(w==='medio'||w==='media'),y=hay&&w==='y'&&i+1<n&&(has(N,nx)||nx==='medio'||!isNaN(cifra(nx)));
+if(!isNaN(v)){if(hay&&act>0&&ult===1)break;act+=v;ult=1}
+else if(p!==null&&!(p<=1&&!hay&&i+1<n&&!(has(N,nx)||nx.startsWith('mil')||nx.startsWith('millon')||nx.startsWith('palo')))){act+=p;ult=1}
+else if(hay&&mil){act=(act===0?1:act)*1000;tot+=act;act=0;ult=1000}
+else if(!hay&&w==='mil'){tot+=1000;act=0;ult=1000}
+else if(hay&&mll){tot=(tot+(act===0?1:act))*1e6;act=0;ult=1e6}
+else if(medio){tot+=ult>1?ult/2:0.5}
+else if(y){}
+else if(hay)break;else continue;
+if(!hay)ini=i;hay=true;fin=i}
+if(hay){monto=tot+act;for(let i=ini;i<=fin;i++)us[i]=true}
+let moneda=base||'COP';for(let i=0;i<n;i++){const w=nor[i];let m=null;if(w.startsWith('dolar')||w==='usd'||w==='verdes')m='USD';else if(w==='euro'||w==='euros'||w==='eur')m='EUR';else if(w==='pesos'||w==='peso'||w==='cop')m=base;if(m){moneda=m;us[i]=true}}
+let dias=0;for(let i=0;i<n;i++){const w=nor[i];if(w==='ayer')dias=-1;else if(w==='anteayer'||w==='antier')dias=-2;else if(w==='antes'&&i>0&&nor[i-1]==='ayer'){dias=-2;us[i]=true}}
+let L=tipo==='ingreso'?ci:cg,cat='',catN='',exp=false;const en=(k,l)=>l.find(c=>st(c)===k)||null;
+busca:for(let i=0;i<n;i++){const w=nor[i];for(const c of C){for(let k=1;k<c.length;k++){if(w===c[k]||w===c[0]){const e=en(c[0],tipo?L:cg.concat(ci));if(!e)continue;cat=e;catN=st(e);exp=true;if(!tipo)tipo=ci.includes(e)?'ingreso':'gasto';break busca}}}
+for(const c of(tipo?L:cg.concat(ci)))if(st(c)===w){cat=c;catN=w;exp=true;break busca}}
+if(!tipo&&!borrar)tipo='gasto';
+if(!exp){L=tipo==='ingreso'?ci:cg;cat=L.length?L[L.length-1]:'';L.forEach(c=>{if(st(c).startsWith('otros'))cat=c})}
+let a=0,b=n-1;while(a<=b&&(us[a]||R.includes(nor[a])))a++;while(b>=a&&(us[b]||R.includes(nor[b])))b--;
+let nt=[];for(let i=a;i<=b;i++)if(!us[i])nt.push(tok[i]);nt=nt.join(' ').trim();if(st(nt)===catN)nt='';nt=nt.slice(0,80);if(nt)nt=nt[0].toUpperCase()+nt.slice(1);
+return{accion:borrar?'borrar':'agregar',tipo:tipo,monto:Math.round(monto*100)/100,moneda:moneda,cat:cat,catExplicita:exp,nota:borrar?'':nt,dias:dias,texto:orig}}})();
 /* ===== Dictar por voz: en el celular, con el reconocedor de Android; la frase se entiende en el dispositivo ===== */
 const vozDia=o=>{const t=new Date();t.setDate(t.getDate()+Math.max(-2,Math.min(0,o.dias|0)));return t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())};
 function vozBuscar(o){const m=+o.monto>0?+o.monto:0;
@@ -780,7 +831,13 @@ async function dictar(){if(!WG||ui.vzBusy)return;ui.vzBusy=true;ui.vz={msg:'Escu
 try{r=await htCall('escuchar',{idioma:LCL(),cg:JSON.stringify(CG),ci:JSON.stringify(CI),moneda:LOC()})}
 catch(e){ui.vzBusy=false;ui.vz={msg:/sin_reconocedor/.test(String(e&&e.message||e))?'Este celular no tiene reconocimiento de voz. Activa la app de Google para usar Dictar.':'No se pudo usar el micrófono. Intenta de nuevo.'};return render()}
 ui.vzBusy=false;if(!r||!r.texto){ui.vz=null;return render()}
-let o={};try{o=JSON.parse(r.orden||'{}')}catch(e){}o.texto=r.texto;
+let o={};try{o=JSON.parse(r.orden||'{}')}catch(e){}o.texto=r.texto;vozResultado(o)}
+// En Windows y el navegador: dictado del sistema (Windows + H) o texto escrito, y la frase se entiende aquí mismo.
+const ESWIN=/Windows/.test(navigator.userAgent);
+function dictarTexto(){if(WG)return dictar();ui.vz={txt:true};render();const t=$('#vz-t');if(t)t.focus()}
+function entenderTexto(){const t=$('#vz-t'),v=t?t.value.trim():'';if(!v){ui.vz={txt:true,msg:'Dicta o escribe una frase primero.'};render();const u=$('#vz-t');if(u)u.focus();return}
+vozResultado(VZ(v,CG,CI,LOC()))}
+function vozResultado(o){
 if(o.accion==='borrar'){const c=vozBuscar(o);ui.vz={o:o,borrar:c?c.id:null,msg:c?'':'No encontré un movimiento que coincida con lo que dijiste.'}}
 else ui.vz={o:o,msg:+o.monto>0?'':'No entendí el valor. Puedes dictar otra vez o corregirlo a mano.'};render()}
 function vozGuardar(){const o=ui.vz&&ui.vz.o,a=o?+o.monto:0;if(!(a>0)||!(o.tipo==='gasto'||o.tipo==='ingreso'))return;
@@ -792,8 +849,11 @@ S.tx=S.tx.filter(t=>t.id!==id);save();ui.vz={msg:(x.type==='gasto'?'Egreso':'Ing
 function vozCorregir(){const o=ui.vz&&ui.vz.o;if(!o)return;ui.vz=null;ui.type=o.tipo==='ingreso'?'ingreso':'gasto';ui.newDate=vozDia(o);ui.tab='mov';render();
 if(+o.monto>0)$('#t-amt').value=o.monto;const c=$('#t-cur');if(c&&[...c.options].some(p=>p.value===o.moneda))c.value=o.moneda;
 const k=$('#t-cat');if(k&&[...k.options].some(p=>p.value===o.cat))k.value=o.cat;if(o.nota)$('#t-note').value=o.nota;if(o.dias)$('#t-time').value='';$('#t-amt').focus()}
-const vozBtn=()=>WG?'<button class="btn ghost" onclick="dictar()" aria-label="Dictar un movimiento por voz">'+(ui.vzBusy?'Escuchando…':'Dictar')+'</button>':'';
-function vVoz(){const v=ui.vz;if(!v)return '';const o=v.o,cerrar='<button class="btn ghost" onclick="ui.vz=null;render()">'+(o?'Cancelar':'Cerrar')+'</button>';
+const vozBtn=()=>'<button class="btn ghost" onclick="dictarTexto()" aria-label="Dictar un movimiento por voz">'+(ui.vzBusy?'Escuchando…':'Dictar')+'</button>';
+function vVoz(){const v=ui.vz;if(!v)return '';
+if(v.txt)return '<div class="card" style="border-color:var(--gold)"><div class="lbl" style="color:var(--ink);margin-bottom:8px">'+(ESWIN?'Presiona <b>Windows + H</b> y di, por ejemplo, “gasté 20 mil en transporte”. También puedes escribirlo.':'Usa el dictado de tu teclado o escribe, por ejemplo, “gasté 20 mil en transporte”.')+'</div>'+
+'<div class="grid"><input id="vz-t" class="full" maxlength="200" placeholder="Lo que dictes aparece aquí" aria-label="Frase dictada" onkeydown="if(event.key===\'Enter\')entenderTexto()"><button class="btn" onclick="entenderTexto()">Entender</button><button class="btn ghost" onclick="ui.vz=null;render()">Cancelar</button></div>'+
+(v.msg?'<p class="lbl" style="margin:8px 0 0">'+esc(v.msg)+'</p>':'')+'</div>';const o=v.o,cerrar='<button class="btn ghost" onclick="ui.vz=null;render()">'+(o?'Cancelar':'Cerrar')+'</button>';
 let h='';
 if(o&&o.accion==='borrar'&&v.borrar){const x=S.tx.find(t=>t.id===v.borrar);if(!x){ui.vz=null;return ''}
 h='<b>¿Borro este movimiento?</b><small>'+(x.type==='gasto'?'Egreso':'Ingreso')+' de '+fmt(x.amount,x.cur)+' · '+esc(x.cat)+(x.note?' · '+esc(x.note):'')+' · '+x.date+'</small></div><div style="text-align:right"><button class="btn" onclick="vozBorrar()">Sí, borrar</button> '+cerrar}
