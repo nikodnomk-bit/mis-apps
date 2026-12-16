@@ -6,6 +6,7 @@ on:
     paths:
       - "noticias/index.html"
       - "noticias/libros.json"
+      - "noticias/fonts/**"
       - "noticias-empaque/**"
       - ".github/workflows/empaquetar-noticias.yml"
   workflow_dispatch:        # permite ejecutarlo a mano desde la pestaña Actions

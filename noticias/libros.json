@@ -1,125 +1,1347 @@
 {
-  "_nota": "Abrebocas de libros para la sección Libro del día. Para agregar uno, copia un bloque y cambia los datos. La app los descarga sola, sin instalar nada nuevo.",
-  "libros": [
-    {"titulo": "Sapiens: de animales a dioses", "autor": "Yuval Noah Harari", "anio": 2011, "genero": "Historia",
-     "abreboca": "¿Cómo un simio sin garras ni gran fuerza terminó dominando el planeta? Harari recorre 70.000 años de historia humana y propone que nuestro superpoder fue creer juntos en cosas que no existen físicamente.",
-     "ideas": ["La revolución cognitiva nos permitió cooperar en grupos enormes gracias a relatos compartidos.", "La agricultura dio más comida, pero no necesariamente una vida mejor al individuo.", "El dinero, las naciones y las empresas son ficciones útiles que sostienen el mundo moderno."],
-     "porque": "Cambia la forma en que miras las noticias: casi todo conflicto es un choque de relatos."},
-    {"titulo": "Cien años de soledad", "autor": "Gabriel García Márquez", "anio": 1967, "genero": "Novela",
-     "abreboca": "Siete generaciones de los Buendía fundan, aman, guerrean y se repiten en Macondo, un pueblo donde lo extraordinario es cotidiano y el tiempo parece girar en círculos.",
-     "ideas": ["La historia familiar se repite cuando nadie aprende de ella.", "El realismo mágico cuenta verdades de América Latina con imágenes imposibles.", "La soledad aparece como herencia, castigo y destino."],
-     "porque": "Es la novela que puso a Colombia en el mapa literario del mundo."},
-    {"titulo": "Hábitos atómicos", "autor": "James Clear", "anio": 2018, "genero": "Desarrollo personal",
-     "abreboca": "Mejorar un 1 % cada día parece poco, pero acumulado durante un año cambia una vida. Clear explica cómo diseñar hábitos pequeños que se sostienen solos.",
-     "ideas": ["Los sistemas importan más que las metas.", "Haz el buen hábito obvio, atractivo, fácil y satisfactorio.", "Cada acción es un voto por la persona que quieres ser."],
-     "porque": "Es práctico desde la primera página y se aplica a estudio, trabajo y finanzas."},
-    {"titulo": "Pensar rápido, pensar despacio", "autor": "Daniel Kahneman", "anio": 2011, "genero": "Psicología",
-     "abreboca": "Un premio Nobel muestra que dentro de nosotros conviven dos maneras de pensar: una intuitiva y veloz, otra lenta y deliberada. Casi todos nuestros errores nacen de confiar en la primera cuando tocaba la segunda.",
-     "ideas": ["El sistema 1 decide rápido y con atajos; el sistema 2 analiza pero se cansa.", "Sentimos más una pérdida que una ganancia del mismo tamaño.", "Exageramos lo que es fácil de recordar o imaginar."],
-     "porque": "Te ayuda a decidir mejor con tu dinero y a dudar de tus primeras impresiones."},
-    {"titulo": "El origen de las especies", "autor": "Charles Darwin", "anio": 1859, "genero": "Ciencia",
-     "abreboca": "Tras años de observar pinzones, palomas y fósiles, Darwin presentó una idea sencilla y explosiva: las especies cambian con el tiempo porque sobreviven y se reproducen más las que mejor se ajustan a su ambiente.",
-     "ideas": ["Los individuos varían, y parte de esa variación se hereda.", "La selección natural acumula pequeñas ventajas durante generaciones.", "Todas las especies comparten antepasados comunes."],
-     "porque": "Es la base de la biología moderna, incluida la genética de peces y cultivos."},
-    {"titulo": "El hombre en busca de sentido", "autor": "Viktor Frankl", "anio": 1946, "genero": "Psicología",
-     "abreboca": "Un psiquiatra que sobrevivió a los campos de concentración cuenta qué mantuvo vivas a algunas personas cuando lo habían perdido todo: tener un porqué.",
-     "ideas": ["Siempre queda la libertad de elegir la actitud ante lo que pasa.", "El sentido se encuentra en una tarea, en el amor o en cómo enfrentamos el sufrimiento.", "Quien tiene un porqué soporta casi cualquier cómo."],
-     "porque": "Es corto y deja una idea que acompaña en los momentos difíciles."},
-    {"titulo": "Padre rico, padre pobre", "autor": "Robert Kiyosaki", "anio": 1997, "genero": "Finanzas personales",
-     "abreboca": "Dos figuras paternas, dos formas de pensar el dinero. Kiyosaki usa ese contraste para explicar la diferencia entre trabajar por dinero y poner el dinero a trabajar.",
-     "ideas": ["Un activo pone dinero en tu bolsillo; un pasivo lo saca.", "La educación financiera rara vez se enseña en la escuela.", "Conviene construir fuentes de ingreso que no dependan solo de tu tiempo."],
-     "porque": "Es una puerta de entrada sencilla para hablar de dinero sin tecnicismos."},
-    {"titulo": "El inversor inteligente", "autor": "Benjamin Graham", "anio": 1949, "genero": "Finanzas",
-     "abreboca": "El libro que Warren Buffett llama el mejor sobre inversión. Graham enseña a separar el precio de una acción de su valor real y a no dejarse arrastrar por el ánimo del mercado.",
-     "ideas": ["El señor Mercado cambia de humor cada día; no tienes que seguirle la corriente.", "Compra con margen de seguridad: paga bastante menos de lo que algo vale.", "Invertir es analizar con cuidado; especular es apostar."],
-     "porque": "Pone orden en la sección de inversiones de cualquier persona."},
-    {"titulo": "Breve historia del tiempo", "autor": "Stephen Hawking", "anio": 1988, "genero": "Ciencia",
-     "abreboca": "Del Big Bang a los agujeros negros, Hawking explica sin ecuaciones las preguntas más grandes de la física: de dónde viene el universo y hacia dónde va.",
-     "ideas": ["El universo tuvo un comienzo y se sigue expandiendo.", "Los agujeros negros no son del todo negros: emiten radiación.", "La gran tarea pendiente es unir la relatividad con la física cuántica."],
-     "porque": "Te da contexto para entender las noticias de astronomía y física."},
-    {"titulo": "Primavera silenciosa", "autor": "Rachel Carson", "anio": 1962, "genero": "Ambiente",
-     "abreboca": "Una bióloga marina advirtió que los pesticidas estaban envenenando ríos, aves y personas. Su libro despertó el movimiento ambiental moderno.",
-     "ideas": ["Lo que se aplica en el campo termina en el agua y en la cadena alimenticia.", "Los químicos se acumulan en los organismos con el tiempo.", "La ciencia debe informar al público, no solo a la industria."],
-     "porque": "Muy cercano a la producción acuícola: el agua conecta todo."},
-    {"titulo": "Cosmos", "autor": "Carl Sagan", "anio": 1980, "genero": "Ciencia",
-     "abreboca": "Un viaje por el universo y por la historia de quienes intentaron entenderlo. Sagan mezcla astronomía, biología e historia con un tono que contagia asombro.",
-     "ideas": ["Estamos hechos de elementos forjados en las estrellas.", "La ciencia es una forma de pensar, no solo un conjunto de datos.", "La Tierra es un punto frágil que conviene cuidar."],
-     "porque": "Recupera la curiosidad por las grandes preguntas."},
-    {"titulo": "Meditaciones", "autor": "Marco Aurelio", "anio": 180, "genero": "Filosofía",
-     "abreboca": "Las notas privadas de un emperador romano que se recordaba a sí mismo cómo vivir con calma, justicia y disciplina en medio de guerras y epidemias.",
-     "ideas": ["Distingue lo que depende de ti de lo que no.", "Las cosas no nos perturban; nos perturba lo que pensamos de ellas.", "Cada día es una oportunidad de actuar con virtud."],
-     "porque": "Se lee por fragmentos y sirve como guía diaria."},
-    {"titulo": "El arte de la guerra", "autor": "Sun Tzu", "anio": -500, "genero": "Estrategia",
-     "abreboca": "Un tratado militar chino de hace 2.500 años que hoy se lee en escuelas de negocios. Su idea central: la mejor victoria es la que se logra sin pelear.",
-     "ideas": ["Conoce al otro y conócete a ti mismo.", "La preparación decide más que la fuerza.", "Adáptate al terreno en lugar de imponer un plan rígido."],
-     "porque": "Sirve para negociar, competir y planear proyectos."},
-    {"titulo": "Armas, gérmenes y acero", "autor": "Jared Diamond", "anio": 1997, "genero": "Historia",
-     "abreboca": "¿Por qué unos pueblos conquistaron a otros y no al revés? Diamond responde con geografía, plantas, animales y enfermedades, no con superioridad de unos sobre otros.",
-     "ideas": ["La domesticación de plantas y animales dio ventaja a ciertas regiones.", "Los continentes orientados de este a oeste compartieron cultivos con más facilidad.", "Las epidemias pesaron más que las armas en la conquista de América."],
-     "porque": "Explica desigualdades del mundo actual desde sus raíces."},
-    {"titulo": "1984", "autor": "George Orwell", "anio": 1949, "genero": "Novela",
-     "abreboca": "En un Estado que vigila cada gesto y reescribe el pasado, Winston Smith se atreve a pensar por su cuenta. Una novela que inventó palabras que hoy usamos para hablar de poder y verdad.",
-     "ideas": ["Quien controla el pasado controla el futuro.", "Empobrecer el lenguaje empobrece el pensamiento.", "La vigilancia constante cambia cómo se comporta la gente."],
-     "porque": "Afina el olfato para leer la propaganda y la desinformación."},
-    {"titulo": "El principito", "autor": "Antoine de Saint-Exupéry", "anio": 1943, "genero": "Novela",
-     "abreboca": "Un aviador perdido en el desierto conoce a un niño que viene de otro planeta. Parece un cuento infantil, pero habla de amistad, responsabilidad y de lo que los adultos olvidan.",
-     "ideas": ["Lo esencial es invisible a los ojos.", "Somos responsables de lo que cuidamos.", "Los adultos se pierden entre números y olvidan lo importante."],
-     "porque": "Se lee en una tarde y se relee a cualquier edad."},
-    {"titulo": "Factfulness", "autor": "Hans Rosling", "anio": 2018, "genero": "Datos y sociedad",
-     "abreboca": "El mundo está mejor de lo que creemos, y los datos lo muestran. Rosling explica los instintos que nos hacen ver todo peor y cómo corregirlos.",
-     "ideas": ["La mayoría del mundo no es pobre ni rica: está en el medio.", "Una cifra aislada engaña; compárala siempre.", "El miedo y las noticias dramáticas distorsionan nuestra visión."],
-     "porque": "Es el complemento perfecto para una app de noticias."},
-    {"titulo": "El gen egoísta", "autor": "Richard Dawkins", "anio": 1976, "genero": "Ciencia",
-     "abreboca": "Dawkins propone mirar la evolución desde el punto de vista de los genes: los organismos serían vehículos que los genes construyen para copiarse.",
-     "ideas": ["La selección actúa sobre los genes a través de los cuerpos.", "La cooperación también puede surgir de genes que buscan perpetuarse.", "Las ideas que se copian de mente en mente funcionan como memes."],
-     "porque": "Aquí nació la palabra meme."},
-    {"titulo": "Las venas abiertas de América Latina", "autor": "Eduardo Galeano", "anio": 1971, "genero": "Historia",
-     "abreboca": "Un recorrido apasionado por cinco siglos de saqueo de oro, plata, caucho, café y petróleo en la región, contado como una crónica más que como un tratado.",
-     "ideas": ["La riqueza natural no garantizó riqueza para los pueblos.", "Las economías dependientes de exportar materias primas son frágiles.", "La historia económica explica muchos conflictos sociales."],
-     "porque": "Un clásico del debate latinoamericano; el propio autor luego matizó su tono."},
-    {"titulo": "Pedro Páramo", "autor": "Juan Rulfo", "anio": 1955, "genero": "Novela",
-     "abreboca": "Juan Preciado llega a Comala a buscar a su padre y encuentra un pueblo de murmullos y muertos que siguen hablando. Una novela breve que inspiró a García Márquez.",
-     "ideas": ["El poder de un cacique puede secar un pueblo entero.", "La memoria y la culpa sobreviven a las personas.", "Contar en fragmentos puede ser más poderoso que contar en orden."],
-     "porque": "Son menos de 150 páginas de pura intensidad."},
-    {"titulo": "Enfócate (Deep Work)", "autor": "Cal Newport", "anio": 2016, "genero": "Productividad",
-     "abreboca": "En un mundo de notificaciones, la capacidad de concentrarse a fondo se volvió escasa y valiosa. Newport explica cómo entrenarla.",
-     "ideas": ["El trabajo profundo produce resultados difíciles de copiar.", "La distracción constante deja residuos de atención.", "Bloquea en tu agenda tiempo sin interrupciones."],
-     "porque": "Útil para terminar la carrera, estudiar becas y crear proyectos propios."},
-    {"titulo": "El hombre más rico de Babilonia", "autor": "George S. Clason", "anio": 1926, "genero": "Finanzas personales",
-     "abreboca": "Parábolas ambientadas en la antigua Babilonia enseñan reglas sencillas para ahorrar, invertir y salir de deudas.",
-     "ideas": ["Guarda para ti al menos una décima parte de lo que ganas.", "Haz que tu ahorro trabaje y produzca más dinero.", "Pide consejo a quien sabe del tema antes de invertir."],
-     "porque": "Las reglas son tan simples que se recuerdan para siempre."},
-    {"titulo": "Los 7 hábitos de la gente altamente efectiva", "autor": "Stephen R. Covey", "anio": 1989, "genero": "Desarrollo personal",
-     "abreboca": "Covey propone que la efectividad empieza por el carácter: hábitos que van de dirigirse a uno mismo a trabajar bien con los demás.",
-     "ideas": ["Sé proactivo: responde según tus valores, no según el impulso.", "Empieza con un fin en mente.", "Primero lo primero: lo importante antes que lo urgente."],
-     "porque": "Ordena prioridades en la vida y en el trabajo."},
-    {"titulo": "El cisne negro", "autor": "Nassim Nicholas Taleb", "anio": 2007, "genero": "Economía",
-     "abreboca": "Los hechos más decisivos de la historia fueron los que nadie vio venir. Taleb explica por qué subestimamos lo improbable y cómo prepararse.",
-     "ideas": ["Los sucesos raros y de gran impacto dominan la historia.", "Después de que ocurren, inventamos explicaciones que los hacen parecer previsibles.", "Conviene ser robusto ante lo inesperado en lugar de predecirlo."],
-     "porque": "Cambia cómo piensas el riesgo en tus finanzas."},
-    {"titulo": "La sexta extinción", "autor": "Elizabeth Kolbert", "anio": 2014, "genero": "Ambiente",
-     "abreboca": "Una periodista viaja a arrecifes, selvas y laboratorios para mostrar que estamos causando una extinción masiva comparable a la de los dinosaurios.",
-     "ideas": ["Las especies desaparecen hoy mucho más rápido que el ritmo natural.", "La acidificación del océano amenaza corales y moluscos.", "Mover especies de un lugar a otro puede ser tan dañino como destruir hábitats."],
-     "porque": "Ganó el Pulitzer y conecta con la vida en el agua."},
-    {"titulo": "Don Quijote de la Mancha", "autor": "Miguel de Cervantes", "anio": 1605, "genero": "Novela",
-     "abreboca": "Un hidalgo que leyó demasiadas novelas de caballería sale a buscar aventuras con su escudero Sancho. Es la primera novela moderna y sigue siendo muy divertida.",
-     "ideas": ["La imaginación puede ser locura o nobleza según quien la mire.", "Don Quijote y Sancho se transforman mutuamente.", "Cervantes juega con la ficción dentro de la ficción."],
-     "porque": "Es la obra fundamental de nuestro idioma."},
-    {"titulo": "El mundo y sus demonios", "autor": "Carl Sagan", "anio": 1995, "genero": "Pensamiento crítico",
-     "abreboca": "Sagan defiende la ciencia como una vela en la oscuridad y entrega herramientas para detectar engaños, pseudociencias y argumentos tramposos.",
-     "ideas": ["Afirmaciones extraordinarias requieren pruebas extraordinarias.", "Un kit para detectar falacias protege contra la manipulación.", "La educación científica es una defensa de la democracia."],
-     "porque": "Es el mejor antídoto contra las noticias falsas."},
-    {"titulo": "Mindset: la actitud del éxito", "autor": "Carol S. Dweck", "anio": 2006, "genero": "Psicología",
-     "abreboca": "Una psicóloga de Stanford muestra que creer que el talento se puede desarrollar cambia cómo aprendemos, fallamos y crecemos.",
-     "ideas": ["Mentalidad fija: el talento es innato y fallar te define.", "Mentalidad de crecimiento: el esfuerzo y la estrategia te hacen mejorar.", "Elogiar el proceso funciona mejor que elogiar la inteligencia."],
-     "porque": "Sirve para estudiar, enseñar y emprender."},
-    {"titulo": "Ensayo sobre la ceguera", "autor": "José Saramago", "anio": 1995, "genero": "Novela",
-     "abreboca": "Una epidemia de ceguera blanca se extiende por una ciudad y deja al descubierto lo mejor y lo peor de las personas.",
-     "ideas": ["Las normas sociales se quiebran rápido ante el miedo.", "La solidaridad aparece en los lugares menos pensados.", "Ver no es lo mismo que mirar con atención."],
-     "porque": "Un Nobel que se siente actual después de la pandemia."},
-    {"titulo": "La riqueza de las naciones", "autor": "Adam Smith", "anio": 1776, "genero": "Economía",
-     "abreboca": "El libro que fundó la economía moderna. Smith explica cómo la división del trabajo y el intercambio libre pueden multiplicar la riqueza de un país.",
-     "ideas": ["Dividir el trabajo en tareas especializadas aumenta la productividad.", "El interés propio, en mercados con competencia, puede beneficiar a todos.", "El Estado tiene funciones esenciales como la justicia y la infraestructura."],
-     "porque": "Explica conceptos que aparecen a diario en las noticias económicas."}
-  ]
+ "version": 2,
+ "_nota": "Abrebocas de libros y resúmenes de historia para la sección Lecturas. Para agregar uno, copia un bloque y cambia los datos. La app los descarga sola, sin instalar nada nuevo.",
+ "libros": [
+  {
+   "titulo": "Sapiens: de animales a dioses",
+   "autor": "Yuval Noah Harari",
+   "anio": 2011,
+   "genero": "Historia",
+   "abreboca": "¿Cómo un simio sin garras ni gran fuerza terminó dominando el planeta? Harari recorre 70.000 años de historia humana y propone que nuestro superpoder fue creer juntos en cosas que no existen físicamente.",
+   "ideas": [
+    "La revolución cognitiva nos permitió cooperar en grupos enormes gracias a relatos compartidos.",
+    "La agricultura dio más comida, pero no necesariamente una vida mejor al individuo.",
+    "El dinero, las naciones y las empresas son ficciones útiles que sostienen el mundo moderno."
+   ],
+   "porque": "Cambia la forma en que miras las noticias: casi todo conflicto es un choque de relatos."
+  },
+  {
+   "titulo": "Cien años de soledad",
+   "autor": "Gabriel García Márquez",
+   "anio": 1967,
+   "genero": "Novela",
+   "abreboca": "Siete generaciones de los Buendía fundan, aman, guerrean y se repiten en Macondo, un pueblo donde lo extraordinario es cotidiano y el tiempo parece girar en círculos.",
+   "ideas": [
+    "La historia familiar se repite cuando nadie aprende de ella.",
+    "El realismo mágico cuenta verdades de América Latina con imágenes imposibles.",
+    "La soledad aparece como herencia, castigo y destino."
+   ],
+   "porque": "Es la novela que puso a Colombia en el mapa literario del mundo."
+  },
+  {
+   "titulo": "Hábitos atómicos",
+   "autor": "James Clear",
+   "anio": 2018,
+   "genero": "Desarrollo personal",
+   "abreboca": "Mejorar un 1 % cada día parece poco, pero acumulado durante un año cambia una vida. Clear explica cómo diseñar hábitos pequeños que se sostienen solos.",
+   "ideas": [
+    "Los sistemas importan más que las metas.",
+    "Haz el buen hábito obvio, atractivo, fácil y satisfactorio.",
+    "Cada acción es un voto por la persona que quieres ser."
+   ],
+   "porque": "Es práctico desde la primera página y se aplica a estudio, trabajo y finanzas."
+  },
+  {
+   "titulo": "Pensar rápido, pensar despacio",
+   "autor": "Daniel Kahneman",
+   "anio": 2011,
+   "genero": "Psicología",
+   "abreboca": "Un premio Nobel muestra que dentro de nosotros conviven dos maneras de pensar: una intuitiva y veloz, otra lenta y deliberada. Casi todos nuestros errores nacen de confiar en la primera cuando tocaba la segunda.",
+   "ideas": [
+    "El sistema 1 decide rápido y con atajos; el sistema 2 analiza pero se cansa.",
+    "Sentimos más una pérdida que una ganancia del mismo tamaño.",
+    "Exageramos lo que es fácil de recordar o imaginar."
+   ],
+   "porque": "Te ayuda a decidir mejor con tu dinero y a dudar de tus primeras impresiones."
+  },
+  {
+   "titulo": "El origen de las especies",
+   "autor": "Charles Darwin",
+   "anio": 1859,
+   "genero": "Ciencia",
+   "abreboca": "Tras años de observar pinzones, palomas y fósiles, Darwin presentó una idea sencilla y explosiva: las especies cambian con el tiempo porque sobreviven y se reproducen más las que mejor se ajustan a su ambiente.",
+   "ideas": [
+    "Los individuos varían, y parte de esa variación se hereda.",
+    "La selección natural acumula pequeñas ventajas durante generaciones.",
+    "Todas las especies comparten antepasados comunes."
+   ],
+   "porque": "Es la base de la biología moderna, incluida la genética de peces y cultivos."
+  },
+  {
+   "titulo": "El hombre en busca de sentido",
+   "autor": "Viktor Frankl",
+   "anio": 1946,
+   "genero": "Psicología",
+   "abreboca": "Un psiquiatra que sobrevivió a los campos de concentración cuenta qué mantuvo vivas a algunas personas cuando lo habían perdido todo: tener un porqué.",
+   "ideas": [
+    "Siempre queda la libertad de elegir la actitud ante lo que pasa.",
+    "El sentido se encuentra en una tarea, en el amor o en cómo enfrentamos el sufrimiento.",
+    "Quien tiene un porqué soporta casi cualquier cómo."
+   ],
+   "porque": "Es corto y deja una idea que acompaña en los momentos difíciles."
+  },
+  {
+   "titulo": "Padre rico, padre pobre",
+   "autor": "Robert Kiyosaki",
+   "anio": 1997,
+   "genero": "Finanzas personales",
+   "abreboca": "Dos figuras paternas, dos formas de pensar el dinero. Kiyosaki usa ese contraste para explicar la diferencia entre trabajar por dinero y poner el dinero a trabajar.",
+   "ideas": [
+    "Un activo pone dinero en tu bolsillo; un pasivo lo saca.",
+    "La educación financiera rara vez se enseña en la escuela.",
+    "Conviene construir fuentes de ingreso que no dependan solo de tu tiempo."
+   ],
+   "porque": "Es una puerta de entrada sencilla para hablar de dinero sin tecnicismos."
+  },
+  {
+   "titulo": "El inversor inteligente",
+   "autor": "Benjamin Graham",
+   "anio": 1949,
+   "genero": "Finanzas",
+   "abreboca": "El libro que Warren Buffett llama el mejor sobre inversión. Graham enseña a separar el precio de una acción de su valor real y a no dejarse arrastrar por el ánimo del mercado.",
+   "ideas": [
+    "El señor Mercado cambia de humor cada día; no tienes que seguirle la corriente.",
+    "Compra con margen de seguridad: paga bastante menos de lo que algo vale.",
+    "Invertir es analizar con cuidado; especular es apostar."
+   ],
+   "porque": "Pone orden en la sección de inversiones de cualquier persona."
+  },
+  {
+   "titulo": "Breve historia del tiempo",
+   "autor": "Stephen Hawking",
+   "anio": 1988,
+   "genero": "Ciencia",
+   "abreboca": "Del Big Bang a los agujeros negros, Hawking explica sin ecuaciones las preguntas más grandes de la física: de dónde viene el universo y hacia dónde va.",
+   "ideas": [
+    "El universo tuvo un comienzo y se sigue expandiendo.",
+    "Los agujeros negros no son del todo negros: emiten radiación.",
+    "La gran tarea pendiente es unir la relatividad con la física cuántica."
+   ],
+   "porque": "Te da contexto para entender las noticias de astronomía y física."
+  },
+  {
+   "titulo": "Primavera silenciosa",
+   "autor": "Rachel Carson",
+   "anio": 1962,
+   "genero": "Ambiente",
+   "abreboca": "Una bióloga marina advirtió que los pesticidas estaban envenenando ríos, aves y personas. Su libro despertó el movimiento ambiental moderno.",
+   "ideas": [
+    "Lo que se aplica en el campo termina en el agua y en la cadena alimenticia.",
+    "Los químicos se acumulan en los organismos con el tiempo.",
+    "La ciencia debe informar al público, no solo a la industria."
+   ],
+   "porque": "Muy cercano a la producción acuícola: el agua conecta todo."
+  },
+  {
+   "titulo": "Cosmos",
+   "autor": "Carl Sagan",
+   "anio": 1980,
+   "genero": "Ciencia",
+   "abreboca": "Un viaje por el universo y por la historia de quienes intentaron entenderlo. Sagan mezcla astronomía, biología e historia con un tono que contagia asombro.",
+   "ideas": [
+    "Estamos hechos de elementos forjados en las estrellas.",
+    "La ciencia es una forma de pensar, no solo un conjunto de datos.",
+    "La Tierra es un punto frágil que conviene cuidar."
+   ],
+   "porque": "Recupera la curiosidad por las grandes preguntas."
+  },
+  {
+   "titulo": "Meditaciones",
+   "autor": "Marco Aurelio",
+   "anio": 180,
+   "genero": "Filosofía",
+   "abreboca": "Las notas privadas de un emperador romano que se recordaba a sí mismo cómo vivir con calma, justicia y disciplina en medio de guerras y epidemias.",
+   "ideas": [
+    "Distingue lo que depende de ti de lo que no.",
+    "Las cosas no nos perturban; nos perturba lo que pensamos de ellas.",
+    "Cada día es una oportunidad de actuar con virtud."
+   ],
+   "porque": "Se lee por fragmentos y sirve como guía diaria."
+  },
+  {
+   "titulo": "El arte de la guerra",
+   "autor": "Sun Tzu",
+   "anio": -500,
+   "genero": "Estrategia",
+   "abreboca": "Un tratado militar chino de hace 2.500 años que hoy se lee en escuelas de negocios. Su idea central: la mejor victoria es la que se logra sin pelear.",
+   "ideas": [
+    "Conoce al otro y conócete a ti mismo.",
+    "La preparación decide más que la fuerza.",
+    "Adáptate al terreno en lugar de imponer un plan rígido."
+   ],
+   "porque": "Sirve para negociar, competir y planear proyectos."
+  },
+  {
+   "titulo": "Armas, gérmenes y acero",
+   "autor": "Jared Diamond",
+   "anio": 1997,
+   "genero": "Historia",
+   "abreboca": "¿Por qué unos pueblos conquistaron a otros y no al revés? Diamond responde con geografía, plantas, animales y enfermedades, no con superioridad de unos sobre otros.",
+   "ideas": [
+    "La domesticación de plantas y animales dio ventaja a ciertas regiones.",
+    "Los continentes orientados de este a oeste compartieron cultivos con más facilidad.",
+    "Las epidemias pesaron más que las armas en la conquista de América."
+   ],
+   "porque": "Explica desigualdades del mundo actual desde sus raíces."
+  },
+  {
+   "titulo": "1984",
+   "autor": "George Orwell",
+   "anio": 1949,
+   "genero": "Novela",
+   "abreboca": "En un Estado que vigila cada gesto y reescribe el pasado, Winston Smith se atreve a pensar por su cuenta. Una novela que inventó palabras que hoy usamos para hablar de poder y verdad.",
+   "ideas": [
+    "Quien controla el pasado controla el futuro.",
+    "Empobrecer el lenguaje empobrece el pensamiento.",
+    "La vigilancia constante cambia cómo se comporta la gente."
+   ],
+   "porque": "Afina el olfato para leer la propaganda y la desinformación."
+  },
+  {
+   "titulo": "El principito",
+   "autor": "Antoine de Saint-Exupéry",
+   "anio": 1943,
+   "genero": "Novela",
+   "abreboca": "Un aviador perdido en el desierto conoce a un niño que viene de otro planeta. Parece un cuento infantil, pero habla de amistad, responsabilidad y de lo que los adultos olvidan.",
+   "ideas": [
+    "Lo esencial es invisible a los ojos.",
+    "Somos responsables de lo que cuidamos.",
+    "Los adultos se pierden entre números y olvidan lo importante."
+   ],
+   "porque": "Se lee en una tarde y se relee a cualquier edad."
+  },
+  {
+   "titulo": "Factfulness",
+   "autor": "Hans Rosling",
+   "anio": 2018,
+   "genero": "Datos y sociedad",
+   "abreboca": "El mundo está mejor de lo que creemos, y los datos lo muestran. Rosling explica los instintos que nos hacen ver todo peor y cómo corregirlos.",
+   "ideas": [
+    "La mayoría del mundo no es pobre ni rica: está en el medio.",
+    "Una cifra aislada engaña; compárala siempre.",
+    "El miedo y las noticias dramáticas distorsionan nuestra visión."
+   ],
+   "porque": "Es el complemento perfecto para una app de noticias."
+  },
+  {
+   "titulo": "El gen egoísta",
+   "autor": "Richard Dawkins",
+   "anio": 1976,
+   "genero": "Ciencia",
+   "abreboca": "Dawkins propone mirar la evolución desde el punto de vista de los genes: los organismos serían vehículos que los genes construyen para copiarse.",
+   "ideas": [
+    "La selección actúa sobre los genes a través de los cuerpos.",
+    "La cooperación también puede surgir de genes que buscan perpetuarse.",
+    "Las ideas que se copian de mente en mente funcionan como memes."
+   ],
+   "porque": "Aquí nació la palabra meme."
+  },
+  {
+   "titulo": "Las venas abiertas de América Latina",
+   "autor": "Eduardo Galeano",
+   "anio": 1971,
+   "genero": "Historia",
+   "abreboca": "Un recorrido apasionado por cinco siglos de saqueo de oro, plata, caucho, café y petróleo en la región, contado como una crónica más que como un tratado.",
+   "ideas": [
+    "La riqueza natural no garantizó riqueza para los pueblos.",
+    "Las economías dependientes de exportar materias primas son frágiles.",
+    "La historia económica explica muchos conflictos sociales."
+   ],
+   "porque": "Un clásico del debate latinoamericano; el propio autor luego matizó su tono."
+  },
+  {
+   "titulo": "Pedro Páramo",
+   "autor": "Juan Rulfo",
+   "anio": 1955,
+   "genero": "Novela",
+   "abreboca": "Juan Preciado llega a Comala a buscar a su padre y encuentra un pueblo de murmullos y muertos que siguen hablando. Una novela breve que inspiró a García Márquez.",
+   "ideas": [
+    "El poder de un cacique puede secar un pueblo entero.",
+    "La memoria y la culpa sobreviven a las personas.",
+    "Contar en fragmentos puede ser más poderoso que contar en orden."
+   ],
+   "porque": "Son menos de 150 páginas de pura intensidad."
+  },
+  {
+   "titulo": "Enfócate (Deep Work)",
+   "autor": "Cal Newport",
+   "anio": 2016,
+   "genero": "Productividad",
+   "abreboca": "En un mundo de notificaciones, la capacidad de concentrarse a fondo se volvió escasa y valiosa. Newport explica cómo entrenarla.",
+   "ideas": [
+    "El trabajo profundo produce resultados difíciles de copiar.",
+    "La distracción constante deja residuos de atención.",
+    "Bloquea en tu agenda tiempo sin interrupciones."
+   ],
+   "porque": "Útil para terminar la carrera, estudiar becas y crear proyectos propios."
+  },
+  {
+   "titulo": "El hombre más rico de Babilonia",
+   "autor": "George S. Clason",
+   "anio": 1926,
+   "genero": "Finanzas personales",
+   "abreboca": "Parábolas ambientadas en la antigua Babilonia enseñan reglas sencillas para ahorrar, invertir y salir de deudas.",
+   "ideas": [
+    "Guarda para ti al menos una décima parte de lo que ganas.",
+    "Haz que tu ahorro trabaje y produzca más dinero.",
+    "Pide consejo a quien sabe del tema antes de invertir."
+   ],
+   "porque": "Las reglas son tan simples que se recuerdan para siempre."
+  },
+  {
+   "titulo": "Los 7 hábitos de la gente altamente efectiva",
+   "autor": "Stephen R. Covey",
+   "anio": 1989,
+   "genero": "Desarrollo personal",
+   "abreboca": "Covey propone que la efectividad empieza por el carácter: hábitos que van de dirigirse a uno mismo a trabajar bien con los demás.",
+   "ideas": [
+    "Sé proactivo: responde según tus valores, no según el impulso.",
+    "Empieza con un fin en mente.",
+    "Primero lo primero: lo importante antes que lo urgente."
+   ],
+   "porque": "Ordena prioridades en la vida y en el trabajo."
+  },
+  {
+   "titulo": "El cisne negro",
+   "autor": "Nassim Nicholas Taleb",
+   "anio": 2007,
+   "genero": "Economía",
+   "abreboca": "Los hechos más decisivos de la historia fueron los que nadie vio venir. Taleb explica por qué subestimamos lo improbable y cómo prepararse.",
+   "ideas": [
+    "Los sucesos raros y de gran impacto dominan la historia.",
+    "Después de que ocurren, inventamos explicaciones que los hacen parecer previsibles.",
+    "Conviene ser robusto ante lo inesperado en lugar de predecirlo."
+   ],
+   "porque": "Cambia cómo piensas el riesgo en tus finanzas."
+  },
+  {
+   "titulo": "La sexta extinción",
+   "autor": "Elizabeth Kolbert",
+   "anio": 2014,
+   "genero": "Ambiente",
+   "abreboca": "Una periodista viaja a arrecifes, selvas y laboratorios para mostrar que estamos causando una extinción masiva comparable a la de los dinosaurios.",
+   "ideas": [
+    "Las especies desaparecen hoy mucho más rápido que el ritmo natural.",
+    "La acidificación del océano amenaza corales y moluscos.",
+    "Mover especies de un lugar a otro puede ser tan dañino como destruir hábitats."
+   ],
+   "porque": "Ganó el Pulitzer y conecta con la vida en el agua."
+  },
+  {
+   "titulo": "Don Quijote de la Mancha",
+   "autor": "Miguel de Cervantes",
+   "anio": 1605,
+   "genero": "Novela",
+   "abreboca": "Un hidalgo que leyó demasiadas novelas de caballería sale a buscar aventuras con su escudero Sancho. Es la primera novela moderna y sigue siendo muy divertida.",
+   "ideas": [
+    "La imaginación puede ser locura o nobleza según quien la mire.",
+    "Don Quijote y Sancho se transforman mutuamente.",
+    "Cervantes juega con la ficción dentro de la ficción."
+   ],
+   "porque": "Es la obra fundamental de nuestro idioma."
+  },
+  {
+   "titulo": "El mundo y sus demonios",
+   "autor": "Carl Sagan",
+   "anio": 1995,
+   "genero": "Pensamiento crítico",
+   "abreboca": "Sagan defiende la ciencia como una vela en la oscuridad y entrega herramientas para detectar engaños, pseudociencias y argumentos tramposos.",
+   "ideas": [
+    "Afirmaciones extraordinarias requieren pruebas extraordinarias.",
+    "Un kit para detectar falacias protege contra la manipulación.",
+    "La educación científica es una defensa de la democracia."
+   ],
+   "porque": "Es el mejor antídoto contra las noticias falsas."
+  },
+  {
+   "titulo": "Mindset: la actitud del éxito",
+   "autor": "Carol S. Dweck",
+   "anio": 2006,
+   "genero": "Psicología",
+   "abreboca": "Una psicóloga de Stanford muestra que creer que el talento se puede desarrollar cambia cómo aprendemos, fallamos y crecemos.",
+   "ideas": [
+    "Mentalidad fija: el talento es innato y fallar te define.",
+    "Mentalidad de crecimiento: el esfuerzo y la estrategia te hacen mejorar.",
+    "Elogiar el proceso funciona mejor que elogiar la inteligencia."
+   ],
+   "porque": "Sirve para estudiar, enseñar y emprender."
+  },
+  {
+   "titulo": "Ensayo sobre la ceguera",
+   "autor": "José Saramago",
+   "anio": 1995,
+   "genero": "Novela",
+   "abreboca": "Una epidemia de ceguera blanca se extiende por una ciudad y deja al descubierto lo mejor y lo peor de las personas.",
+   "ideas": [
+    "Las normas sociales se quiebran rápido ante el miedo.",
+    "La solidaridad aparece en los lugares menos pensados.",
+    "Ver no es lo mismo que mirar con atención."
+   ],
+   "porque": "Un Nobel que se siente actual después de la pandemia."
+  },
+  {
+   "titulo": "La riqueza de las naciones",
+   "autor": "Adam Smith",
+   "anio": 1776,
+   "genero": "Economía",
+   "abreboca": "El libro que fundó la economía moderna. Smith explica cómo la división del trabajo y el intercambio libre pueden multiplicar la riqueza de un país.",
+   "ideas": [
+    "Dividir el trabajo en tareas especializadas aumenta la productividad.",
+    "El interés propio, en mercados con competencia, puede beneficiar a todos.",
+    "El Estado tiene funciones esenciales como la justicia y la infraestructura."
+   ],
+   "porque": "Explica conceptos que aparecen a diario en las noticias económicas."
+  },
+  {
+   "titulo": "El túnel",
+   "autor": "Ernesto Sabato",
+   "anio": 1948,
+   "genero": "Novela",
+   "abreboca": "Un pintor confiesa desde la primera línea que mató a la única mujer que lo comprendió. Lo que sigue es el recorrido obsesivo de una mente que se encierra en sí misma.",
+   "ideas": [
+    "Los celos pueden construir una realidad que no existe.",
+    "La soledad extrema distorsiona cómo vemos a los demás.",
+    "Contar desde el culpable vuelve al lector cómplice."
+   ],
+   "porque": "Es corta, intensa y se lee de un tirón."
+  },
+  {
+   "titulo": "Rayuela",
+   "autor": "Julio Cortázar",
+   "anio": 1963,
+   "genero": "Novela",
+   "abreboca": "Una novela que se puede leer en dos órdenes distintos. Sigue a Horacio Oliveira entre París y Buenos Aires, buscando algo que no sabe nombrar.",
+   "ideas": [
+    "El lector elige el camino del libro.",
+    "El juego y el humor también son formas de pensar.",
+    "Buscar sentido puede ser más importante que encontrarlo."
+   ],
+   "porque": "Cambia la idea de lo que puede ser una novela."
+  },
+  {
+   "titulo": "Ficciones",
+   "autor": "Jorge Luis Borges",
+   "anio": 1944,
+   "genero": "Cuentos",
+   "abreboca": "Bibliotecas infinitas, laberintos, mundos inventados que se vuelven reales. Cuentos breves que parecen ensayos y ensayos que parecen sueños.",
+   "ideas": [
+    "Una idea puede contener un universo entero.",
+    "El tiempo y la identidad son más extraños de lo que creemos.",
+    "La literatura puede funcionar como un experimento mental."
+   ],
+   "porque": "Cada cuento cabe en un viaje en bus y deja pensando días."
+  },
+  {
+   "titulo": "La casa de los espíritus",
+   "autor": "Isabel Allende",
+   "anio": 1982,
+   "genero": "Novela",
+   "abreboca": "Tres generaciones de mujeres de la familia Trueba atraviesan amores, fantasmas y la historia política de un país que se parece mucho a Chile.",
+   "ideas": [
+    "La memoria familiar es una forma de resistencia.",
+    "Lo personal y lo político se mezclan sin remedio.",
+    "Las mujeres sostienen la historia que no se cuenta."
+   ],
+   "porque": "Es la puerta de entrada a una de las autoras más leídas en español."
+  },
+  {
+   "titulo": "Crónica de una muerte anunciada",
+   "autor": "Gabriel García Márquez",
+   "anio": 1981,
+   "genero": "Novela",
+   "abreboca": "Todo el pueblo sabía que iban a matar a Santiago Nasar, y nadie lo impidió. García Márquez reconstruye el crimen como un reportaje.",
+   "ideas": [
+    "La culpa colectiva se reparte hasta desaparecer.",
+    "El honor puede pesar más que la vida.",
+    "Contar el final al principio no quita el suspenso."
+   ],
+   "porque": "Combina periodismo y novela en menos de 150 páginas."
+  },
+  {
+   "titulo": "El amor en los tiempos del cólera",
+   "autor": "Gabriel García Márquez",
+   "anio": 1985,
+   "genero": "Novela",
+   "abreboca": "Florentino Ariza espera más de cincuenta años para volver a declararle su amor a Fermina Daza. Una historia de amor terco en el Caribe colombiano.",
+   "ideas": [
+    "El amor cambia de forma con la edad, pero puede durar.",
+    "La paciencia también puede ser una obsesión.",
+    "El cuerpo y el tiempo son parte de toda historia de amor."
+   ],
+   "porque": "Muestra el Caribe colombiano con una ternura única."
+  },
+  {
+   "titulo": "La vorágine",
+   "autor": "José Eustasio Rivera",
+   "anio": 1924,
+   "genero": "Novela",
+   "abreboca": "Arturo Cova huye con su amada hacia los Llanos y termina perdido en la selva amazónica, donde descubre la explotación brutal de los caucheros.",
+   "ideas": [
+    "La selva es un personaje que devora a quien entra.",
+    "La explotación del caucho dejó heridas profundas en la región.",
+    "La naturaleza no es un paisaje: es poder."
+   ],
+   "porque": "Es una novela clave de la literatura colombiana."
+  },
+  {
+   "titulo": "María",
+   "autor": "Jorge Isaacs",
+   "anio": 1867,
+   "genero": "Novela",
+   "abreboca": "En una hacienda del Valle del Cauca, Efraín y su prima María viven un amor juvenil marcado por la enfermedad y la distancia.",
+   "ideas": [
+    "El paisaje del Valle se vuelve emoción.",
+    "El amor romántico idealiza y sufre a la vez.",
+    "La novela retrata la vida de las haciendas del siglo XIX."
+   ],
+   "porque": "Es la gran novela romántica de Colombia."
+  },
+  {
+   "titulo": "Un mundo feliz",
+   "autor": "Aldous Huxley",
+   "anio": 1932,
+   "genero": "Novela",
+   "abreboca": "En un futuro donde todos son felices gracias a la genética, el consumo y una droga perfecta, alguien empieza a preguntarse qué se perdió.",
+   "ideas": [
+    "El control puede funcionar con placer en vez de miedo.",
+    "Una sociedad sin dolor tampoco tiene arte ni libertad.",
+    "La comodidad puede volverse una jaula."
+   ],
+   "porque": "Hace pareja con 1984 para entender el poder moderno."
+  },
+  {
+   "titulo": "Fahrenheit 451",
+   "autor": "Ray Bradbury",
+   "anio": 1953,
+   "genero": "Novela",
+   "abreboca": "Guy Montag es bombero, pero su trabajo es quemar libros. Un encuentro casual lo lleva a preguntarse qué hay dentro de ellos.",
+   "ideas": [
+    "Una sociedad distraída no necesita censura.",
+    "Los libros guardan memoria y desacuerdo.",
+    "Las pantallas pueden reemplazar la conversación."
+   ],
+   "porque": "Perfecta para una app que busca informar y hacer pensar."
+  },
+  {
+   "titulo": "Siddhartha",
+   "autor": "Hermann Hesse",
+   "anio": 1922,
+   "genero": "Novela",
+   "abreboca": "Un joven de la India antigua deja su hogar para buscar la iluminación y la encuentra en el lugar menos esperado: escuchando un río.",
+   "ideas": [
+    "La sabiduría no se enseña, se vive.",
+    "Cada etapa de la vida, incluso los errores, enseña algo.",
+    "Escuchar con calma es una forma de conocimiento."
+   ],
+   "porque": "Es breve y se siente como una pausa."
+  },
+  {
+   "titulo": "El alquimista",
+   "autor": "Paulo Coelho",
+   "anio": 1988,
+   "genero": "Novela",
+   "abreboca": "Santiago, un pastor andaluz, sueña con un tesoro en las pirámides de Egipto y emprende el viaje para encontrarlo.",
+   "ideas": [
+    "Seguir tu leyenda personal le da sentido al camino.",
+    "Las señales aparecen cuando prestas atención.",
+    "El tesoro a veces estaba cerca desde el principio."
+   ],
+   "porque": "Uno de los libros en portugués más traducidos del mundo."
+  },
+  {
+   "titulo": "La metamorfosis",
+   "autor": "Franz Kafka",
+   "anio": 1915,
+   "genero": "Novela corta",
+   "abreboca": "Gregor Samsa despierta convertido en un insecto, y lo que más le preocupa es llegar tarde al trabajo.",
+   "ideas": [
+    "El trabajo puede deshumanizar.",
+    "La familia cambia cuando dejas de ser útil.",
+    "Lo absurdo revela verdades incómodas."
+   ],
+   "porque": "Se lee en una tarde y nunca se olvida."
+  },
+  {
+   "titulo": "Rebelión en la granja",
+   "autor": "George Orwell",
+   "anio": 1945,
+   "genero": "Novela",
+   "abreboca": "Los animales de una granja expulsan al granjero para vivir como iguales. Poco a poco, los cerdos empiezan a parecerse a los humanos.",
+   "ideas": [
+    "Todos son iguales, pero algunos son más iguales que otros.",
+    "Las revoluciones pueden traicionar sus ideales.",
+    "El lenguaje se usa para justificar el poder."
+   ],
+   "porque": "Una fábula corta para entender la política."
+  },
+  {
+   "titulo": "El extranjero",
+   "autor": "Albert Camus",
+   "anio": 1942,
+   "genero": "Novela",
+   "abreboca": "Meursault no llora en el funeral de su madre y días después comete un crimen sin razón aparente. Su juicio se vuelve un juicio a su indiferencia.",
+   "ideas": [
+    "La sociedad castiga a quien no siente como se espera.",
+    "La vida no trae un sentido dado de antemano.",
+    "La honestidad radical puede resultar escandalosa."
+   ],
+   "porque": "La entrada más directa a la filosofía del absurdo."
+  },
+  {
+   "titulo": "Homo Deus",
+   "autor": "Yuval Noah Harari",
+   "anio": 2015,
+   "genero": "Ensayo",
+   "abreboca": "Tras vencer en gran parte el hambre, las plagas y la guerra, ¿qué buscará la humanidad? Harari imagina un futuro de datos, algoritmos y nuevas desigualdades.",
+   "ideas": [
+    "Los algoritmos podrían conocernos mejor que nosotros mismos.",
+    "Las nuevas metas humanas son la felicidad, la salud y el poder.",
+    "Los datos pueden convertirse en la nueva religión."
+   ],
+   "porque": "Ayuda a leer las noticias de inteligencia artificial con contexto."
+  },
+  {
+   "titulo": "La estructura de las revoluciones científicas",
+   "autor": "Thomas S. Kuhn",
+   "anio": 1962,
+   "genero": "Ciencia",
+   "abreboca": "La ciencia no avanza en línea recta: hay largos periodos tranquilos y de pronto revoluciones que cambian la forma de ver el mundo.",
+   "ideas": [
+    "La ciencia normal trabaja dentro de un paradigma.",
+    "Las anomalías acumuladas provocan crisis.",
+    "Un cambio de paradigma transforma hasta las preguntas."
+   ],
+   "porque": "Explica cómo cambia lo que damos por cierto."
+  },
+  {
+   "titulo": "Freakonomics",
+   "autor": "Steven D. Levitt y Stephen J. Dubner",
+   "anio": 2005,
+   "genero": "Economía",
+   "abreboca": "Un economista usa datos para responder preguntas raras: qué tienen en común maestros y luchadores de sumo, o por qué los vendedores de droga viven con sus mamás.",
+   "ideas": [
+    "Los incentivos explican mucho del comportamiento.",
+    "La sabiduría popular a menudo se equivoca.",
+    "Los datos bien preguntados revelan lo oculto."
+   ],
+   "porque": "Hace divertida la economía."
+  },
+  {
+   "titulo": "El efecto compuesto",
+   "autor": "Darren Hardy",
+   "anio": 2010,
+   "genero": "Desarrollo personal",
+   "abreboca": "Pequeñas decisiones repetidas, buenas o malas, se acumulan hasta producir resultados enormes. Hardy explica cómo aprovechar ese efecto.",
+   "ideas": [
+    "Los cambios pequeños y constantes vencen a los esfuerzos grandes y aislados.",
+    "Lleva registro de lo que quieres mejorar.",
+    "El impulso se construye con rutinas."
+   ],
+   "porque": "Conecta muy bien con tus metas de finanzas."
+  },
+  {
+   "titulo": "La psicología del dinero",
+   "autor": "Morgan Housel",
+   "anio": 2020,
+   "genero": "Finanzas personales",
+   "abreboca": "Ser bueno con el dinero tiene menos que ver con lo que sabes y más con cómo te comportas. Housel lo cuenta con historias cortas.",
+   "ideas": [
+    "Ahorrar te da libertad, no solo seguridad.",
+    "El interés compuesto premia la paciencia.",
+    "Nadie está loco: cada quien decide según su experiencia."
+   ],
+   "porque": "Uno de los libros de finanzas más recomendados de los últimos años."
+  },
+  {
+   "titulo": "Inteligencia emocional",
+   "autor": "Daniel Goleman",
+   "anio": 1995,
+   "genero": "Psicología",
+   "abreboca": "Goleman sostiene que reconocer y manejar las emociones pesa tanto como el coeficiente intelectual para tener éxito y buenas relaciones.",
+   "ideas": [
+    "Conocer tus emociones es el primer paso para manejarlas.",
+    "La empatía es una habilidad que se puede entrenar.",
+    "Las emociones mal manejadas secuestran la razón."
+   ],
+   "porque": "Útil en el trabajo, el estudio y la vida personal."
+  },
+  {
+   "titulo": "El arte de amar",
+   "autor": "Erich Fromm",
+   "anio": 1956,
+   "genero": "Psicología",
+   "abreboca": "Para Fromm, amar no es un sentimiento que simplemente nos pasa: es un arte que requiere conocimiento, práctica y disciplina.",
+   "ideas": [
+    "El amor es dar, no solo recibir.",
+    "Cuidado, responsabilidad, respeto y conocimiento son su base.",
+    "Amarse a uno mismo no es egoísmo."
+   ],
+   "porque": "Corto, claro y vigente."
+  },
+  {
+   "titulo": "Una breve historia de casi todo",
+   "autor": "Bill Bryson",
+   "anio": 2003,
+   "genero": "Ciencia",
+   "abreboca": "Bryson, que no sabía casi nada de ciencia, decidió averiguar cómo sabemos lo que sabemos del universo, la Tierra y la vida. El resultado es divertido y asombroso.",
+   "ideas": [
+    "Muchos descubrimientos nacieron de personajes excéntricos.",
+    "La vida en la Tierra es una cadena de casualidades improbables.",
+    "La ciencia tiene más preguntas abiertas de lo que parece."
+   ],
+   "porque": "La mejor puerta de entrada a la ciencia para no científicos."
+  },
+  {
+   "titulo": "El gen: una historia personal",
+   "autor": "Siddhartha Mukherjee",
+   "anio": 2016,
+   "genero": "Ciencia",
+   "abreboca": "Un médico cuenta la historia del gen, de Mendel a la edición genética, mezclada con la historia de enfermedades en su propia familia.",
+   "ideas": [
+    "La herencia se descubrió cultivando guisantes.",
+    "Los genes influyen, pero no deciden todo.",
+    "Editar genes trae enormes promesas y dilemas éticos."
+   ],
+   "porque": "Muy útil para entender la genética aplicada a la producción animal."
+  },
+  {
+   "titulo": "La vida secreta de los árboles",
+   "autor": "Peter Wohlleben",
+   "anio": 2015,
+   "genero": "Naturaleza",
+   "abreboca": "Un guardabosques alemán muestra que los árboles se comunican, cuidan a sus crías y comparten nutrientes a través de las raíces y los hongos.",
+   "ideas": [
+    "Los bosques funcionan como comunidades.",
+    "Las raíces y los hongos forman redes de intercambio.",
+    "Cuidar un ecosistema exige paciencia de siglos."
+   ],
+   "porque": "Cambia la forma de mirar un bosque."
+  },
+  {
+   "titulo": "El planeta inhóspito",
+   "autor": "David Wallace-Wells",
+   "anio": 2019,
+   "genero": "Ambiente",
+   "abreboca": "Un periodista reúne lo que la ciencia dice sobre los efectos del calentamiento global en comida, agua, salud y economía.",
+   "ideas": [
+    "Cada décima de grado de calentamiento importa.",
+    "El clima afecta la producción de alimentos y el agua.",
+    "Todavía hay margen para decidir el futuro."
+   ],
+   "porque": "Pone en contexto muchas noticias de ambiente y acuicultura."
+  },
+  {
+   "titulo": "Los pilares de la Tierra",
+   "autor": "Ken Follett",
+   "anio": 1989,
+   "genero": "Novela histórica",
+   "abreboca": "En la Inglaterra del siglo XII, un constructor sueña con levantar una catedral. A su alrededor se tejen guerras, ambiciones y traiciones.",
+   "ideas": [
+    "Las grandes obras exigen generaciones de esfuerzo.",
+    "El poder de la Iglesia y los nobles marcaba la vida diaria.",
+    "El conocimiento técnico puede cambiar el destino de un pueblo."
+   ],
+   "porque": "Larga, pero engancha desde el primer capítulo."
+  },
+  {
+   "titulo": "El nombre de la rosa",
+   "autor": "Umberto Eco",
+   "anio": 1980,
+   "genero": "Novela",
+   "abreboca": "En una abadía medieval mueren monjes en circunstancias extrañas. Un fraile con mente de detective investiga entre libros prohibidos.",
+   "ideas": [
+    "El conocimiento puede ser temido y escondido.",
+    "La razón es la mejor herramienta contra el fanatismo.",
+    "Las bibliotecas guardan poder."
+   ],
+   "porque": "Un misterio policial con fondo de historia y filosofía."
+  },
+  {
+   "titulo": "Cómo ganar amigos e influir sobre las personas",
+   "autor": "Dale Carnegie",
+   "anio": 1936,
+   "genero": "Desarrollo personal",
+   "abreboca": "Un clásico sobre cómo tratar a la gente: escuchar, recordar nombres, evitar discusiones inútiles y hacer sentir importante al otro.",
+   "ideas": [
+    "Interésate de verdad por los demás.",
+    "Criticar rara vez cambia a alguien.",
+    "El nombre de una persona es el sonido más importante para ella."
+   ],
+   "porque": "Sus consejos sirven en el trabajo y en la vida diaria."
+  },
+  {
+   "titulo": "Ikigai",
+   "autor": "Héctor García y Francesc Miralles",
+   "anio": 2016,
+   "genero": "Bienestar",
+   "abreboca": "Los autores visitaron Okinawa, una de las regiones con más personas centenarias del mundo, para descubrir su secreto: tener una razón para levantarse cada mañana.",
+   "ideas": [
+    "Ikigai es lo que amas, lo que sabes hacer, lo que el mundo necesita y por lo que te pagan.",
+    "Mantenerse activo y en comunidad alarga la vida.",
+    "Comer con moderación es un hábito de los centenarios."
+   ],
+   "porque": "Una lectura amable, ideal si te interesa Japón."
+  }
+ ],
+ "historia": [
+  {
+   "titulo": "La independencia de Colombia",
+   "epoca": "1810–1819",
+   "lugar": "Colombia",
+   "categoria": "País",
+   "resumen": "El 20 de julio de 1810, una discusión por un florero prestado en Santa Fe de Bogotá encendió un cabildo abierto contra las autoridades españolas. Siguieron años de divisiones internas, la reconquista española y una dura represión. En 1819, el ejército de Simón Bolívar y Francisco de Paula Santander cruzó los Andes desde los Llanos y venció en la Batalla de Boyacá, el 7 de agosto.",
+   "claves": [
+    "El grito del 20 de julio inició el proceso, pero no fue la independencia definitiva.",
+    "Entre 1810 y 1816, la llamada Patria Boba enfrentó a centralistas y federalistas.",
+    "La Batalla de Boyacá abrió el camino a la creación de la Gran Colombia."
+   ],
+   "dato": "El florero de Llorente se conserva hoy en el Museo de la Independencia, en Bogotá."
+  },
+  {
+   "titulo": "La Gran Colombia",
+   "epoca": "1819–1831",
+   "lugar": "Colombia, Venezuela, Ecuador y Panamá",
+   "categoria": "País",
+   "resumen": "Tras la independencia, Bolívar soñó con una gran república que uniera los antiguos territorios del Virreinato de la Nueva Granada. El Congreso de Cúcuta de 1821 le dio una constitución. Pero las distancias, las rivalidades regionales y las diferencias entre Bolívar y Santander la debilitaron, y en 1830 Venezuela y Ecuador se separaron.",
+   "claves": [
+    "La capital fue Bogotá, y Bolívar su primer presidente.",
+    "El Congreso de Cúcuta de 1821 aprobó su constitución.",
+    "Su disolución dio origen a Venezuela, Ecuador y la Nueva Granada, hoy Colombia."
+   ],
+   "dato": "Panamá siguió unida a Colombia hasta 1903."
+  },
+  {
+   "titulo": "El Bogotazo",
+   "epoca": "9 de abril de 1948",
+   "lugar": "Bogotá, Colombia",
+   "categoria": "País",
+   "resumen": "Jorge Eliécer Gaitán, líder liberal muy popular, fue asesinado en el centro de Bogotá. La noticia desató disturbios, incendios y saqueos que destruyeron buena parte del centro de la ciudad. La violencia entre liberales y conservadores, que ya existía, se extendió por el campo durante más de una década.",
+   "claves": [
+    "Gaitán era el favorito para las elecciones presidenciales de 1950.",
+    "El Bogotazo coincidió con la IX Conferencia Panamericana en la ciudad.",
+    "Marcó el agravamiento del periodo conocido como La Violencia."
+   ],
+   "dato": "El crimen nunca se esclareció del todo, y sigue generando preguntas."
+  },
+  {
+   "titulo": "La Constitución de 1991",
+   "epoca": "1990–1991",
+   "lugar": "Colombia",
+   "categoria": "País",
+   "resumen": "Un movimiento estudiantil impulsó la llamada séptima papeleta en las elecciones de 1990, pidiendo una Asamblea Constituyente. La asamblea, con liberales, conservadores, exguerrilleros del M-19 e indígenas, escribió una nueva constitución que reemplazó la de 1886.",
+   "claves": [
+    "Definió a Colombia como un Estado social de derecho.",
+    "Creó la acción de tutela y la Corte Constitucional.",
+    "Reconoció a Colombia como un país pluriétnico y multicultural."
+   ],
+   "dato": "La tutela se volvió una de las herramientas legales más usadas por los colombianos."
+  },
+  {
+   "titulo": "La separación de Panamá",
+   "epoca": "1903",
+   "lugar": "Panamá",
+   "categoria": "País",
+   "resumen": "Panamá era un departamento de Colombia. Estados Unidos quería construir un canal interoceánico allí, y el Senado colombiano rechazó el tratado propuesto. El 3 de noviembre de 1903, Panamá declaró su independencia, con el respaldo de buques estadounidenses que impidieron la llegada de tropas colombianas.",
+   "claves": [
+    "Colombia salía de la Guerra de los Mil Días y estaba debilitada.",
+    "El tratado rechazado se llamaba Herrán-Hay.",
+    "El Canal de Panamá se inauguró en 1914."
+   ],
+   "dato": "Colombia reconoció la independencia de Panamá solo en 1921, tras recibir una indemnización."
+  },
+  {
+   "titulo": "Los muiscas y la leyenda de El Dorado",
+   "epoca": "Hasta el siglo XVI",
+   "lugar": "Altiplano cundiboyacense, Colombia",
+   "categoria": "Cultura",
+   "resumen": "Los muiscas habitaban el altiplano donde hoy están Bogotá y Tunja. Eran agricultores y comerciantes de sal, mantas y esmeraldas. En la laguna de Guatavita, el nuevo cacique se cubría de polvo de oro y ofrecía piezas al agua. Ese ritual inspiró en los europeos la leyenda de una ciudad de oro que nunca existió.",
+   "claves": [
+    "El Dorado era una persona y una ceremonia, no una ciudad.",
+    "Su organización política se dividía entre el zipa y el zaque.",
+    "Su lengua, el muysccubun, dejó palabras en nombres como Chía, Zipaquirá y Suba."
+   ],
+   "dato": "La balsa muisca, en el Museo del Oro de Bogotá, representa esa ceremonia."
+  },
+  {
+   "titulo": "Ciudad Perdida y los tayronas",
+   "epoca": "Desde cerca del año 800",
+   "lugar": "Sierra Nevada de Santa Marta, Colombia",
+   "categoria": "Cultura",
+   "resumen": "En lo alto de la Sierra Nevada, los tayronas construyeron Teyuna, una ciudad de terrazas de piedra, caminos y escaleras en plena selva. Fue fundada siglos antes que Machu Picchu. Tras la llegada de los españoles quedó abandonada, y el mundo la redescubrió en la década de 1970.",
+   "claves": [
+    "Tiene más de 160 terrazas unidas por caminos de piedra.",
+    "Los pueblos kogui, arhuaco, wiwa y kankuamo la consideran sagrada.",
+    "Llegar a ella exige varios días de caminata."
+   ],
+   "dato": "Se calcula que Teyuna es unos 650 años más antigua que Machu Picchu."
+  },
+  {
+   "titulo": "San Agustín y sus estatuas",
+   "epoca": "Del siglo I al VIII aproximadamente",
+   "lugar": "Huila, Colombia",
+   "categoria": "Cultura",
+   "resumen": "En el sur del Huila, una cultura antigua talló cientos de estatuas de piedra que custodiaban tumbas: figuras con colmillos, animales y guerreros. No sabemos cómo se llamaba ese pueblo, pero dejó el mayor conjunto de monumentos religiosos y esculturas megalíticas de Suramérica.",
+   "claves": [
+    "Las estatuas protegían tumbas de personajes importantes.",
+    "Mezclan rasgos humanos y animales, como el jaguar o el águila.",
+    "Desde 1995 es Patrimonio de la Humanidad de la UNESCO."
+   ],
+   "dato": "Algunas estatuas todavía conservan restos de su pintura original."
+  },
+  {
+   "titulo": "La Expedición Botánica",
+   "epoca": "1783–1816",
+   "lugar": "Nueva Granada",
+   "categoria": "Ciencia",
+   "resumen": "El sabio español José Celestino Mutis dirigió una expedición para estudiar las plantas del Virreinato de la Nueva Granada. Durante más de 30 años, botánicos y pintores produjeron miles de láminas de gran detalle. Varios de sus miembros, como Francisco José de Caldas, participaron luego en la independencia.",
+   "claves": [
+    "Fue una de las grandes empresas científicas de la América colonial.",
+    "Sus pintores elaboraron más de 6.000 láminas de plantas.",
+    "Formó a una generación de científicos neogranadinos."
+   ],
+   "dato": "Las láminas se guardan en el Real Jardín Botánico de Madrid."
+  },
+  {
+   "titulo": "San Basilio de Palenque",
+   "epoca": "Siglo XVII en adelante",
+   "lugar": "Bolívar, Colombia",
+   "categoria": "Cultura",
+   "resumen": "Personas africanas esclavizadas que escaparon de Cartagena fundaron comunidades libres llamadas palenques. Benkos Biohó lideró una de las más famosas. San Basilio de Palenque conserva hasta hoy su propia lengua, el palenquero, y tradiciones de música, medicina y organización comunitaria.",
+   "claves": [
+    "Es considerado uno de los primeros pueblos libres de América.",
+    "Su lengua mezcla el español con lenguas bantúes.",
+    "La UNESCO lo declaró patrimonio inmaterial en 2005."
+   ],
+   "dato": "Benkos Biohó fue ejecutado en 1621, pero su comunidad siguió libre."
+  },
+  {
+   "titulo": "Historia del café en Colombia",
+   "epoca": "Siglo XVIII hasta hoy",
+   "lugar": "Colombia",
+   "categoria": "Economía",
+   "resumen": "El café llegó al actual territorio colombiano en el siglo XVIII y en el XIX se volvió un cultivo clave en Santander, Cundinamarca y luego el Eje Cafetero. En 1927 nació la Federación Nacional de Cafeteros. El café financió ferrocarriles, caminos y ciudades, y moldeó la cultura de regiones enteras.",
+   "claves": [
+    "Durante gran parte del siglo XX fue el principal producto de exportación.",
+    "Juan Valdez se creó para promocionar el café colombiano en el mundo.",
+    "El Paisaje Cultural Cafetero es Patrimonio de la Humanidad desde 2011."
+   ],
+   "dato": "La mayoría del café colombiano se cultiva en fincas pequeñas."
+  },
+  {
+   "titulo": "El vallenato",
+   "epoca": "Siglo XIX hasta hoy",
+   "lugar": "Caribe colombiano",
+   "categoria": "Música",
+   "resumen": "El vallenato nació en la región de Valledupar, mezclando tres raíces: la caja de origen africano, la guacharaca indígena y el acordeón europeo. Los juglares viajaban de pueblo en pueblo contando noticias e historias con sus canciones. Hoy se baila en todo el país.",
+   "claves": [
+    "Sus cuatro ritmos son paseo, merengue, son y puya.",
+    "El Festival de la Leyenda Vallenata se celebra en Valledupar desde 1968.",
+    "La UNESCO lo incluyó en su lista de patrimonio que necesita salvaguarda urgente en 2015."
+   ],
+   "dato": "Gabriel García Márquez decía que Cien años de soledad era un vallenato de 350 páginas."
+  },
+  {
+   "titulo": "El Carnaval de Barranquilla",
+   "epoca": "Siglo XIX hasta hoy",
+   "lugar": "Barranquilla, Colombia",
+   "categoria": "Cultura",
+   "resumen": "El carnaval reúne danzas indígenas, africanas y europeas en cuatro días de fiesta antes del Miércoles de Ceniza. La Batalla de Flores, el Rey Momo, las marimondas y el entierro de Joselito Carnaval son algunos de sus símbolos.",
+   "claves": [
+    "La Batalla de Flores se celebra desde 1903.",
+    "Mezcla tradiciones de culturas muy distintas.",
+    "La UNESCO lo declaró Obra Maestra del Patrimonio Oral e Inmaterial en 2003."
+   ],
+   "dato": "La marimonda se burlaba de los poderosos con su nariz larga y su traje de colores."
+  },
+  {
+   "titulo": "El Imperio inca",
+   "epoca": "Siglos XV y XVI",
+   "lugar": "Andes de Suramérica",
+   "categoria": "Imperio",
+   "resumen": "Desde Cusco, los incas construyeron el mayor imperio de la América precolombina, el Tawantinsuyu, que se extendía desde el sur de Colombia hasta Chile y Argentina. Unieron el territorio con una red de caminos y llevaban sus cuentas con cuerdas anudadas llamadas quipus.",
+   "claves": [
+    "El Qhapaq Ñan, su red de caminos, superaba los 30.000 kilómetros.",
+    "No usaban moneda: el trabajo por turnos, la mita, sostenía al Estado.",
+    "Francisco Pizarro capturó al inca Atahualpa en 1532."
+   ],
+   "dato": "Machu Picchu nunca fue encontrada por los conquistadores españoles."
+  },
+  {
+   "titulo": "Los mayas",
+   "epoca": "Siglos III al IX en su época clásica",
+   "lugar": "Sur de México y Centroamérica",
+   "categoria": "Cultura",
+   "resumen": "Los mayas levantaron ciudades de piedra como Tikal, Palenque y Copán en plena selva. Desarrollaron una escritura completa, calendarios muy precisos y el uso del cero. Hacia el siglo IX muchas ciudades del sur se abandonaron, aunque los mayas nunca desaparecieron.",
+   "claves": [
+    "Usaban el cero siglos antes que Europa.",
+    "Su escritura combinaba signos de palabras y de sílabas.",
+    "Hoy millones de personas hablan lenguas mayas."
+   ],
+   "dato": "Su calendario de cuenta larga dio origen al mito del fin del mundo en 2012."
+  },
+  {
+   "titulo": "Tenochtitlan y los mexicas",
+   "epoca": "1325–1521",
+   "lugar": "Valle de México",
+   "categoria": "Imperio",
+   "resumen": "Los mexicas fundaron Tenochtitlan en un islote del lago de Texcoco. La ciudad creció con canales, calzadas y huertos flotantes llamados chinampas, y llegó a ser una de las más grandes del mundo en su época. En 1521 cayó ante Hernán Cortés y sus aliados indígenas.",
+   "claves": [
+    "Las chinampas permitían cultivar sobre el agua.",
+    "El Templo Mayor era el centro religioso de la ciudad.",
+    "Sobre sus ruinas se construyó la Ciudad de México."
+   ],
+   "dato": "El escudo de México recuerda la leyenda del águila sobre un nopal que marcó su fundación."
+  },
+  {
+   "titulo": "El Antiguo Egipto",
+   "epoca": "Desde cerca del 3100 a. C.",
+   "lugar": "Valle del Nilo",
+   "categoria": "Civilización",
+   "resumen": "Gracias a las crecidas del río Nilo, que fertilizaban la tierra, surgió una de las civilizaciones más duraderas de la historia. Los faraones construyeron pirámides y templos, y los escribas usaban jeroglíficos. Su cultura duró casi 3.000 años.",
+   "claves": [
+    "La Gran Pirámide de Guiza se construyó hacia el 2560 a. C.",
+    "La vida dependía del ciclo anual del Nilo.",
+    "Champollion descifró los jeroglíficos en 1822 gracias a la piedra de Rosetta."
+   ],
+   "dato": "Cleopatra vivió más cerca en el tiempo de la llegada a la Luna que de la construcción de la Gran Pirámide."
+  },
+  {
+   "titulo": "La democracia ateniense",
+   "epoca": "Desde el 508 a. C.",
+   "lugar": "Atenas, Grecia",
+   "categoria": "Política",
+   "resumen": "Las reformas de Clístenes permitieron que los ciudadanos de Atenas votaran directamente las leyes en una asamblea. Fue un experimento político sin precedentes, aunque limitado: mujeres, esclavos y extranjeros no podían participar.",
+   "claves": [
+    "Muchos cargos públicos se elegían por sorteo.",
+    "Con Pericles, Atenas vivió su época de mayor esplendor.",
+    "Su idea de gobierno del pueblo inspiró a las democracias modernas."
+   ],
+   "dato": "El ostracismo permitía expulsar por diez años a un político considerado peligroso."
+  },
+  {
+   "titulo": "El Imperio romano",
+   "epoca": "27 a. C.–476 en Occidente",
+   "lugar": "Mediterráneo",
+   "categoria": "Imperio",
+   "resumen": "Augusto convirtió la República romana en un imperio que llegó a rodear todo el Mediterráneo. Roma dejó caminos, acueductos, un sistema de leyes y el latín, del que nacieron el español, el portugués, el italiano y el francés. En el año 476 cayó el último emperador de Occidente.",
+   "claves": [
+    "El derecho romano es la base de muchos códigos legales actuales.",
+    "Sus calzadas unían ciudades de tres continentes.",
+    "La parte oriental, Bizancio, duró hasta 1453."
+   ],
+   "dato": "El español que hablamos es, en buena parte, latín transformado durante siglos."
+  },
+  {
+   "titulo": "Al-Ándalus",
+   "epoca": "711–1492",
+   "lugar": "Península ibérica",
+   "categoria": "Cultura",
+   "resumen": "Durante casi ocho siglos, buena parte de la península ibérica estuvo bajo gobiernos musulmanes. Córdoba fue una de las ciudades más grandes y cultas de Europa, con bibliotecas, traductores y avances en medicina, astronomía y agricultura. El reino de Granada cayó en 1492.",
+   "claves": [
+    "Convivieron, con tensiones, musulmanes, cristianos y judíos.",
+    "Sus traducciones recuperaron saberes de Grecia antigua para Europa.",
+    "La Alhambra de Granada es su monumento más famoso."
+   ],
+   "dato": "Miles de palabras del español vienen del árabe, como aceite, almohada y ojalá."
+  },
+  {
+   "titulo": "La peste negra",
+   "epoca": "1347–1351",
+   "lugar": "Europa, Asia y África",
+   "categoria": "Sociedad",
+   "resumen": "Una epidemia de peste bubónica, causada por una bacteria transmitida por pulgas de ratas, llegó a Europa en barcos desde el mar Negro. En pocos años murió entre un tercio y la mitad de la población europea. La escasez de trabajadores cambió la economía y la sociedad.",
+   "claves": [
+    "Se propagó por las rutas de comercio.",
+    "La falta de mano de obra hizo subir los salarios.",
+    "Impulsó medidas de salud pública como la cuarentena."
+   ],
+   "dato": "La palabra cuarentena viene de los 40 días de aislamiento que imponía Venecia a los barcos."
+  },
+  {
+   "titulo": "El Renacimiento",
+   "epoca": "Siglos XIV al XVI",
+   "lugar": "Italia y luego Europa",
+   "categoria": "Arte",
+   "resumen": "En ciudades como Florencia, artistas y pensadores volvieron a mirar la Antigüedad griega y romana y pusieron al ser humano en el centro. Leonardo da Vinci, Miguel Ángel y Rafael transformaron la pintura y la escultura, y la ciencia empezó a basarse en la observación.",
+   "claves": [
+    "Familias como los Médici financiaron a los artistas.",
+    "La perspectiva cambió la manera de pintar el espacio.",
+    "La imprenta difundió las nuevas ideas por toda Europa."
+   ],
+   "dato": "Leonardo dejó miles de páginas de cuadernos escritas de derecha a izquierda."
+  },
+  {
+   "titulo": "La imprenta de Gutenberg",
+   "epoca": "Hacia 1450",
+   "lugar": "Maguncia, Alemania",
+   "categoria": "Tecnología",
+   "resumen": "Johannes Gutenberg combinó tipos móviles de metal, una prensa y tintas especiales para imprimir libros mucho más rápido y barato que copiándolos a mano. Hacia 1455 terminó su famosa Biblia. En pocas décadas había imprentas en toda Europa.",
+   "claves": [
+    "Abarató los libros y multiplicó los lectores.",
+    "Facilitó la Reforma protestante y la revolución científica.",
+    "En China y Corea ya existían tipos móviles desde antes."
+   ],
+   "dato": "Se conservan menos de 50 ejemplares de la Biblia de Gutenberg."
+  },
+  {
+   "titulo": "La Ruta de la Seda",
+   "epoca": "Desde el siglo II a. C.",
+   "lugar": "De China al Mediterráneo",
+   "categoria": "Comercio",
+   "resumen": "No era un solo camino, sino una red de rutas que unía China con Asia Central, Persia y el Mediterráneo. Por ella viajaban seda, especias y metales, pero también religiones, inventos, idiomas y enfermedades.",
+   "claves": [
+    "Comenzó a consolidarse durante la dinastía Han.",
+    "Llevó a Occidente el papel y la pólvora.",
+    "Marco Polo la recorrió en el siglo XIII."
+   ],
+   "dato": "El nombre Ruta de la Seda lo inventó un geógrafo alemán en el siglo XIX."
+  },
+  {
+   "titulo": "El Imperio mongol",
+   "epoca": "1206–1368",
+   "lugar": "De Corea a Europa del Este",
+   "categoria": "Imperio",
+   "resumen": "Gengis Kan unió a las tribus nómadas de Mongolia en 1206 y lanzó campañas que crearon el mayor imperio de territorio continuo de la historia. Fue brutal en la conquista, pero después protegió el comercio y la comunicación a lo largo de Asia.",
+   "claves": [
+    "Su caballería era de una rapidez sin igual en la época.",
+    "Crearon un sistema de postas para enviar mensajes a gran distancia.",
+    "Kublai Kan, su nieto, fundó la dinastía Yuan en China."
+   ],
+   "dato": "Bajo la paz mongola, un viajero podía cruzar Asia con un salvoconducto de metal."
+  },
+  {
+   "titulo": "Los vikingos",
+   "epoca": "793–1066",
+   "lugar": "Escandinavia y Atlántico Norte",
+   "categoria": "Exploración",
+   "resumen": "Desde Noruega, Suecia y Dinamarca, los vikingos navegaron en barcos rápidos para comerciar, saquear y fundar asentamientos. Llegaron a Inglaterra, Rusia, Islandia, Groenlandia y, hacia el año 1000, a Norteamérica, casi 500 años antes que Colón.",
+   "claves": [
+    "El ataque al monasterio de Lindisfarne, en 793, abre la era vikinga.",
+    "Fundaron ciudades como Dublín.",
+    "En Terranova, Canadá, se encontró un asentamiento suyo."
+   ],
+   "dato": "Los vikingos no usaban cascos con cuernos: esa imagen viene del teatro del siglo XIX."
+  },
+  {
+   "titulo": "La Revolución científica",
+   "epoca": "1543–1687",
+   "lugar": "Europa",
+   "categoria": "Ciencia",
+   "resumen": "Copérnico propuso que la Tierra gira alrededor del Sol. Galileo apuntó un telescopio al cielo, Kepler describió las órbitas y Newton explicó con las mismas leyes la caída de una manzana y el movimiento de los planetas. Nació el método científico moderno.",
+   "claves": [
+    "Copérnico publicó su teoría en 1543.",
+    "Galileo fue juzgado por la Inquisición en 1633.",
+    "Los Principia de Newton, de 1687, unificaron física y astronomía."
+   ],
+   "dato": "Galileo descubrió cuatro lunas de Júpiter que todavía llevan su nombre."
+  },
+  {
+   "titulo": "La Revolución francesa",
+   "epoca": "1789–1799",
+   "lugar": "Francia",
+   "categoria": "Política",
+   "resumen": "Una monarquía endeudada, el hambre y las ideas de la Ilustración llevaron al pueblo de París a tomar la Bastilla el 14 de julio de 1789. La revolución abolió privilegios, proclamó los derechos del hombre y ejecutó al rey, pero también vivió el Terror. Terminó con el ascenso de Napoleón.",
+   "claves": [
+    "La Declaración de los Derechos del Hombre y del Ciudadano es de 1789.",
+    "El lema fue libertad, igualdad y fraternidad.",
+    "Sus ideas inspiraron las independencias de América Latina."
+   ],
+   "dato": "Antonio Nariño tradujo e imprimió en Bogotá esos derechos en 1793 y fue encarcelado por ello."
+  },
+  {
+   "titulo": "La Revolución industrial",
+   "epoca": "Desde 1760",
+   "lugar": "Gran Bretaña y luego el mundo",
+   "categoria": "Economía",
+   "resumen": "Las máquinas de vapor, las fábricas textiles y los ferrocarriles cambiaron en pocas décadas la forma de producir y de vivir. Millones de personas se mudaron del campo a las ciudades, y nacieron la clase obrera, los sindicatos y nuevas desigualdades.",
+   "claves": [
+    "James Watt perfeccionó la máquina de vapor.",
+    "El carbón se volvió la principal fuente de energía.",
+    "Las jornadas de trabajo, incluso de niños, eran muy largas."
+   ],
+   "dato": "El primer ferrocarril público de pasajeros a vapor se inauguró en Inglaterra en 1825."
+  },
+  {
+   "titulo": "La Primera Guerra Mundial",
+   "epoca": "1914–1918",
+   "lugar": "Europa y el mundo",
+   "categoria": "Guerra",
+   "resumen": "El asesinato del archiduque Francisco Fernando en Sarajevo activó una cadena de alianzas que llevó a Europa a la guerra. Millones de soldados murieron en trincheras, con armas nuevas como ametralladoras, gas y tanques. El Tratado de Versalles de 1919 dejó tensiones que llevarían a otra guerra.",
+   "claves": [
+    "Enfrentó a los Aliados con los Imperios Centrales.",
+    "La guerra de trincheras estancó el frente occidental durante años.",
+    "Desaparecieron los imperios austrohúngaro, otomano, ruso y alemán."
+   ],
+   "dato": "En la Navidad de 1914, soldados enemigos hicieron una tregua espontánea y jugaron fútbol."
+  },
+  {
+   "titulo": "La Segunda Guerra Mundial",
+   "epoca": "1939–1945",
+   "lugar": "Todo el mundo",
+   "categoria": "Guerra",
+   "resumen": "La invasión alemana de Polonia en 1939 inició el conflicto más mortífero de la historia, con decenas de millones de muertos. Incluyó el Holocausto, en el que el régimen nazi asesinó a seis millones de judíos, y terminó con las bombas atómicas sobre Hiroshima y Nagasaki.",
+   "claves": [
+    "Enfrentó a los Aliados con el Eje: Alemania, Italia y Japón.",
+    "El desembarco de Normandía, en 1944, abrió un frente decisivo.",
+    "Tras la guerra nació la ONU, en 1945."
+   ],
+   "dato": "Colombia declaró el estado de beligerancia contra Alemania en 1943."
+  },
+  {
+   "titulo": "La Guerra Fría",
+   "epoca": "1947–1991",
+   "lugar": "Todo el mundo",
+   "categoria": "Política",
+   "resumen": "Estados Unidos y la Unión Soviética compitieron por la influencia mundial sin enfrentarse directamente. Fue una carrera de armas nucleares, espionaje, propaganda y guerras en otros países, como Corea y Vietnam. Terminó con la disolución de la Unión Soviética en 1991.",
+   "claves": [
+    "El mundo se dividió en dos bloques: capitalista y comunista.",
+    "La crisis de los misiles en Cuba, en 1962, casi llevó a una guerra nuclear.",
+    "La carrera espacial fue parte de la competencia."
+   ],
+   "dato": "El teléfono rojo entre Washington y Moscú era en realidad un teletipo, no un teléfono."
+  },
+  {
+   "titulo": "La caída del Muro de Berlín",
+   "epoca": "9 de noviembre de 1989",
+   "lugar": "Berlín, Alemania",
+   "categoria": "Política",
+   "resumen": "Desde 1961, un muro dividía Berlín en dos. La noche del 9 de noviembre de 1989, tras un anuncio confuso del gobierno de Alemania Oriental, miles de personas cruzaron los pasos fronterizos y empezaron a derribarlo. Alemania se reunificó el 3 de octubre de 1990.",
+   "claves": [
+    "El muro se construyó para frenar la huida hacia el oeste.",
+    "Su caída simbolizó el fin de la Guerra Fría.",
+    "Muchas personas murieron intentando cruzarlo."
+   ],
+   "dato": "Todo empezó por un portavoz que, al ser preguntado, dijo que la apertura regía de inmediato."
+  },
+  {
+   "titulo": "La llegada a la Luna",
+   "epoca": "20 de julio de 1969",
+   "lugar": "Mar de la Tranquilidad, la Luna",
+   "categoria": "Ciencia",
+   "resumen": "La misión Apolo 11 llevó a Neil Armstrong y Buzz Aldrin a caminar sobre la Luna, mientras Michael Collins los esperaba en órbita. Cientos de millones de personas lo vieron por televisión. Fue la culminación de la carrera espacial.",
+   "claves": [
+    "Armstrong fue el primer ser humano en pisar la Luna.",
+    "Trajeron a la Tierra más de 20 kilos de rocas lunares.",
+    "Hasta 1972, doce astronautas caminaron sobre la Luna."
+   ],
+   "dato": "Las huellas de los astronautas siguen allí, porque en la Luna no hay viento que las borre."
+  },
+  {
+   "titulo": "La independencia de la India",
+   "epoca": "1947",
+   "lugar": "India",
+   "categoria": "Política",
+   "resumen": "Mahatma Gandhi lideró un movimiento de resistencia sin violencia contra el dominio británico. Marchas, boicots y desobediencia civil, como la Marcha de la Sal de 1930, llevaron a la independencia en 1947. La división con Pakistán causó enormes desplazamientos y violencia.",
+   "claves": [
+    "La no violencia de Gandhi inspiró movimientos en todo el mundo.",
+    "La India se independizó el 15 de agosto de 1947.",
+    "La partición separó a la India y a Pakistán."
+   ],
+   "dato": "Gandhi caminó unos 385 kilómetros en la Marcha de la Sal."
+  },
+  {
+   "titulo": "Nelson Mandela y el fin del apartheid",
+   "epoca": "1948–1994",
+   "lugar": "Sudáfrica",
+   "categoria": "Derechos",
+   "resumen": "El apartheid fue un sistema legal que separaba a las personas por su raza en Sudáfrica. Nelson Mandela pasó 27 años en prisión por oponerse a él. Liberado en 1990, negoció el fin del régimen y en 1994 se convirtió en el primer presidente elegido en elecciones con sufragio universal.",
+   "claves": [
+    "El apartheid prohibía a la población negra votar y vivir donde quisiera.",
+    "Mandela recibió el Premio Nobel de la Paz en 1993.",
+    "La Comisión de la Verdad buscó reconciliar al país."
+   ],
+   "dato": "En la prisión de Robben Island, Mandela estudió derecho a distancia."
+  },
+  {
+   "titulo": "Los derechos civiles en Estados Unidos",
+   "epoca": "1954–1968",
+   "lugar": "Estados Unidos",
+   "categoria": "Derechos",
+   "resumen": "La población afroamericana luchó contra las leyes de segregación racial. Rosa Parks se negó a ceder su asiento en un bus en 1955, y Martin Luther King Jr. lideró marchas pacíficas como la de Washington en 1963. La Ley de Derechos Civiles de 1964 prohibió la discriminación.",
+   "claves": [
+    "El boicot a los buses de Montgomery duró más de un año.",
+    "El discurso Tengo un sueño se pronunció en 1963.",
+    "La Ley de Derecho al Voto llegó en 1965."
+   ],
+   "dato": "Martin Luther King Jr. recibió el Premio Nobel de la Paz a los 35 años."
+  },
+  {
+   "titulo": "La Revolución mexicana",
+   "epoca": "1910–1920",
+   "lugar": "México",
+   "categoria": "Política",
+   "resumen": "Tras más de 30 años de gobierno de Porfirio Díaz, Francisco I. Madero llamó a levantarse en 1910. Líderes como Pancho Villa y Emiliano Zapata pelearon por la tierra y la justicia social. La Constitución de 1917 incluyó derechos laborales y la reforma agraria.",
+   "claves": [
+    "Zapata defendía el lema la tierra es de quien la trabaja.",
+    "Fue una de las primeras grandes revoluciones sociales del siglo XX.",
+    "Inspiró el muralismo de Diego Rivera y otros artistas."
+   ],
+   "dato": "La Constitución mexicana de 1917 sigue vigente, con muchas reformas."
+  },
+  {
+   "titulo": "El boom latinoamericano",
+   "epoca": "Décadas de 1960 y 1970",
+   "lugar": "América Latina",
+   "categoria": "Literatura",
+   "resumen": "Un grupo de escritores latinoamericanos alcanzó fama mundial con novelas innovadoras. Gabriel García Márquez, Julio Cortázar, Mario Vargas Llosa y Carlos Fuentes mostraron al mundo la realidad, la historia y la imaginación de la región.",
+   "claves": [
+    "Cien años de soledad se publicó en 1967.",
+    "El realismo mágico se volvió su sello más conocido.",
+    "Editoriales de Barcelona impulsaron su difusión."
+   ],
+   "dato": "García Márquez recibió el Premio Nobel de Literatura en 1982."
+  },
+  {
+   "titulo": "La revolución agrícola",
+   "epoca": "Hace unos 10.000 años",
+   "lugar": "Varios lugares del mundo",
+   "categoria": "Sociedad",
+   "resumen": "Durante la mayor parte de su historia, los humanos fueron cazadores y recolectores. Hace unos 10.000 años, en lugares como el Creciente Fértil, empezaron a cultivar plantas y domesticar animales. En América, el maíz, la papa y el fríjol tuvieron su propio origen.",
+   "claves": [
+    "La agricultura permitió las primeras aldeas y ciudades.",
+    "Surgieron la propiedad, los excedentes y las desigualdades.",
+    "Ocurrió de manera independiente en varias regiones."
+   ],
+   "dato": "El maíz se domesticó en México a partir de una planta silvestre llamada teocinte."
+  },
+  {
+   "titulo": "Historia de la acuicultura",
+   "epoca": "Desde el siglo V a. C.",
+   "lugar": "China y luego el mundo",
+   "categoria": "Ciencia",
+   "resumen": "La cría de peces es muy antigua: en China se criaban carpas en estanques hace más de 2.000 años, y a Fan Li se le atribuye el primer tratado sobre el tema. Los romanos criaban ostras. En el siglo XX llegaron el salmón de Noruega, el camarón y la tilapia, que hoy son clave para alimentar al mundo.",
+   "claves": [
+    "La acuicultura produce hoy cerca de la mitad del pescado que se consume en el mundo.",
+    "La tilapia y la trucha son las especies más cultivadas en Colombia.",
+    "La sostenibilidad es su gran reto: agua, alimento y enfermedades."
+   ],
+   "dato": "Los romanos criaban ostras en lagos cercanos a Nápoles."
+  },
+  {
+   "titulo": "Historia de internet",
+   "epoca": "1969 hasta hoy",
+   "lugar": "Estados Unidos, Suiza y el mundo",
+   "categoria": "Tecnología",
+   "resumen": "Internet nació como ARPANET, una red militar y académica de Estados Unidos que en 1969 conectó sus primeras computadoras. En 1989, Tim Berners-Lee propuso en el CERN la World Wide Web, que hizo fácil navegar entre páginas. Hoy conecta a más de la mitad de la humanidad.",
+   "claves": [
+    "El protocolo TCP/IP se volvió estándar en 1983.",
+    "La web y el internet no son lo mismo: la web funciona sobre internet.",
+    "Los teléfonos inteligentes llevaron internet al bolsillo."
+   ],
+   "dato": "El primer mensaje en ARPANET fue LO: el sistema falló antes de terminar la palabra LOGIN."
+  },
+  {
+   "titulo": "La era Meiji en Japón",
+   "epoca": "1868–1912",
+   "lugar": "Japón",
+   "categoria": "País",
+   "resumen": "Tras siglos de aislamiento bajo los shogunes, Japón restauró el poder del emperador y se modernizó a un ritmo asombroso. En pocas décadas construyó ferrocarriles, fábricas, escuelas y un ejército moderno, mezclando lo occidental con su propia tradición.",
+   "claves": [
+    "El fin del shogunato Tokugawa abrió el país al mundo.",
+    "Se crearon un parlamento y una constitución en 1889.",
+    "Japón pasó a ser una potencia industrial en Asia."
+   ],
+   "dato": "Los samuráis perdieron su derecho a portar espadas en público en 1876."
+  }
+ ]
 }
