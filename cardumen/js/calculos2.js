@@ -89,7 +89,7 @@ C.push({
 C[C.length - 1].d = 'ANOVA y comparaciones múltiples';
 
 /* ======================= NUTRICIÓN ======================= */
-const racion = (e, W, T) => { const b = e === 'trucha' ? [7.5, .3] : e === 'camaron' ? [8, .42] : [13, .33], o = ESP[e].T, ft = T <= o[0] || T >= o[3] ? 0 : T < o[1] ? Math.max(0, (T - o[0]) / (o[1] - o[0])) ** .8 : T <= o[2] ? 1 : Math.max(0, (o[3] - T) / (o[3] - o[2])); return Math.min(20, b[0] * W ** -b[1]) * ft; };
+const racion = (e, W, T) => { const b = e === 'trucha' || e === 'salmon' ? [7.5, .3] : e === 'atun' ? [36, .2] : e === 'bagre' ? [11, .33] : e === 'camaron' ? [8, .42] : [13, .33], o = ESP[e].T, ft = T <= o[0] || T >= o[3] ? 0 : T < o[1] ? Math.max(0, (T - o[0]) / (o[1] - o[0])) ** .8 : T <= o[2] ? 1 : Math.max(0, (o[3] - T) / (o[3] - o[2])); return Math.min(20, b[0] * W ** -b[1]) * ft; };
 C.push({
   id: 'racion', s: 'nutri', t: 'Ración diaria', d: 'Cuánto, cuántas veces y de qué tamaño', i: [esp(), n('N', 'Animales', '', 5000, 1, 1e8, 100), n('W', 'Peso promedio', 'g', 80, .01, 10000, 1), n('T', 'Temperatura', '°C', 28, 0, 40, .5), n('od', 'Oxígeno al alimentar', 'mg/L', 5.5, 0, 20, .1), n('sa', 'Bulto', 'kg', 40, 1, 1000, 1), n('pr', 'Precio por bulto', '$', 165000, 0, 1e7, 1000)],
   f(v) {

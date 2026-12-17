@@ -1,0 +1,52 @@
+/* Informes imprimibles: de una herramienta o de un lote. Siempre en papel claro, con cualquier tema activo. */
+'use strict';
+const CSS_INF = `.inf{--ink:#151615;--ink2:#5c605e;--ink3:#5c605e;--line:#d9dad6;--card:#fff;--card2:#f4f4f1;--inv:#151615;--inv-ink:#fff;--acc:#151615;--acc-ink:#fff;${GC.c.map((c, i) => `--c${i + 1}:${c}`).join(';')};--good:#0aac23;--warning:#fbb315;--serious:#f18a59;--critical:#dc3c3d;background:#fff;color:var(--ink);font-family:Outfit,system-ui,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.5;max-width:820px;width:100%;margin:0 auto;padding:clamp(20px,5vw,56px);box-sizing:border-box}
+.inf *{box-sizing:border-box}.inf h1,.inf h2,.inf h3,.inf p{margin:0}.inf h1{font-size:2rem;font-weight:500;letter-spacing:-.02em;line-height:1.1}.inf h2{font-size:1rem;font-weight:600;margin:0 0 10px}.inf h3{font-size:.95rem;font-weight:500}
+.inf header{display:grid;gap:8px;padding-bottom:18px;border-bottom:2px solid var(--ink)}.inf .me{display:flex;flex-wrap:wrap;gap:4px 22px;color:var(--ink2);font-size:.88rem}.inf section{padding:20px 0;border-bottom:1px solid var(--line)}.inf section:last-of-type{border:0}
+.inf .prin{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.inf .prin b{font-size:3rem;font-weight:300;letter-spacing:-.03em;line-height:1.1;overflow-wrap:anywhere}
+.inf table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}.inf td,.inf th{padding:7px 8px 7px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.inf th{font-weight:500;color:var(--ink2)}.inf td.d,.inf th.d{text-align:right;white-space:nowrap}.inf tr:last-child td{border-bottom:0}
+.inf .dosc{display:grid;gap:0 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.inf .graf{break-inside:avoid;padding:8px 0 16px}.inf .gr{position:relative}.inf .gr svg{width:100%;overflow:visible;display:block}.inf .gr text{fill:var(--ink2);font:400 11.5px Outfit,system-ui,sans-serif}.inf .gr text.f{fill:var(--ink);font-weight:500}.inf .gr details,.inf .tip{display:none}
+.inf .ley{display:flex;flex-wrap:wrap;gap:5px 15px;font-size:.84rem;margin-bottom:8px}.inf .ley span{display:inline-flex;align-items:center;gap:7px}.inf .ley i{width:15px;height:3px;background:var(--k)}.inf .fila{display:flex;align-items:center;gap:10px}.inf .entre{justify-content:space-between}.inf .mini{font-size:.82rem}
+.inf .es{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:500}.inf .es i{width:16px;height:16px;border-radius:50%;display:inline-grid;place-items:center;font:700 10px/1 system-ui;color:#10140d;background:var(--k)}.inf .good{--k:var(--good)}.inf .warning{--k:var(--warning)}.inf .serious{--k:var(--serious)}.inf .critical{--k:var(--critical)}.inf .info{--k:#8ab4e8}
+.inf ul{margin:0;padding-left:18px}.inf li+li{margin-top:5px}.inf .rec{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:7px 0;break-inside:avoid}.inf .rec>i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font:700 11px/1 system-ui;color:#10140d;background:var(--k);margin-top:2px}
+.inf .ecu{font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.9;padding:3px 0}.inf .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3;margin:0 4px}.inf .fr>span:first-child{border-bottom:1px solid;padding:0 5px 1px}.inf .ra{border-top:1px solid;padding:1px 3px 0}.inf sub,.inf sup{font-size:.7em;line-height:0}.inf footer{color:var(--ink2);font-size:.8rem;padding-top:14px}
+@media print{@page{margin:16mm}.inf{padding:0;max-width:none;font-size:11pt}.inf *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.inf h2{break-after:avoid}}`;
+document.head.insertAdjacentHTML('beforeend', `<style>${CSS_INF}</style>`);
+const fechaL = f => new Date((f || hoy()) + 'T12:00').toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
+const sinEt = h => String(h).replace(/<[^>]+>/g, '');
+
+function hojaInforme(atras, titulo, cuerpo, graficos, archivo) {
+  const nat = window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform();
+  const m = marco(`<div class="fila entre wrap noimp">${volver(atras)}<div class="fila">${nat ? '' : `<button class="b p s" id="im">${ic('bajar')}Imprimir o PDF</button>`}<button class="b s" id="co">${ic('subir')}${nat ? 'Compartir' : 'Guardar HTML'}</button></div></div><article class="inf" id="inf">${cuerpo}</article>`, '');
+  const g = $('#grafs', m); if (g) { graficos.forEach(x => { const d = document.createElement('div'); d.className = 'graf'; d.append(x); g.append(d); }); if (!graficos.length) g.remove(); }
+  if (!nat) $('#im', m).onclick = () => { const t = document.title; document.title = archivo; print(); document.title = t; };
+  $('#co', m).onclick = () => descargar(archivo + '.html', `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(titulo)}</title><style>body{margin:0;background:#fff}${CSS_INF}</style></head><body>${$('#inf', m).outerHTML}</body></html>`, 'text/html;charset=utf-8');
+}
+const filaE = r => `<tr><td>${esc(r[0])}</td><td class="d">${esc(nf(r[1], r[4]))} ${esc(r[2] || '')}</td><td class="d">${r[3] && ESTADO[r[3]] ? est(r[3]) : ''}</td></tr>`;
+const recs = c => (c || []).map(([e, t]) => `<div class="rec ${e}"><i>${ESTADO[e][0]}</i><div>${t}</div></div>`).join('');
+
+function vInforme(tipo, id) { return tipo === 'lote' ? infLote(id) : infCalc(tipo); }
+function infCalc(id) {
+  const c = calcId[id]; if (!c) return ir('inicio'); const v = {}; c.i.forEach(i => v[i.k] = valorIni(c, i)); if (c.tabla) v.ing = (Ses.d.entradas[id] && Ses.d.entradas[id].ing) || INGR.map(x => ({ ...x }));
+  let r; try { r = c.f(v); } catch (e) { aviso('Completa los datos de la herramienta antes de crear el informe.'); return ir('c/' + id); }
+  const val = i => i.t === 's' ? (i.o.find(o => o[0] === v[i.k]) || ['', v[i.k]])[1] : i.t === 't' ? String(v[i.k]).trim().split(/\n/).join(' · ') : nf(+v[i.k]) + ' ' + i.u, p = r.r[0], lar = c.i.filter(i => i.t === 't'), cor = c.i.filter(i => i.t !== 't'), mi = Math.ceil(cor.length / 2), tb = L => `<table>${L.map(i => `<tr><td>${esc(i.l)}</td><td class="d">${esc(val(i))}</td></tr>`).join('')}</table>`;
+  hojaInforme('c/' + id, c.t, `<header><h1>${c.t}</h1><div class="me"><span>${fechaL()}</span><span>${esc(secDe(c.s).n)}</span><span>${esc(Ses.u.n)}</span></div></header>
+  <section><h2>${esc(p[0])}</h2><div class="prin"><b>${esc(nf(p[1], p[4]))}</b><span>${esc(p[2] || '')}</span>${p[3] && ESTADO[p[3]] ? est(p[3]) : ''}</div></section>
+  ${r.r.length > 1 ? `<section><h2>Resultados</h2><table>${r.r.slice(1).map(filaE).join('')}</table></section>` : ''}<section id="grafs"><h2>Gráficos</h2></section>
+  <section><h2>Interpretación</h2>${recs(r.c)}</section>
+  <section><h2>Datos de entrada</h2><div class="dosc">${tb(cor.slice(0, mi))}${cor.length > mi ? tb(cor.slice(mi)) : ''}</div>${lar.map(i => `<p style="margin-top:10px;overflow-wrap:anywhere"><span style="color:var(--ink2)">${esc(i.l)}:</span> ${esc(val(i))}</p>`).join('')}</section>
+  <section><h2>Método</h2>${c.e.map(([e, t]) => `<div class="ecu">${ecu(e)}</div>${t ? `<p class="mini" style="color:var(--ink2)">${t}</p>` : ''}`).join('')}${r.nota ? `<p class="mini" style="margin-top:8px">${r.nota}</p>` : ''}</section>
+  <section><h2>Referencias</h2><ul class="mini">${c.ref.map(k => `<li>${esc(REF[k] || k)}</li>`).join('')}</ul></section><footer>Generado con Cardumen 2.0. Resultado orientativo: verifica los datos de entrada y consulta a un profesional antes de decisiones de riesgo.</footer>`, r.g || [], `informe-${id}-${hoy()}`);
+}
+function infLote(id) {
+  const l = Ses.d.lotes.find(x => x.id === id); if (!l) return ir('datos'); const e = ESP[l.sp] || ESP.tilapia, R = l.reg, D = f => Math.round((new Date(f) - new Date(l.f)) / 864e5), w = ultR(l, 'w'), p = w ? w.w : l.w, viv = vivos(l), B = viv * p / 1000, al = R.reduce((s, r) => s + (r.a || 0), 0), g = B - l.N * l.w / 1000, A = alertas().filter(a => a[2] === id), S = viv / l.N * 100;
+  const se = (k, n2) => ({ n: n2, p: R.filter(r => r[k] != null).map(r => [D(r.f), r[k]]), c: 0 }), gs = [], P2 = o => o.series.some(s => s.p.length > 1) && gs.push(G.linea(o));
+  P2({ t: 'Peso', x: 'Día', y: 'g', series: [{ n: 'Peso', c: 0, area: 1, p: [[0, l.w], ...se('w').p.filter(x => x[0] > 0)] }] }); P2({ t: 'Oxígeno', x: 'Día', y: 'mg/L', y0: 0, series: [se('od', 'Oxígeno')], hl: [{ y: e.od[1], n: 'Recomendado' }] }); P2({ t: 'Temperatura', x: 'Día', y: '°C', y0: Math.min(e.T[1] - 4, ...R.filter(r => r.t != null).map(r => r.t)), series: [se('t', 'Temperatura')], bandas: [{ a: e.T[1], b: e.T[2], n: 'Óptimo' }] });
+  const rs = CR.map(([k, n2, u]) => { const x = R.map(r => r[k]).filter(z => z != null); return x.length ? [n2 + (u ? `, ${u}` : ''), x.length, Math.min(...x), Q.media(x), Math.max(...x)] : null; }).filter(Boolean);
+  hojaInforme('lote/' + id, l.n, `<header><h1>${esc(l.n)}</h1><div class="me"><span>${e.n}</span><span>Sembrado el ${fechaL(l.f)}</span><span>${l.fin ? 'Cosechado el ' + fechaL(l.fin) : 'Día ' + Math.max(0, D(hoy())) + ' de cultivo'}</span><span>${esc(Ses.u.n)}</span></div></header>
+  <section><h2>Biomasa actual</h2><div class="prin"><b>${nf(B, 0)}</b><span>kg</span></div></section>
+  <section><h2>Desempeño</h2><table>${[['Animales vivos', viv, '', null, 0], ['Supervivencia', S, '%', S >= 85 ? 'good' : S >= 70 ? 'warning' : 'serious', 1], ['Peso promedio', p, 'g'], ['Densidad', B / l.V, 'kg/m³'], ['Alimento entregado', al, 'kg', null, 1], ['Factor de conversión', al && g > 0 ? al / g : null, '', al && g > 0 ? (al / g <= e.fca * 1.1 ? 'good' : 'warning') : null]].map(filaE).join('')}</table></section>
+  <section id="grafs"><h2>Evolución</h2></section>${A.length ? `<section><h2>Requiere atención</h2>${recs(A.map(a => [a[0], esc(a[1])]))}</section>` : ''}
+  ${rs.length ? `<section><h2>Resumen de registros</h2><table><tr><th>Variable</th><th class="d">Datos</th><th class="d">Mínimo</th><th class="d">Media</th><th class="d">Máximo</th></tr>${rs.map(x => `<tr><td>${x[0]}</td>${x.slice(1).map((y, i) => `<td class="d">${nf(y, i ? null : 0)}</td>`).join('')}</tr>`).join('')}</table></section>` : ''}
+  <footer>Generado con Cardumen 2.0 el ${fechaL()} a partir de ${R.length} registros guardados en este dispositivo.</footer>`, gs, `informe-lote-${hoy()}`);
+}

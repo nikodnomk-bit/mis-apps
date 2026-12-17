@@ -1,7 +1,7 @@
 {
   "name": "cardumen",
   "productName": "Cardumen",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Cardumen: calculo, simulacion, fisiologia 3D y legislacion acuicola",
   "author": "nikodnomk-bit",
   "private": true,

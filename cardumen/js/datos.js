@@ -18,7 +18,10 @@ const ESP = {
   cachama: { n: 'Cachama', s: 'Piaractus / Colossoma', T: [17, 26, 31, 37], od: [2, 4.5], ph: [6, 8.5], nh3: .1, no2: 1, den: [.5, 15], pb: [28, 34], tgc: 1.05, wc: 600, fca: 1.6, sal: [0, 5], k: [1.6, 2.4] },
   carpa: { n: 'Carpa común', s: 'Cyprinus carpio', T: [1, 23, 30, 38], od: [2, 5], ph: [6.5, 9], nh3: .1, no2: 1, den: [.5, 40], pb: [30, 38], tgc: .9, wc: 800, fca: 1.8, sal: [0, 8], k: [1.2, 1.9] },
   pargo: { n: 'Pargo lunarejo', s: 'Lutjanus guttatus', T: [17, 25, 30, 34], od: [3, 5.5], ph: [7.5, 8.5], nh3: .05, no2: 1, den: [5, 25], pb: [42, 50], tgc: .75, wc: 400, fca: 1.8, sal: [25, 36], k: [1.2, 1.9] },
-  camaron: { n: 'Camarón blanco', s: 'Penaeus vannamei', T: [15, 26, 31, 37], od: [2.5, 5], ph: [7.5, 8.5], nh3: .1, no2: 1, den: [.1, 5], pb: [30, 40], tgc: .55, wc: 18, fca: 1.5, sal: [5, 35], k: [.6, 1] }
+  camaron: { n: 'Camarón blanco', s: 'Penaeus vannamei', T: [15, 26, 31, 37], od: [2.5, 5], ph: [7.5, 8.5], nh3: .1, no2: 1, den: [.1, 5], pb: [30, 40], tgc: .55, wc: 18, fca: 1.5, sal: [5, 35], k: [.6, 1] },
+  salmon: { n: 'Salmón del Atlántico', s: 'Salmo salar', T: [0, 8, 14, 20], od: [4, 7], ph: [6.5, 8.5], nh3: .02, no2: .1, den: [5, 25], pb: [36, 45], tgc: 2.7, wc: 4500, fca: 1.15, sal: [0, 35], k: [1, 1.5] },
+  bagre: { n: 'Bagre rayado', s: 'Pseudoplatystoma magdaleniatum', T: [18, 26, 30, 34], od: [2.5, 5], ph: [6.5, 8.2], nh3: .05, no2: .5, den: [1, 20], pb: [38, 42], tgc: 1.2, wc: 1500, fca: 1.6, sal: [0, 3], k: [.6, .9] },
+  atun: { n: 'Atún aleta amarilla', s: 'Thunnus albacares', T: [15, 24, 30, 33], od: [4, 6], ph: [7.8, 8.4], nh3: .02, no2: .5, den: [2, 4], pb: [50, 60], tgc: 1.5, wc: 30000, fca: 15, sal: [30, 36], k: [1.5, 2] }
 };
 const espOp = Object.entries(ESP).map(([k, e]) => [k, e.n]);
 

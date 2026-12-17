@@ -42,7 +42,7 @@ const ICONOS = {
   enlace: '<path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/>', comparar: '<rect x="3.500" y="5" width="7" height="14" rx="2"/><rect x="13.500" y="5" width="7" height="14" rx="2"/>',
   idioma: '<path d="M4 6h9M8.500 4v2M11 6c-1 4-3.500 6.500-7 8M6 9c1.500 2.500 3 3.800 5.500 5M12.500 20l4-9.500 4 9.500M14 17h5"/>',
   salir: '<path d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9"/>', calc: '<rect x="5" y="3.500" width="14" height="17" rx="2.500"/><path d="M8.500 7.500h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16h.01M12 16h.01M15.500 16h.01"/>',
-  play: '<path d="M8 5.500v13l10.500-6.500z"/>', candado: '<rect x="5" y="10.500" width="14" height="9.500" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/>'
+  play: '<path d="M8 5.500v13l10.500-6.500z"/>', candado: '<rect x="5" y="10.500" width="14" height="9.500" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/>', micro: '<circle cx="12" cy="12" r="5"/><path d="M12 7V3M12 21v-4M7 12H3M21 12h-4M8.500 8.500 5.600 5.600M18.400 18.400l-2.900-2.900M15.500 8.500l2.900-2.900M5.600 18.400l2.900-2.900"/>'
 };
 const ic = (n, c = '') => `<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${ICONOS[n] || ''}</svg>`;
 
@@ -113,7 +113,14 @@ async function derivar(clave, sal, alg) {
 const azar = n => { const a = new Uint8Array(n); crypto.getRandomValues(a); return hex(a); };
 
 /* ---------- sesión ---------- */
-const AJ0 = { tema: 'salvia', modo: 'oscuro', acento: '', op: 88, blur: 18, radio: 22, letra: 16, fuente: 'outfit', fondo: 'resplandor', foto: '', quieto: false, especie: 'tilapia' };
+/* Cada estilo cambia la estructura (css [data-estilo]) y trae una apariencia de partida que se puede ajustar */
+const ESTILOS = {
+  esencial: { n: 'Esencial', d: 'Líneas finas, aire y números grandes', p: { tema: 'grafito', op: 100, blur: 0, radio: 6, fondo: 'liso', fuente: 'outfit', densidad: 'comoda' } },
+  cristal: { n: 'Cristal', d: 'El diseño original, con tarjetas de vidrio', p: { tema: 'salvia', op: 88, blur: 18, radio: 22, fondo: 'resplandor', fuente: 'outfit', densidad: 'comoda' } },
+  editorial: { n: 'Editorial', d: 'Serif y papel, como una publicación', p: { tema: 'papel', op: 100, blur: 0, radio: 2, fondo: 'liso', fuente: 'outfit', densidad: 'comoda' } },
+  instrumento: { n: 'Instrumento', d: 'Denso y técnico, para pantallas grandes', p: { tema: 'marino', op: 100, blur: 0, radio: 4, fondo: 'liso', fuente: 'outfit', densidad: 'compacta' } }
+};
+const AJ0 = { estilo: 'esencial', modo: 'oscuro', acento: '', letra: 16, foto: '', quieto: false, especie: 'tilapia', modelo: '', ...ESTILOS.esencial.p };
 const D0 = () => ({ aj: { ...AJ0 }, lotes: [], guardados: [], entradas: {}, recientes: [], ley: {} });
 const Ses = {
   u: null, d: D0(),
@@ -121,6 +128,7 @@ const Ses = {
   cargar(u) {
     this.u = u; const g = Alm.get('datos:' + u.id, null), b = D0();
     this.d = g ? { ...b, ...g, aj: { ...b.aj, ...g.aj } } : b;
+    if (g && !(g.aj || {}).estilo) { Object.assign(this.d.aj, { estilo: 'esencial', acento: '', ...ESTILOS.esencial.p }); setTimeout(() => aviso('Cardumen 2.0 estrena diseño. El anterior sigue en Ajustes, como «Cristal».'), 900); this.u && setTimeout(() => this.guardar(), 0); }
     Alm.set('activa', u.id); aplicar();
   },
   guardar() { if (this.u) return Alm.set('datos:' + this.u.id, this.d); },
@@ -153,6 +161,12 @@ const Ses = {
 
 /* ---------- apariencia ---------- */
 const TEMAS = {
+  grafito: { n: 'Grafito', o: { bg: '#121313', glow1: '#262827', glow2: '#1a1b1b', card: '#181919', card2: '#232525', ink: '#eeeeea', ink2: '#a3a6a2', acc: '#ecebe4', 'acc-ink': '#141514', acc2: '#e0a87e', inv: '#050505', 'inv-ink': '#f2f2ee' },
+    c: { bg: '#f7f7f4', glow1: '#ffffff', glow2: '#e6e7e2', card: '#ffffff', card2: '#eeeeea', ink: '#161716', ink2: '#5a5e5b', acc: '#1b1c1b', 'acc-ink': '#ffffff', acc2: '#b5552b', inv: '#161716', 'inv-ink': '#f7f7f4' } },
+  papel: { n: 'Papel', o: { bg: '#191714', glow1: '#2e2a24', glow2: '#221f1a', card: '#201d19', card2: '#2c2823', ink: '#efe8dc', ink2: '#b0a797', acc: '#dda98d', 'acc-ink': '#24140c', acc2: '#a9bd8f', inv: '#0d0c0a', 'inv-ink': '#efe8dc' },
+    c: { bg: '#f4efe4', glow1: '#fffaf0', glow2: '#e6dcc9', card: '#fbf8f0', card2: '#ebe4d6', ink: '#241f19', ink2: '#655c50', acc: '#7c2f1f', 'acc-ink': '#ffffff', acc2: '#4f6a38', inv: '#241f19', 'inv-ink': '#f4efe4' } },
+  marino: { n: 'Marino', o: { bg: '#0a121c', glow1: '#1c2f42', glow2: '#122030', card: '#0f1a27', card2: '#1a2837', ink: '#e6edf3', ink2: '#9aabba', acc: '#93c5dc', 'acc-ink': '#06202c', acc2: '#e6b277', inv: '#04080d', 'inv-ink': '#e6edf3' },
+    c: { bg: '#f0f4f6', glow1: '#ffffff', glow2: '#d5e1e8', card: '#ffffff', card2: '#e4ebef', ink: '#0e1f2c', ink2: '#4d5f6b', acc: '#15506c', 'acc-ink': '#ffffff', acc2: '#a3581a', inv: '#0e1f2c', 'inv-ink': '#f0f4f6' } },
   salvia: { n: 'Salvia', o: { bg: '#4a554c', glow1: '#728073', glow2: '#5b685d', card: '#363f39', card2: '#465149', ink: '#f5f7ef', ink2: '#cfd6ca', acc: '#d5dc98', 'acc-ink': '#23291f', acc2: '#ff9a78', inv: '#12150f', 'inv-ink': '#f5f7ef' },
     c: { bg: '#dde2d8', glow1: '#f1f3ea', glow2: '#c6d0c3', card: '#f5f7f0', card2: '#e4e9de', ink: '#1f271f', ink2: '#505c50', acc: '#c6d07a', 'acc-ink': '#1d2318', acc2: '#ff8f6b', inv: '#1f271f', 'inv-ink': '#f5f7ef' } },
   citrico: { n: 'Cítrico', o: { bg: '#17181a', glow1: '#2d2a29', glow2: '#1f2226', card: '#232527', card2: '#303336', ink: '#f7f7f5', ink2: '#b9bcc0', acc: '#ff7a33', 'acc-ink': '#200c02', acc2: '#ffc29f', inv: '#000000', 'inv-ink': '#ffffff' },
@@ -183,7 +197,7 @@ function aplicar() {
   GC[claro ? 'c' : 'o'].forEach((c, i) => st.setProperty('--c' + (i + 1), c));
   st.setProperty('--op', a.modo === 'contraste' ? 100 : a.op); st.setProperty('--blur', a.blur + 'px'); st.setProperty('--r', a.radio + 'px');
   st.setProperty('--fs', a.letra + 'px'); st.setProperty('--font', (FUENTES[a.fuente] || FUENTES.outfit)[1]);
-  R.classList.toggle('claro', claro); R.classList.toggle('quieto', !!a.quieto);
+  R.dataset.estilo = ESTILOS[a.estilo] ? a.estilo : 'esencial'; R.dataset.densidad = a.densidad === 'compacta' ? 'compacta' : 'comoda'; R.classList.toggle('claro', claro); R.classList.toggle('quieto', !!a.quieto);
   const m = $('meta[name=theme-color]'); if (m) m.content = t.bg;
   const f = $('#fondo'); f.className = a.fondo; f.style.backgroundImage = ''; f.innerHTML = '';
   if (a.fondo === 'foto' && a.foto) f.style.backgroundImage = `url("${a.foto}")`;
