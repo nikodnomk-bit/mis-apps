@@ -1,0 +1,7 @@
+{
+  "appId": "co.cardumen.app",
+  "appName": "Cardumen",
+  "webDir": "www",
+  "backgroundColor": "#4A554C",
+  "android": { "allowMixedContent": false }
+}

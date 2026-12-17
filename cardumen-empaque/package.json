@@ -1,0 +1,48 @@
+{
+  "name": "cardumen",
+  "productName": "Cardumen",
+  "version": "1.0.0",
+  "description": "Cardumen: calculo, simulacion, fisiologia 3D y legislacion acuicola",
+  "author": "nikodnomk-bit",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "copiar": "node copiar.js",
+    "windows": "node copiar.js && electron-builder --win nsis portable --publish never",
+    "android": "node copiar.js && cap sync android"
+  },
+  "devDependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/app": "9.0.2",
+    "@capacitor/core": "9.2.0",
+    "@capacitor/filesystem": "9.0.0",
+    "@capacitor/share": "9.0.2",
+    "@capacitor/assets": "3.0.5",
+    "@capacitor/cli": "9.2.0",
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "co.cardumen.app",
+    "productName": "Cardumen",
+    "icon": "assets/icono-windows.png",
+    "directories": {
+      "output": "salida"
+    },
+    "files": [
+      "electron/**",
+      "www/**",
+      "assets/icono-windows.png",
+      "package.json"
+    ],
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Cardumen",
+      "artifactName": "Cardumen-${version}-instalador.${ext}"
+    },
+    "portable": {
+      "artifactName": "Cardumen-${version}-portable.exe"
+    }
+  }
+}
