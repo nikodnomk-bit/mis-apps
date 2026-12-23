@@ -1,6 +1,6 @@
 {
   "appId": "co.misfinanzas.app",
-  "appName": "Mis finanzas",
+  "appName": "Qullqi",
   "webDir": "www",
   "android": { "allowMixedContent": false },
   "plugins": { "CapacitorHttp": { "enabled": true } }

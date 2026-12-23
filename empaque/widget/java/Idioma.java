@@ -31,8 +31,8 @@ final class Idioma {
 
     static {
         // Widget
-        p("◆  Mis finanzas", "◆  My finances", "◆  Minhas finanças");
-        p("Mis finanzas", "My finances", "Minhas finanças");
+        p("◆  Qullqi", "◆  Qullqi", "◆  Qullqi");
+        p("Qullqi", "Qullqi", "Qullqi");
         p("Este día", "This day", "Este dia");
         p("Balance", "Balance", "Saldo");
         p("Balance del mes", "Month's balance", "Saldo do mês");
@@ -44,8 +44,8 @@ final class Idioma {
         p("Inversión", "Investment", "Investimento");
         p("Dictar por voz", "Dictate by voice", "Ditar por voz");
         p("Ver el día", "Show day", "Ver o dia");
-        p("Abre Mis finanzas una vez para enlazar el widget.", "Open My finances once to link the widget.",
-                "Abra o Minhas finanças uma vez para vincular o widget.");
+        p("Abre Qullqi una vez para enlazar el widget.", "Open Qullqi once to link the widget.",
+                "Abra o Qullqi uma vez para vincular o widget.");
         p("Cifras ocultas. Lo que anotes se guarda al abrir la app.", "Figures hidden. What you jot down is saved when you open the app.",
                 "Valores ocultos. O que você anotar é salvo ao abrir o app.");
         p("Incluye 1 anotación del widget", "Includes 1 entry from the widget", "Inclui 1 anotação do widget");
@@ -61,6 +61,47 @@ final class Idioma {
         p("Sin dólar ni oro guardados para este día", "No dollar or gold price saved for this day",
                 "Sem dólar nem ouro salvos para este dia");
         // Categorías (solo se traduce lo que se ve; se guarda el nombre en español, como en la app)
+        p("Fondo de pensiones voluntarias", "Voluntary pension fund", "Previdência privada");
+        p("Bonos y TES", "Bonds", "Títulos e bonds");
+        p("Cuenta de ahorro", "Savings account", "Conta poupança");
+        p("Oro y metales", "Gold and metals", "Ouro e metais");
+        p("Finca raíz", "Real estate", "Imóveis");
+        p("Negocio", "Business", "Negócio");
+        p("Préstamo a terceros", "Loan to others", "Empréstimo a terceiros");
+        p("Divisas", "Foreign currency", "Moedas estrangeiras");
+        p("Crowdfunding", "Crowdfunding", "Crowdfunding");
+        p("Arriendo", "Rent", "Aluguel");
+        p("Supermercado", "Groceries", "Supermercado");
+        p("Restaurantes", "Restaurants", "Restaurantes");
+        p("Combustible", "Fuel", "Combustível");
+        p("Vehículo", "Vehicle", "Veículo");
+        p("Seguros", "Insurance", "Seguros");
+        p("Internet y telefonía", "Internet and phone", "Internet e telefone");
+        p("Suscripciones", "Subscriptions", "Assinaturas");
+        p("Hogar", "Home", "Casa");
+        p("Ropa y calzado", "Clothing and shoes", "Roupas e calçados");
+        p("Cuidado personal", "Personal care", "Cuidados pessoais");
+        p("Mascotas", "Pets", "Animais de estimação");
+        p("Hijos", "Children", "Filhos");
+        p("Viajes", "Travel", "Viagens");
+        p("Regalos", "Gifts", "Presentes");
+        p("Donaciones", "Donations", "Doações");
+        p("Impuestos", "Taxes", "Impostos");
+        p("Comisiones bancarias", "Bank fees", "Tarifas bancárias");
+        p("Pago de deudas", "Debt payments", "Pagamento de dívidas");
+        p("Ahorro", "Savings", "Poupança");
+        p("Negocio propio", "Own business", "Negócio próprio");
+        p("Prima y bonos", "Bonuses", "Bônus e 13º");
+        p("Arriendos recibidos", "Rent received", "Aluguéis recebidos");
+        p("Intereses", "Interest", "Juros");
+        p("Dividendos", "Dividends", "Dividendos");
+        p("Rendimientos de inversiones", "Investment returns", "Rendimentos de investimentos");
+        p("Pensión", "Pension", "Aposentadoria");
+        p("Cesantías", "Severance fund", "FGTS");
+        p("Subsidios", "Subsidies", "Subsídios");
+        p("Reembolsos", "Refunds", "Reembolsos");
+        p("Regalos recibidos", "Gifts received", "Presentes recebidos");
+        p("Venta de bienes", "Sale of assets", "Venda de bens");
         p("Vivienda", "Housing", "Moradia");
         p("Alimentación", "Food", "Alimentação");
         p("Transporte", "Transport", "Transporte");
@@ -90,9 +131,9 @@ final class Idioma {
         p("Nueva deuda", "New debt", "Nova dívida");
         p("Nueva inversión", "New investment", "Novo investimento");
         p("Actualizar valor", "Update value", "Atualizar valor");
-        p("Se guarda en tus datos cifrados la próxima vez que abras Mis finanzas.",
-                "It's saved to your encrypted data the next time you open My finances.",
-                "É salvo nos seus dados criptografados na próxima vez que você abrir o Minhas finanças.");
+        p("Se guarda en tus datos cifrados la próxima vez que abras Qullqi.",
+                "It's saved to your encrypted data the next time you open Qullqi.",
+                "É salvo nos seus dados criptografados na próxima vez que você abrir o Qullqi.");
         p("Cancelar", "Cancel", "Cancelar");
         p("Guardar", "Save", "Salvar");
         p("Monto", "Amount", "Valor");
@@ -134,9 +175,9 @@ final class Idioma {
         p("Este celular no tiene reconocimiento de voz. Instala o activa la app de Google.",
                 "This phone has no speech recognition. Install or turn on the Google app.",
                 "Este celular não tem reconhecimento de voz. Instale ou ative o app do Google.");
-        p("Para borrar por voz, abre Mis finanzas y usa Dictar en Registro.",
-                "To delete by voice, open My finances and use Dictate in Record.",
-                "Para apagar por voz, abra o Minhas finanças e use Ditar em Registro.");
+        p("Para borrar por voz, abre Qullqi y usa Dictar en Registro.",
+                "To delete by voice, open Qullqi and use Dictate in Record.",
+                "Para apagar por voz, abra o Qullqi e use Ditar em Registro.");
     }
 
     /** Toma el idioma de la configuración que manda la app. */

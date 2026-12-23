@@ -41,11 +41,11 @@ jobs:
         working-directory: empaque/android
         run: ./gradlew assembleDebug --no-daemon
       - name: Renombrar APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk MisFinanzas.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Qullqi.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: MisFinanzas-android
-          path: empaque/MisFinanzas.apk
+          name: Qullqi-android
+          path: empaque/Qullqi.apk
 
   windows:
     runs-on: windows-latest
@@ -65,6 +65,6 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
       - uses: actions/upload-artifact@v4
         with:
-          name: MisFinanzas-windows
+          name: Qullqi-windows
           path: |
             empaque/salida/*.exe

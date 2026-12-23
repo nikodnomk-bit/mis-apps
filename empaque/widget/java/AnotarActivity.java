@@ -109,7 +109,7 @@ public class AnotarActivity extends AppCompatActivity {
         raiz.addView(campos);
 
         TextView aviso = new TextView(this);
-        aviso.setText(Idioma.t("Se guarda en tus datos cifrados la próxima vez que abras Mis finanzas."));
+        aviso.setText(Idioma.t("Se guarda en tus datos cifrados la próxima vez que abras Qullqi."));
         aviso.setTextSize(12);
         aviso.setAlpha(0.7f);
         aviso.setPadding(0, dp(10), 0, 0);

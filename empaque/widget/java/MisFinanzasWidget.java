@@ -86,7 +86,7 @@ public class MisFinanzasWidget extends AppWidgetProvider {
             v.setInt(R.id.wg_b_voz, "setColorFilter", p.ink);
 
             // Textos fijos en el idioma de la app.
-            v.setTextViewText(R.id.wg_marca, Idioma.t("◆  Mis finanzas"));
+            v.setTextViewText(R.id.wg_marca, Idioma.t("◆  Qullqi"));
             v.setTextViewText(R.id.wg_t_hoy, Idioma.t("Este día"));
             v.setTextViewText(R.id.wg_t_bal, Idioma.t("Balance"));
             v.setTextViewText(R.id.wg_b_ingreso, Idioma.t("+ Ingreso"));
@@ -123,7 +123,7 @@ public class MisFinanzasWidget extends AppWidgetProvider {
                 v.setViewVisibility(R.id.wg_extra, compacto ? View.GONE : View.VISIBLE);
             } else {
                 v.setTextViewText(R.id.wg_aviso, cfg.length() == 0
-                        ? Idioma.t("Abre Mis finanzas una vez para enlazar el widget.")
+                        ? Idioma.t("Abre Qullqi una vez para enlazar el widget.")
                         : Idioma.t("Cifras ocultas. Lo que anotes se guarda al abrir la app."));
             }
             String estado;
@@ -173,7 +173,7 @@ public class MisFinanzasWidget extends AppWidgetProvider {
             }
             v.setViewVisibility(CELDAS[i], View.VISIBLE);
             v.setImageViewBitmap(CELDAS[i], Calendario.dia(p, d, i % 7 == 0, d == dHoy, d == visto,
-                    k == null ? null : k.dias.get(d), densidad, compacto));
+                    k == null ? null : k.dias.get(d), densidad, compacto, k != null && k.recordatorios.containsKey(d)));
             v.setContentDescription(CELDAS[i], Idioma.t("Ver el día") + " " + d);
             Intent t = new Intent(c, MisFinanzasWidget.class);
             t.setAction(ACCION_DIA);
@@ -186,8 +186,14 @@ public class MisFinanzasWidget extends AppWidgetProvider {
     /** Movimientos del día: categoría y monto en verde o rojo. En una línea (3x3) o hasta tres. */
     private static CharSequence movimientos(Cuentas k, Paleta p, boolean unaLinea) {
         int n = k.movimientos.size();
-        if (n == 0) return Idioma.t("Sin movimientos este día.");
+        java.util.List<String> rec = k.recordatorios.get(k.diaVisto);
         SpannableStringBuilder b = new SpannableStringBuilder();
+        if (rec != null) for (int i = 0; i < rec.size() && i < (unaLinea ? 2 : 3); i++) {
+            int ini = b.length();
+            b.append("◆ ").append(rec.get(i)).append(unaLinea ? "  ·  " : "\n");
+            b.setSpan(new ForegroundColorSpan(p.gold), ini, ini + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        if (n == 0) return b.append(Idioma.t("Sin movimientos este día."));
         int mostrar = unaLinea || n <= 3 ? n : 2;
         for (int i = 0; i < mostrar; i++) {
             Cuentas.Mov m = k.movimientos.get(i);

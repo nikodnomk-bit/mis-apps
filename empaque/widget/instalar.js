@@ -9,6 +9,8 @@ for (const f of fs.readdirSync(path.join(__dirname, 'java'))) {
   fs.copyFileSync(path.join(__dirname, 'java', f), path.join(pkg, f));
 }
 fs.cpSync(path.join(__dirname, 'res'), path.join(main, 'res'), { recursive: true });
+// Ícono de Qullqi (columnas que suben): reemplaza el de Capacitor.
+fs.cpSync(path.join(__dirname, '..', 'icono', 'res'), path.join(main, 'res'), { recursive: true });
 
 // Registrar en el manifiesto el widget, sus ventanas y lo que necesitan el Excel y la voz.
 const mf = path.join(main, 'AndroidManifest.xml');
@@ -18,7 +20,7 @@ const enApp = (marca, xml) => {
   if (!m.includes(marca)) m = m.replace('</application>', xml.trim().split('\n').map(l => '        ' + l).join('\n') + '\n    </application>');
 };
 enApp('.MisFinanzasWidget', `
-<receiver android:name=".MisFinanzasWidget" android:exported="false" android:label="Mis finanzas">
+<receiver android:name=".MisFinanzasWidget" android:exported="false" android:label="Qullqi">
     <intent-filter>
         <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
     </intent-filter>
@@ -47,6 +49,21 @@ enApp('.ArchivosProvider', `
     android:grantUriPermissions="true">
     <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/wg_archivos" />
 </provider>`);
+enApp('.AvisoReceiver', `
+<receiver android:name=".AvisoReceiver" android:exported="false">
+    <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+        <action android:name="android.intent.action.TIME_SET" />
+        <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+    </intent-filter>
+</receiver>`);
+enApp('.PreciosJob', `
+<service android:name=".PreciosJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />`);
+// Permisos de los avisos: notificaciones y volver a programarlos al encender el celular.
+for (const p of ['android.permission.POST_NOTIFICATIONS', 'android.permission.RECEIVE_BOOT_COMPLETED']) {
+  if (!m.includes(p)) m = m.replace('<application', `<uses-permission android:name="${p}" />\n\n    <application`);
+}
 // Android 11 o más nuevo: permite ver si hay reconocimiento de voz instalado.
 if (!m.includes('android.speech.action.RECOGNIZE_SPEECH')) {
   const q = '    <queries>\n        <intent>\n            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />\n        </intent>\n    </queries>\n\n';
@@ -77,4 +94,4 @@ if (!a.includes('WidgetPlugin')) {
   }
   fs.writeFileSync(ma, a);
 }
-console.log('Widget, Excel y voz agregados al proyecto Android');
+console.log('Widget, Excel, voz y avisos agregados al proyecto Android');

@@ -58,7 +58,7 @@ public class VozActivity extends AppCompatActivity {
         JSONObject o = Voz.interpretar(texto, lista(cfg.optJSONArray("cg"), AnotarActivity.CG),
                 lista(cfg.optJSONArray("ci"), AnotarActivity.CI), cfg.optString("cur", "COP"));
         if ("borrar".equals(o.optString("accion"))) {
-            Toast.makeText(this, Idioma.t("Para borrar por voz, abre Mis finanzas y usa Dictar en Registro."), Toast.LENGTH_LONG).show();
+            Toast.makeText(this, Idioma.t("Para borrar por voz, abre Qullqi y usa Dictar en Registro."), Toast.LENGTH_LONG).show();
             finish();
             return;
         }

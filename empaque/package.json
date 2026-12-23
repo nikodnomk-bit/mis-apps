@@ -1,8 +1,8 @@
 {
   "name": "mis-finanzas",
-  "productName": "Mis finanzas",
+  "productName": "Qullqi",
   "version": "1.0.0",
-  "description": "Mis finanzas: app personal de finanzas",
+  "description": "Qullqi: app personal de finanzas",
   "author": "nikodnomk-bit",
   "private": true,
   "main": "electron/main.js",
@@ -20,23 +20,24 @@
   },
   "build": {
     "appId": "co.misfinanzas.app",
-    "productName": "Mis finanzas",
+    "productName": "Qullqi",
     "directories": {
       "output": "salida"
     },
     "files": [
       "electron/**",
       "www/**",
+      "build/icon.png",
       "package.json"
     ],
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "shortcutName": "Mis finanzas",
-      "artifactName": "MisFinanzas-${version}-instalador.${ext}"
+      "shortcutName": "Qullqi",
+      "artifactName": "Qullqi-${version}-instalador.${ext}"
     },
     "portable": {
-      "artifactName": "MisFinanzas-${version}-portable.exe"
+      "artifactName": "Qullqi-${version}-portable.exe"
     }
   }
 }

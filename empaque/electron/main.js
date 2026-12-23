@@ -1,11 +1,14 @@
-// Ventana de escritorio de Mis finanzas (Windows).
+// Ventana de escritorio de Qullqi (antes Mis finanzas), para Windows.
 const { app, BrowserWindow, session, shell } = require('electron');
 const path = require('path');
+
+// La app se llamaba "Mis finanzas": se sigue usando su carpeta de datos para que no se pierda nada al actualizar.
+app.setPath('userData', path.join(app.getPath('appData'), 'Mis finanzas'));
 
 function crearVentana() {
   const w = new BrowserWindow({
     width: 1120, height: 840, minWidth: 380, minHeight: 600,
-    title: 'Mis finanzas', autoHideMenuBar: true, backgroundColor: '#0D1218',
+    title: 'Qullqi', icon: path.join(__dirname, '..', 'build', 'icon.png'), autoHideMenuBar: true, backgroundColor: '#0D1218',
     webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false }
   });
   w.loadFile(path.join(__dirname, '..', 'www', 'index.html'));

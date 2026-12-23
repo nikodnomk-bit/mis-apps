@@ -79,7 +79,7 @@ public class HerramientasPlugin extends Plugin {
                     }
                     Uri uri = FileProvider.getUriForFile(c, c.getPackageName() + AUTORIDAD_SUFIJO, f);
                     r.put("uri", uri.toString());
-                    r.put("lugar", "la carpeta Download de Mis finanzas");
+                    r.put("lugar", "la carpeta Download de Qullqi");
                 }
                 call.resolve(r);
             } catch (Exception e) {

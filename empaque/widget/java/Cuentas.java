@@ -44,6 +44,8 @@ final class Cuentas {
     }
     /** Día del mes → {ingresos, egresos} en la moneda de la vista. */
     final Map<Integer, double[]> dias = new HashMap<>();
+    /** Día del mes → recordatorios ("09:00 Pagar el agua") que mandó la app. */
+    final Map<Integer, List<String>> recordatorios = new HashMap<>();
 
     private JSONObject base;
     private String vista;
@@ -72,6 +74,25 @@ final class Cuentas {
                 JSONArray x = dd.optJSONArray(key);
                 try {
                     if (x != null) k.dias.put(Integer.parseInt(key), new double[] {x.optDouble(0, 0), x.optDouble(1, 0)});
+                } catch (NumberFormatException ignored) {
+                }
+            }
+        }
+
+        JSONObject av = mismoMes ? base.optJSONObject("av") : null;
+        if (av != null) {
+            java.util.Iterator<String> it = av.keys();
+            while (it.hasNext()) {
+                String key = it.next();
+                JSONArray x = av.optJSONArray(key);
+                if (x == null) continue;
+                List<String> l = new ArrayList<>();
+                for (int i = 0; i < x.length(); i++) {
+                    JSONArray r = x.optJSONArray(i);
+                    if (r != null) l.add((r.optString(0).isEmpty() ? "" : r.optString(0) + " ") + r.optString(1));
+                }
+                try {
+                    if (!l.isEmpty()) k.recordatorios.put(Integer.parseInt(key), l);
                 } catch (NumberFormatException ignored) {
                 }
             }

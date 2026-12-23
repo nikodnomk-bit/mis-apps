@@ -16,7 +16,7 @@ final class Calendario {
 
     /** v: {ingresos, egresos} del día, o null para no mostrar puntos. */
     static Bitmap dia(Paleta p, int d, boolean domingo, boolean esHoy, boolean elegido, double[] v,
-            float densidad, boolean compacto) {
+            float densidad, boolean compacto, boolean recordatorio) {
         // compacto: filas más bajas para que el mes quepa en un widget de 3x3.
         int ancho = Math.round(40 * densidad), alto = Math.round((compacto ? 27 : 40) * densidad);
         Bitmap b = Bitmap.createBitmap(ancho, alto, Bitmap.Config.ARGB_8888);
@@ -43,6 +43,15 @@ final class Calendario {
         t.setColor(elegido ? p.onacc : (domingo ? p.domingo : p.ink));
         k.drawText(String.valueOf(d), cx, cy + (compacto ? 2 : 4) * densidad, t);
 
+        if (recordatorio) {
+            // Rombo dorado arriba a la derecha: ese día hay un recordatorio.
+            f.setStyle(Paint.Style.FILL);
+            f.setColor(p.gold);
+            float rx = cx + radio * 0.72f, ry = cy - radio * 0.72f, s = 2.6f * densidad;
+            android.graphics.Path q = new android.graphics.Path();
+            q.moveTo(rx, ry - s); q.lineTo(rx + s, ry); q.lineTo(rx, ry + s); q.lineTo(rx - s, ry); q.close();
+            k.drawPath(q, f);
+        }
         boolean hi = v != null && v[0] > 0, hg = v != null && v[1] > 0;
         if (hi || hg) {
             f.setStyle(Paint.Style.FILL);
