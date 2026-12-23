@@ -4,8 +4,6 @@ on:
   push:
     branches: [noticias-v3]
     paths:
-      - "scripts/candidatas.txt"
-      - "scripts/probar_fuentes.py"
       - "scripts/portadas.py"
       - ".github/workflows/probar-noticias.yml"
 
@@ -13,14 +11,6 @@ permissions:
   contents: write
 
 jobs:
-  fuentes:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: python scripts/probar_fuentes.py scripts/candidatas.txt
   portadas:
     runs-on: ubuntu-latest
     steps:
@@ -34,4 +24,4 @@ jobs:
           git config user.name "Bot Noticias"
           git config user.email "bot@users.noreply.github.com"
           git add noticias/libros.json
-          git diff --cached --quiet || { git commit -q -m "Lecturas: portadas de Open Library e imágenes de Wikimedia Commons"; git push; }
+          git diff --cached --quiet || { git commit -q -m "Lecturas: portadas de Open Library e imágenes de Wikimedia Commons"; git pull -q --rebase && git push; }

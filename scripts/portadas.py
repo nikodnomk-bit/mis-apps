@@ -46,7 +46,7 @@ def portada(b):
     return None
 
 def wiki(q):
-    p = {"action": "query", "format": "json", "generator": "search", "gsrsearch": q, "gsrlimit": "1",
+    p = {"action": "query", "format": "json", "generator": "search", "gsrsearch": q, "gsrlimit": "5",
          "prop": "pageimages|info", "piprop": "thumbnail|name", "pithumbsize": "900", "inprop": "url"}
     try:
         d = get("https://es.wikipedia.org/w/api.php?" + urllib.parse.urlencode(p))
@@ -54,8 +54,9 @@ def wiki(q):
         print("  error", e)
         return None
     time.sleep(0.5)
-    for pg in (d.get("query") or {}).get("pages", {}).values():
-        th = pg.get("thumbnail", {}).get("source", "")
+    pags = sorted((d.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    for pg in pags:
+        th = pg.get("thumbnail", {}).get("source", "").split("?")[0]
         if th.startswith("https://upload.wikimedia.org/") and not th.lower().endswith((".svg.png",)):
             return {"img": th, "img_de": "Wikipedia · Wikimedia Commons", "img_url": pg.get("fullurl", "")}
     return None
