@@ -28,6 +28,15 @@ public class MisFinanzasWidget extends AppWidgetProvider {
     /** Tocar un día del calendario lo muestra abajo, como en la app. */
     @Override
     public void onReceive(Context c, Intent i) {
+        Errores.instalar(c);
+        try {
+            recibir(c, i);
+        } catch (Throwable e) {
+            Errores.nota(c, e);
+        }
+    }
+
+    private void recibir(Context c, Intent i) {
         if (ACCION_DIA.equals(i.getAction())) {
             int d = i.getIntExtra(EXTRA_DIA, 0);
             if (d >= 1 && d <= 31) {
@@ -50,6 +59,14 @@ public class MisFinanzasWidget extends AppWidgetProvider {
     }
 
     static void actualizar(Context c, AppWidgetManager m, int[] ids) {
+        try {
+            dibujar(c, m, ids);
+        } catch (Throwable e) {
+            Errores.nota(c, e);
+        }
+    }
+
+    private static void dibujar(Context c, AppWidgetManager m, int[] ids) {
         JSONObject cfg = WidgetDatos.config(c);
         Idioma.fijar(cfg.optString("lang", "es"));
         JSONArray pendientes = WidgetDatos.pendientes(c);

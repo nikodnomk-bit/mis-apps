@@ -53,7 +53,8 @@ public class PreciosJob extends JobService {
         new Thread(() -> {
             try {
                 revisar(getApplicationContext());
-            } catch (Exception ignored) {
+            } catch (Throwable e) {
+                Errores.nota(getApplicationContext(), e);
             }
             jobFinished(p, false);
         }).start();

@@ -11,6 +11,15 @@ public class AvisoReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context c, Intent i) {
+        Errores.instalar(c);
+        try {
+            recibir(c, i);
+        } catch (Throwable e) {
+            Errores.nota(c, e);
+        }
+    }
+
+    private void recibir(Context c, Intent i) {
         String a = i == null ? null : i.getAction();
         if (ACCION.equals(a)) {
             Avisos.revisarRecordatorios(c);

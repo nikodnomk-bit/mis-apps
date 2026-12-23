@@ -12,6 +12,7 @@ echo "=== 1. Primera apertura"; abrir; viva 12; cdp crear; viva 8
 echo "=== 2. Revisión de precios en segundo plano"; adb shell cmd jobscheduler run -f $P 4300; viva 15
 echo "=== 3. Cerrar y volver a abrir (sesión abierta)"; adb shell am force-stop $P; abrir; viva 15; cdp ver; viva 5
 echo "=== 4. Otra vez"; adb shell am force-stop $P; abrir; viva 15
+echo "=== 5. Forzar dos cierres y ver el modo seguro"; adb shell am crash $P; sleep 4; abrir; sleep 8; adb shell am crash $P; sleep 4; abrir; viva 12; cdp seguro; adb shell ls /sdcard/Download/
 adb logcat -d > $T/logcat-completo.txt
 adb logcat -d -b crash > $T/logcat-crash.txt
 grep -E "FATAL|AndroidRuntime|Capacitor|chromium|Console|misfinanzas|Process: co" $T/logcat-completo.txt | tail -300 > $T/logcat-filtro.txt

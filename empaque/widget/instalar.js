@@ -79,11 +79,12 @@ let a = fs.readFileSync(ma, 'utf8');
 if (!a.includes('WidgetPlugin')) {
   const antes = 'super.onCreate(savedInstanceState);';
   if (a.includes(antes)) {
-    a = a.replace(antes, 'registerPlugin(WidgetPlugin.class);\n        registerPlugin(HerramientasPlugin.class);\n        ' + antes);
+    a = a.replace(antes, 'Errores.instalar(this);\n        registerPlugin(WidgetPlugin.class);\n        registerPlugin(HerramientasPlugin.class);\n        ' + antes);
   } else if (/extends BridgeActivity\s*\{\s*\}/.test(a)) {
     a = a.replace(/extends BridgeActivity\s*\{\s*\}/, `extends BridgeActivity {
     @Override
     protected void onCreate(android.os.Bundle savedInstanceState) {
+        Errores.instalar(this);
         registerPlugin(WidgetPlugin.class);
         registerPlugin(HerramientasPlugin.class);
         super.onCreate(savedInstanceState);

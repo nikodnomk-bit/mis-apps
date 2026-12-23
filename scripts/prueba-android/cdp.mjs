@@ -25,6 +25,7 @@ S.debts.push({id:41,name:'Carro',total:1000000,cur:'COP',rate:0,rtype:'fijo',fij
 save();wgSync();avSync();await new Promise(r=>setTimeout(r,2000));avPermiso();notificar('Prueba','Texto de prueba');await alRevisar();
 for(const x of ['resumen','mov','deudas','inv','mk','av','aj'])go(x);await fetchMk(true);return 'ok '+S.av.length+' '+S.al.map(a=>a.fired).join()`);
 }
+if (modo === 'seguro') await paso('modo seguro', `return 'seguro='+MODO_SEGURO+' error='+ERR_NATIVO.slice(0,160)+' | banner='+(document.body.textContent.includes('modo seguro')||document.body.textContent.includes('safe mode'))`);
 await sl(4000);
 await paso('final', `return 'viva '+(window.KEY||'')`);
 process.exit(0);

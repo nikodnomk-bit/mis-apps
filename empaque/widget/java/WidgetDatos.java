@@ -111,6 +111,14 @@ final class WidgetDatos {
     }
 
     static void refrescar(Context c) {
+        try {
+            refrescarYa(c);
+        } catch (Throwable e) {
+            Errores.nota(c, e);
+        }
+    }
+
+    private static void refrescarYa(Context c) {
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         int[] ids = m.getAppWidgetIds(new ComponentName(c, MisFinanzasWidget.class));
         if (ids != null && ids.length > 0) MisFinanzasWidget.actualizar(c, m, ids);
