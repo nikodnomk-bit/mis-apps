@@ -61,6 +61,23 @@ def wiki(q):
             return {"img": th, "img_de": "Wikipedia · Wikimedia Commons", "img_url": pg.get("fullurl", "")}
     return None
 
+def wiki_articulo(titulo):
+    """Imagen principal de un artículo exacto de Wikipedia en español."""
+    p = {"action": "query", "format": "json", "titles": titulo, "redirects": "1",
+         "prop": "pageimages|info", "piprop": "thumbnail|name", "pithumbsize": "900", "inprop": "url"}
+    try:
+        d = get("https://es.wikipedia.org/w/api.php?" + urllib.parse.urlencode(p))
+    except Exception as e:
+        print("  error", e)
+        return None
+    time.sleep(0.5)
+    for pg in (d.get("query") or {}).get("pages", {}).values():
+        th = pg.get("thumbnail", {}).get("source", "").split("?")[0]
+        if th.startswith("https://upload.wikimedia.org/"):
+            return {"img": th, "img_de": "Wikipedia · Wikimedia Commons", "img_url": pg.get("fullurl", "")}
+    return None
+
+
 def main():
     d = json.load(open(ARCH, encoding="utf-8"))
     ok = 0
@@ -79,7 +96,7 @@ def main():
         if h.get("img"):
             ok += 1
             continue
-        r = wiki(h["titulo"]) or wiki(h["titulo"] + " " + h.get("lugar", ""))
+        r = (wiki_articulo(h["wiki"]) if h.get("wiki") else None) or wiki(h["titulo"])
         print(("OK   " if r else "NADA ") + h["titulo"], (r or {}).get("img", ""))
         if r:
             h.update(r)

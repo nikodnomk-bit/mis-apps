@@ -1633,9 +1633,7 @@
     "La Batalla de Boyacá abrió el camino a la creación de la Gran Colombia."
    ],
    "dato": "El florero de Llorente se conserva hoy en el Museo de la Independencia, en Bogotá.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/0/05/Logo_bicentenario_de_Colombia.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Bicentenario_de_Colombia"
+   "wiki": "Independencia de Colombia"
   },
   {
    "titulo": "La Gran Colombia",
@@ -1649,9 +1647,7 @@
     "Su disolución dio origen a Venezuela, Ecuador y la Nueva Granada, hoy Colombia."
    ],
    "dato": "Panamá siguió unida a Colombia hasta 1903.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Acta_de_independencia_de_Panam%C3%A1_1903.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Separaci%C3%B3n_de_Panam%C3%A1_de_Colombia"
+   "wiki": "Gran Colombia"
   },
   {
    "titulo": "El Bogotazo",
@@ -1665,9 +1661,7 @@
     "Marcó el agravamiento del periodo conocido como La Violencia."
    ],
    "dato": "El crimen nunca se esclareció del todo, y sigue generando preguntas.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Jorge_Eli%C3%A9cer_Gait%C3%A1n_%281936%29.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Jorge_Eli%C3%A9cer_Gait%C3%A1n"
+   "wiki": "Bogotazo"
   },
   {
    "titulo": "La Constitución de 1991",
@@ -1681,9 +1675,7 @@
     "Reconoció a Colombia como un país pluriétnico y multicultural."
    ],
    "dato": "La tutela se volvió una de las herramientas legales más usadas por los colombianos.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/6/68/Constituci%C3%B3n_pol%C3%ADtica_de_Colombia_de_1886.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Constituci%C3%B3n_de_Colombia_de_1886"
+   "wiki": "Constitución Política de Colombia de 1991"
   },
   {
    "titulo": "La separación de Panamá",
@@ -1697,9 +1689,7 @@
     "El Canal de Panamá se inauguró en 1914."
    ],
    "dato": "Colombia reconoció la independencia de Panamá solo en 1921, tras recibir una indemnización.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Acta_de_independencia_de_Panam%C3%A1_1903.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Separaci%C3%B3n_de_Panam%C3%A1_de_Colombia"
+   "wiki": "Separación de Panamá de Colombia"
   },
   {
    "titulo": "Los muiscas y la leyenda de El Dorado",
@@ -1713,9 +1703,7 @@
     "Su lengua, el muysccubun, dejó palabras en nombres como Chía, Zipaquirá y Suba."
    ],
    "dato": "La balsa muisca, en el Museo del Oro de Bogotá, representa esa ceremonia.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/6/64/LagunaDeGuatavita.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/El_Dorado"
+   "wiki": "Muiscas"
   },
   {
    "titulo": "Ciudad Perdida y los tayronas",
@@ -1728,7 +1716,8 @@
     "Los pueblos kogui, arhuaco, wiwa y kankuamo la consideran sagrada.",
     "Llegar a ella exige varios días de caminata."
    ],
-   "dato": "Se calcula que Teyuna es unos 650 años más antigua que Machu Picchu."
+   "dato": "Se calcula que Teyuna es unos 650 años más antigua que Machu Picchu.",
+   "wiki": "Ciudad Perdida"
   },
   {
    "titulo": "San Agustín y sus estatuas",
@@ -1742,9 +1731,7 @@
     "Desde 1995 es Patrimonio de la Humanidad de la UNESCO."
    ],
    "dato": "Algunas estatuas todavía conservan restos de su pintura original.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/7/7a/San_Agustin_parque_arqueologic.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Cultura_San_Agust%C3%ADn"
+   "wiki": "Parque arqueológico de San Agustín"
   },
   {
    "titulo": "La Expedición Botánica",
@@ -1758,9 +1745,7 @@
     "Formó a una generación de científicos neogranadinos."
    ],
    "dato": "Las láminas se guardan en el Real Jardín Botánico de Madrid.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/0/01/Flora_Peruviana%2C_et_Chilensis.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Expedici%C3%B3n_bot%C3%A1nica_al_virreinato_del_Per%C3%BA"
+   "wiki": "Real Expedición Botánica del Nuevo Reino de Granada"
   },
   {
    "titulo": "San Basilio de Palenque",
@@ -1774,9 +1759,7 @@
     "La UNESCO lo declaró patrimonio inmaterial en 2005."
    ],
    "dato": "Benkos Biohó fue ejecutado en 1621, pero su comunidad siguió libre.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/0/03/Fiesta_Palenque.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/San_Basilio_de_Palenque"
+   "wiki": "San Basilio de Palenque"
   },
   {
    "titulo": "Historia del café en Colombia",
@@ -1790,9 +1773,7 @@
     "El Paisaje Cultural Cafetero es Patrimonio de la Humanidad desde 2011."
    ],
    "dato": "La mayoría del café colombiano se cultiva en fincas pequeñas.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/3/38/CICLISTA_CAFE_DE_COLOMBIA.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Caf%C3%A9_de_Colombia_(equipo_ciclista)"
+   "wiki": "Café de Colombia"
   },
   {
    "titulo": "El vallenato",
@@ -1805,7 +1786,8 @@
     "El Festival de la Leyenda Vallenata se celebra en Valledupar desde 1968.",
     "La UNESCO lo incluyó en su lista de patrimonio que necesita salvaguarda urgente en 2015."
    ],
-   "dato": "Gabriel García Márquez decía que Cien años de soledad era un vallenato de 350 páginas."
+   "dato": "Gabriel García Márquez decía que Cien años de soledad era un vallenato de 350 páginas.",
+   "wiki": "Vallenato"
   },
   {
    "titulo": "El Carnaval de Barranquilla",
@@ -1819,9 +1801,7 @@
     "La UNESCO lo declaró Obra Maestra del Patrimonio Oral e Inmaterial en 2003."
    ],
    "dato": "La marimonda se burlaba de los poderosos con su nariz larga y su traje de colores.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Carnaval_de_barranquilla.png",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Carnaval_de_Barranquilla"
+   "wiki": "Carnaval de Barranquilla"
   },
   {
    "titulo": "El Imperio inca",
@@ -1835,9 +1815,7 @@
     "Francisco Pizarro capturó al inca Atahualpa en 1532."
    ],
    "dato": "Machu Picchu nunca fue encontrada por los conquistadores españoles.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Tupa-inca-tunic.png",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Textiler%C3%ADa_incaica"
+   "wiki": "Imperio incaico"
   },
   {
    "titulo": "Los mayas",
@@ -1851,9 +1829,7 @@
     "Hoy millones de personas hablan lenguas mayas."
    ],
    "dato": "Su calendario de cuenta larga dio origen al mito del fin del mundo en 2012.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Baja_California_Sur.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/M%C3%A9xico_prehisp%C3%A1nico"
+   "wiki": "Cultura maya"
   },
   {
    "titulo": "Tenochtitlan y los mexicas",
@@ -1867,9 +1843,7 @@
     "Sobre sus ruinas se construyó la Ciudad de México."
    ],
    "dato": "El escudo de México recuerda la leyenda del águila sobre un nopal que marcó su fundación.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/5/55/Cacao_Aztec_Sculpture.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Econom%C3%ADa_de_M%C3%A9xico-Tenochtitlan"
+   "wiki": "México-Tenochtitlan"
   },
   {
    "titulo": "El Antiguo Egipto",
@@ -1883,9 +1857,7 @@
     "Champollion descifró los jeroglíficos en 1822 gracias a la piedra de Rosetta."
    ],
    "dato": "Cleopatra vivió más cerca en el tiempo de la llegada a la Luna que de la construcción de la Gran Pirámide.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Nilevalley_NASA.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Valle_del_Nilo"
+   "wiki": "Antiguo Egipto"
   },
   {
    "titulo": "La democracia ateniense",
@@ -1899,9 +1871,7 @@
     "Su idea de gobierno del pueblo inspiró a las democracias modernas."
    ],
    "dato": "El ostracismo permitía expulsar por diez años a un político considerado peligroso.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Discurso_funebre_pericles.PNG",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Democracia"
+   "wiki": "Democracia ateniense"
   },
   {
    "titulo": "El Imperio romano",
@@ -1915,9 +1885,7 @@
     "La parte oriental, Bizancio, duró hasta 1453."
    ],
    "dato": "El español que hablamos es, en buena parte, latín transformado durante siglos.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/8/86/Labarum_of_the_Roman_Empire.png",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Imperio_romano_de_Occidente"
+   "wiki": "Imperio romano"
   },
   {
    "titulo": "Al-Ándalus",
@@ -1930,7 +1898,8 @@
     "Sus traducciones recuperaron saberes de Grecia antigua para Europa.",
     "La Alhambra de Granada es su monumento más famoso."
    ],
-   "dato": "Miles de palabras del español vienen del árabe, como aceite, almohada y ojalá."
+   "dato": "Miles de palabras del español vienen del árabe, como aceite, almohada y ojalá.",
+   "wiki": "Al-Ándalus"
   },
   {
    "titulo": "La peste negra",
@@ -1944,9 +1913,7 @@
     "Impulsó medidas de salud pública como la cuarentena."
    ],
    "dato": "La palabra cuarentena viene de los 40 días de aislamiento que imponía Venecia a los barcos.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/5/55/Doutielt3.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Peste_negra"
+   "wiki": "Peste negra"
   },
   {
    "titulo": "El Renacimiento",
@@ -1960,9 +1927,7 @@
     "La imprenta difundió las nuevas ideas por toda Europa."
    ],
    "dato": "Leonardo dejó miles de páginas de cuadernos escritas de derecha a izquierda.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/1/17/Vitruvian.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Renacimiento"
+   "wiki": "Renacimiento"
   },
   {
    "titulo": "La imprenta de Gutenberg",
@@ -1976,9 +1941,7 @@
     "En China y Corea ya existían tipos móviles desde antes."
    ],
    "dato": "Se conservan menos de 50 ejemplares de la Biblia de Gutenberg.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/a/af/Buchdruck-15-jahrhundert_1.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Imprenta"
+   "wiki": "Johannes Gutenberg"
   },
   {
    "titulo": "La Ruta de la Seda",
@@ -1992,9 +1955,7 @@
     "Marco Polo la recorrió en el siglo XIII."
    ],
    "dato": "El nombre Ruta de la Seda lo inventó un geógrafo alemán en el siglo XIX.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/6/63/Marco_Polo_arriving_at_Hormuz.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Marco_Polo_y_la_Ruta_de_la_Seda"
+   "wiki": "Ruta de la seda"
   },
   {
    "titulo": "El Imperio mongol",
@@ -2008,9 +1969,7 @@
     "Kublai Kan, su nieto, fundó la dinastía Yuan en China."
    ],
    "dato": "Bajo la paz mongola, un viajero podía cruzar Asia con un salvoconducto de metal.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Mongol_Empire_map.gif",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Sociedad_en_el_Imperio_mongol"
+   "wiki": "Imperio mongol"
   },
   {
    "titulo": "Los vikingos",
@@ -2024,9 +1983,7 @@
     "En Terranova, Canadá, se encontró un asentamiento suyo."
    ],
    "dato": "Los vikingos no usaban cascos con cuernos: esa imagen viene del teatro del siglo XIX.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Wikinger.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Vikingo"
+   "wiki": "Vikingo"
   },
   {
    "titulo": "La Revolución científica",
@@ -2040,9 +1997,7 @@
     "Los Principia de Newton, de 1687, unificaron física y astronomía."
    ],
    "dato": "Galileo descubrió cuatro lunas de Júpiter que todavía llevan su nombre.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/6/60/Newton-Principia-Mathematica_1-500x700.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Revoluci%C3%B3n_cient%C3%ADfica"
+   "wiki": "Revolución científica"
   },
   {
    "titulo": "La Revolución francesa",
@@ -2056,9 +2011,7 @@
     "Sus ideas inspiraron las independencias de América Latina."
    ],
    "dato": "Antonio Nariño tradujo e imprimió en Bogotá esos derechos en 1793 y fue encarcelado por ello.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/5/57/Alexis_de_Tocqueville.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Historiograf%C3%ADa_de_la_Revoluci%C3%B3n_francesa"
+   "wiki": "Revolución francesa"
   },
   {
    "titulo": "La Revolución industrial",
@@ -2072,9 +2025,7 @@
     "Las jornadas de trabajo, incluso de niños, eran muy largas."
    ],
    "dato": "El primer ferrocarril público de pasajeros a vapor se inauguró en Inglaterra en 1825.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Avinguda_Paral.lel_1913_Ballell_AFB3-117_Inv32045.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Revoluci%C3%B3n_industrial_en_Espa%C3%B1a"
+   "wiki": "Revolución Industrial"
   },
   {
    "titulo": "La Primera Guerra Mundial",
@@ -2088,9 +2039,7 @@
     "Desaparecieron los imperios austrohúngaro, otomano, ruso y alemán."
    ],
    "dato": "En la Navidad de 1914, soldados enemigos hicieron una tregua espontánea y jugaron fútbol.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/7/7f/PrimeraGuerraMundial-collague.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Primera_Guerra_Mundial"
+   "wiki": "Primera Guerra Mundial"
   },
   {
    "titulo": "La Segunda Guerra Mundial",
@@ -2104,9 +2053,7 @@
     "Tras la guerra nació la ONU, en 1945."
    ],
    "dato": "Colombia declaró el estado de beligerancia contra Alemania en 1943.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/9/97/Churchill_HU_90973.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/La_Segunda_Guerra_Mundial"
+   "wiki": "Segunda Guerra Mundial"
   },
   {
    "titulo": "La Guerra Fría",
@@ -2120,9 +2067,7 @@
     "La carrera espacial fue parte de la competencia."
    ],
    "dato": "El teléfono rojo entre Washington y Moscú era en realidad un teletipo, no un teléfono.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Cold_War_border_changes.png",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Era_posterior_a_la_Guerra_Fr%C3%ADa"
+   "wiki": "Guerra Fría"
   },
   {
    "titulo": "La caída del Muro de Berlín",
@@ -2136,9 +2081,7 @@
     "Muchas personas murieron intentando cruzarlo."
    ],
    "dato": "Todo empezó por un portavoz que, al ser preguntado, dijo que la apertura regía de inmediato.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/1/1c/West_and_East_Germans_at_the_Brandenburg_Gate_in_1989.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Ca%C3%ADda_del_Muro_de_Berl%C3%ADn"
+   "wiki": "Caída del Muro de Berlín"
   },
   {
    "titulo": "La llegada a la Luna",
@@ -2152,9 +2095,7 @@
     "Hasta 1972, doce astronautas caminaron sobre la Luna."
    ],
    "dato": "Las huellas de los astronautas siguen allí, porque en la Luna no hay viento que las borre.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/c/c4/From_the_Earth_to_the_Moon_Jules_Verne.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/De_la_Tierra_a_la_Luna"
+   "wiki": "Apolo 11"
   },
   {
    "titulo": "La independencia de la India",
@@ -2167,7 +2108,8 @@
     "La India se independizó el 15 de agosto de 1947.",
     "La partición separó a la India y a Pakistán."
    ],
-   "dato": "Gandhi caminó unos 385 kilómetros en la Marcha de la Sal."
+   "dato": "Gandhi caminó unos 385 kilómetros en la Marcha de la Sal.",
+   "wiki": "Independencia de la India"
   },
   {
    "titulo": "Nelson Mandela y el fin del apartheid",
@@ -2181,9 +2123,7 @@
     "La Comisión de la Verdad buscó reconciliar al país."
    ],
    "dato": "En la prisión de Robben Island, Mandela estudió derecho a distancia.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/5/59/South_African_apartheid_referendum_result_by_region%2C_1992.png",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Refer%C3%A9ndum_sobre_el_fin_del_apartheid_en_Sud%C3%A1frica_de_1992"
+   "wiki": "Nelson Mandela"
   },
   {
    "titulo": "Los derechos civiles en Estados Unidos",
@@ -2196,7 +2136,8 @@
     "El discurso Tengo un sueño se pronunció en 1963.",
     "La Ley de Derecho al Voto llegó en 1965."
    ],
-   "dato": "Martin Luther King Jr. recibió el Premio Nobel de la Paz a los 35 años."
+   "dato": "Martin Luther King Jr. recibió el Premio Nobel de la Paz a los 35 años.",
+   "wiki": "Movimiento por los derechos civiles en Estados Unidos"
   },
   {
    "titulo": "La Revolución mexicana",
@@ -2210,9 +2151,7 @@
     "Inspiró el muralismo de Diego Rivera y otros artistas."
    ],
    "dato": "La Constitución mexicana de 1917 sigue vigente, con muchas reformas.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Collage_revoluci%C3%B3n_mexicana.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Revoluci%C3%B3n_mexicana"
+   "wiki": "Revolución mexicana"
   },
   {
    "titulo": "El boom latinoamericano",
@@ -2226,9 +2165,7 @@
     "Editoriales de Barcelona impulsaron su difusión."
    ],
    "dato": "García Márquez recibió el Premio Nobel de Literatura en 1982.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Cien_a%C3%B1os_de_soledad.png",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Boom_latinoamericano"
+   "wiki": "Boom latinoamericano"
   },
   {
    "titulo": "La revolución agrícola",
@@ -2242,9 +2179,7 @@
     "Ocurrió de manera independiente en varias regiones."
    ],
    "dato": "El maíz se domesticó en México a partir de una planta silvestre llamada teocinte.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Medieval-farming.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Revoluci%C3%B3n_agr%C3%ADcola_brit%C3%A1nica"
+   "wiki": "Revolución neolítica"
   },
   {
    "titulo": "Historia de la acuicultura",
@@ -2258,9 +2193,7 @@
     "La sostenibilidad es su gran reto: agua, alimento y enfermedades."
    ],
    "dato": "Los romanos criaban ostras en lagos cercanos a Nápoles.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/6/67/CopperAlloysInAquacultureUR30UnderwaterPuertoMonttChile.jpg",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Aleaciones_de_cobre_en_acuicultura"
+   "wiki": "Acuicultura"
   },
   {
    "titulo": "Historia de internet",
@@ -2274,9 +2207,7 @@
     "Los teléfonos inteligentes llevaron internet al bolsillo."
    ],
    "dato": "El primer mensaje en ARPANET fue LO: el sistema falló antes de terminar la palabra LOGIN.",
-   "img": "https://upload.wikimedia.org/wikipedia/commons/7/73/Suite_de_Protocolos_TCPIP.png",
-   "img_de": "Wikipedia · Wikimedia Commons",
-   "img_url": "https://es.wikipedia.org/wiki/Familia_de_protocolos_de_internet"
+   "wiki": "Historia de Internet"
   },
   {
    "titulo": "La era Meiji en Japón",
@@ -2289,7 +2220,8 @@
     "Se crearon un parlamento y una constitución en 1889.",
     "Japón pasó a ser una potencia industrial en Asia."
    ],
-   "dato": "Los samuráis perdieron su derecho a portar espadas en público en 1876."
+   "dato": "Los samuráis perdieron su derecho a portar espadas en público en 1876.",
+   "wiki": "Restauración Meiji"
   }
  ]
 }
