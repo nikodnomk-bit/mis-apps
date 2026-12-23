@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Reúne noticias (RSS) y videos cortos (YouTube) para la app Mis noticias.
+"""Reúne noticias (RSS) y videos cortos (YouTube) para la app Nuntius.
 
 Lee las fuentes de noticias/fuentes.json, mezcla lo nuevo con lo que ya había
-y guarda solo los últimos 7 días en un archivo feed.json.
+y guarda solo los últimos 7 días:
+    mundo.json      noticias internacionales y videos (los ven todos)
+    pais/XX.json    noticias nacionales de cada país (la app baja solo el suyo)
 
 Uso (lo hace GitHub Actions solo cada 3 horas):
-    python scripts/noticias.py ANTERIOR.json SALIDA.json
-ANTERIOR.json es el feed de la vez pasada (puede no existir).
+    python scripts/noticias.py CARPETA_ANTERIOR CARPETA_SALIDA
+CARPETA_ANTERIOR tiene los archivos de la vez pasada (puede estar vacía).
 Todo es gratuito: no usa claves ni servicios de pago.
 """
-import html, json, os, re, sys, urllib.request, urllib.error
+import html, json, os, re, sys, threading, time, urllib.request, urllib.error
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -19,9 +21,10 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FUENTES = os.path.join(RAIZ, "noticias", "fuentes.json")
 DIAS = 7                    # se guarda solo la última semana
 MAX_POR_FUENTE = 60         # tope por cada canal RSS en cada actualización
-MAX_TOTAL = 1500            # tope de noticias en el archivo
+MAX_MUNDO = 1300            # tope de noticias internacionales
+MAX_PAIS = 700              # tope de noticias por país
 MIN_REELS_CANAL = 3         # se conservan al menos los 3 videos más recientes de cada canal
-UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 MisNoticias/1.0"
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 Nuntius/3.0"
 
 AHORA = datetime.now(timezone.utc)
 LIMITE = AHORA - timedelta(days=DIAS)
@@ -34,7 +37,18 @@ NS = {
 }
 
 
+_google = threading.Lock()
+
+
 def bajar(url, tiempo=25):
+    if "news.google.com" in url:          # Google Noticias: de a una y con pausa (evita el error 429)
+        with _google:
+            time.sleep(1.2)
+            return _bajar(url, tiempo)
+    return _bajar(url, tiempo)
+
+
+def _bajar(url, tiempo):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "es-CO,es;q=0.9,en;q=0.8"})
     with urllib.request.urlopen(req, timeout=tiempo) as r:
         return r.read()
@@ -100,13 +114,16 @@ def imagen(item, crudo):
 
 # Para fuentes generales ("auto": true) el tema se deduce de la dirección de la nota.
 TEMA_URL = [
-    (r"/(deportes|futbol|deporte)/", "deportes"),
-    (r"/(economia|negocios|finanzas|mis-finanzas)/", "economia"),
-    (r"/(mundo|internacional|el-mundo)/", "mundo"),
-    (r"/(tecnologia|tecnosfera)/", "tecnologia"),
-    (r"/(cultura|entretenimiento|gente|libros|musica|cine)/", "cultura"),
-    (r"/(ciencia|salud|medio-ambiente|ambiente|vida|educacion)/", "ciencia"),
-    (r"/(loterias|loteria|horoscopo|confidenciales)/", None),
+    (r"/(loterias?|horoscopo|horoscopos|confidenciales|fora-de-ultimas|astrologia|resultados-loteria)/", None),
+    (r"/(deportes?|futbol|sports?|esportes|football|soccer|tenis|ciclismo|f1)/", "deportes"),
+    (r"/(motor|autos?|carros|coches|motores|vehiculos|automoviles|automotriz|cars|carros-y-motos)/", "motor"),
+    (r"/(economia|negocios|finanzas|mis-finanzas|business|economy|money|mercados|dinero|empresas|markets|empleo)/", "economia"),
+    (r"/(mundo|internacional|internacionales|el-mundo|world|international|america|americas|estados-unidos)/", "mundo"),
+    (r"/(tecnologia|tecnosfera|tecno|technology|tech|ciencia-y-tecnologia|innovacion|tecnologia-e-games)/", "tecnologia"),
+    (r"/(salud|health|saude|bienestar|wellness|medicina)/", "salud"),
+    (r"/(medio-?ambiente|ambiente|environment|climate|clima|sostenibilidad|meio-ambiente|planeta|natureza)/", "ambiente"),
+    (r"/(ciencia|ciencias|science|educacion|education|vida|espacio)/", "ciencia"),
+    (r"/(cultura|entretenimiento|espectaculos|gente|libros|musica|cine|culture|entertainment|arts|pop-arte|tv|television|celebridades|famosos|ocio|culturaipsilon|film)/", "cultura"),
 ]
 
 
@@ -117,7 +134,7 @@ def tema_por_url(url, defecto):
     return defecto
 
 
-def leer_rss(f):
+def leer_rss(f, region, pais=None):
     """Devuelve la lista de noticias de una fuente RSS o Atom."""
     raiz = ET.fromstring(bajar(f["url"]))
     items = raiz.findall(".//item") or raiz.findall(".//atom:entry", NS)
@@ -133,7 +150,7 @@ def leer_rss(f):
         d = fecha(it.findtext("pubDate") or it.findtext("dc:date", namespaces=NS) or it.findtext("atom:published", namespaces=NS) or it.findtext("atom:updated", namespaces=NS))
         if not titulo or not enlace:
             continue
-        resumen = limpiar(crudo, 300)
+        resumen = limpiar(crudo, 240)
         if resumen.lower().startswith(titulo.lower()[:40]):   # Google Noticias repite el título
             resumen = ""
         fuente = f["fuente"]
@@ -145,11 +162,18 @@ def leer_rss(f):
         tema = tema_por_url(enlace, f["tema"]) if f.get("auto") else f["tema"]
         if not tema:
             continue
-        salida.append({
+        n = {
             "t": titulo[:220], "u": enlace, "r": resumen, "i": imagen(it, crudo),
-            "f": fuente, "tema": tema, "lang": f["idioma"], "reg": f["region"],
+            "f": fuente, "tema": tema, "lang": f["idioma"], "reg": region,
             "d": (d or AHORA).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        })
+        }
+        if pais:
+            n["pa"] = pais
+        if not n["i"]:
+            del n["i"]
+        if not n["r"]:
+            del n["r"]
+        salida.append(n)
     return salida
 
 
@@ -189,30 +213,53 @@ def leer_canal(c, cache):
 
 
 def clave(t):
-    return re.sub(r"[^a-z0-9áéíóúñü]", "", t.lower())[:80]
+    return re.sub(r"[^a-z0-9áéíóúñüãõçâêô]", "", t.lower())[:80]
+
+
+def leer_json(ruta):
+    try:
+        return json.load(open(ruta, encoding="utf-8"))
+    except (ValueError, OSError):
+        return {}
+
+
+def mezclar(nuevas, previas, tope):
+    """Lo nuevo primero, sin repetidos, solo la última semana."""
+    vistos, salida = set(), []
+    for n in nuevas + previas:
+        k1, k2 = n["u"].split("?")[0].rstrip("/"), clave(n["t"])
+        if k1 in vistos or k2 in vistos or (fecha(n["d"]) or AHORA) < LIMITE:
+            continue
+        vistos.update((k1, k2))
+        salida.append(n)
+    salida.sort(key=lambda n: n["d"], reverse=True)
+    return salida[:tope]
+
+
+def guardar(ruta, datos):
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    with open(ruta, "w", encoding="utf-8") as fh:
+        json.dump(datos, fh, ensure_ascii=False, separators=(",", ":"))
 
 
 def main():
-    anterior_path = sys.argv[1] if len(sys.argv) > 1 else ""
-    salida_path = sys.argv[2] if len(sys.argv) > 2 else os.path.join(RAIZ, "feed.json")
+    previa = sys.argv[1] if len(sys.argv) > 1 else ""
+    salida = sys.argv[2] if len(sys.argv) > 2 else os.path.join(RAIZ, "salida")
     fuentes = json.load(open(FUENTES, encoding="utf-8"))
-    previo = {}
-    if anterior_path and os.path.exists(anterior_path):
-        try:
-            previo = json.load(open(anterior_path, encoding="utf-8"))
-        except (ValueError, OSError):
-            previo = {}
-    cache = dict(previo.get("canales", {}))
+    mundo_prev = leer_json(os.path.join(previa, "mundo.json")) if previa else {}
+    cache = dict(mundo_prev.get("canales", {}))
     estado = []
 
-    def rss(f):
+    def rss(tarea):
+        f, region, pais = tarea
+        nombre = (pais + " · " if pais else "") + f["fuente"]
         try:
-            r = leer_rss(f)
-            estado.append(f"OK   {len(r):3d}  {f['fuente']} · {f['url']}")
-            return r
+            r = leer_rss(f, region, pais)
+            estado.append(f"OK   {len(r):3d}  {nombre} · {f['url']}")
+            return tarea, r
         except Exception as e:   # una fuente caída no detiene las demás
-            estado.append(f"FALLA      {f['fuente']} · {f['url']} · {type(e).__name__}: {str(e)[:80]}")
-            return []
+            estado.append(f"FALLA      {nombre} · {f['url']} · {type(e).__name__}: {str(e)[:80]}")
+            return tarea, []
 
     def yt(c):
         try:
@@ -223,24 +270,36 @@ def main():
             estado.append(f"FALLA      YouTube {c['canal']} · {type(e).__name__}: {str(e)[:80]}")
             return []
 
+    tareas = [(f, "internacional", None) for f in fuentes["internacional"]]
+    for cod, p in fuentes["paises"].items():
+        for f in p["fuentes"]:
+            tareas.append((dict(f, idioma=f.get("idioma", p["idioma"])), "nacional", cod))
     with ThreadPoolExecutor(8) as ex:
-        nuevas = [n for lote in ex.map(rss, fuentes["noticias"]) for n in lote]
+        resultados = list(ex.map(rss, tareas))
         videos = [v for lote in ex.map(yt, fuentes["reels"]) for v in lote]
 
-    # Noticias: lo nuevo primero, sin repetidos, solo la última semana
-    vistos, noticias = set(), []
-    for n in nuevas + previo.get("noticias", []):
-        k1, k2 = n["u"].split("?")[0].rstrip("/"), clave(n["t"])
-        if k1 in vistos or k2 in vistos or (fecha(n["d"]) or AHORA) < LIMITE:
-            continue
-        vistos.update((k1, k2))
-        noticias.append(n)
-    noticias.sort(key=lambda n: n["d"], reverse=True)
-    noticias = noticias[:MAX_TOTAL]
+    por_pais = {}
+    inter = []
+    for (f, region, pais), r in resultados:
+        (por_pais.setdefault(pais, []) if pais else inter).extend(r)
+
+    actualizado = AHORA.strftime("%Y-%m-%dT%H:%M:%SZ")
+    resumen = []
+    for cod, p in fuentes["paises"].items():
+        prev = leer_json(os.path.join(previa, "pais", cod + ".json")) if previa else {}
+        lista = mezclar(por_pais.get(cod, []), prev.get("noticias", []), MAX_PAIS)
+        guardar(os.path.join(salida, "pais", cod + ".json"),
+                {"version": 3, "actualizado": actualizado, "pais": cod, "nombre": p["nombre"], "dias": DIAS, "noticias": lista})
+        temas = {}
+        for n in lista:
+            temas[n["tema"]] = temas.get(n["tema"], 0) + 1
+        resumen.append(f"{cod}: {len(lista)} noticias · " + ", ".join(f"{k} {v}" for k, v in sorted(temas.items(), key=lambda x: -x[1])))
+
+    noticias = mezclar(inter, mundo_prev.get("noticias", []), MAX_MUNDO)
 
     # Reels: última semana, más los 3 videos más recientes de cada canal
     por_id, reels, cuenta = set(), [], {}
-    todos = sorted(videos + previo.get("reels", []), key=lambda v: v["d"], reverse=True)
+    todos = sorted(videos + mundo_prev.get("reels", []), key=lambda v: v["d"], reverse=True)
     for v in todos:
         if v["v"] in por_id:
             continue
@@ -250,21 +309,16 @@ def main():
             cuenta[v["c"]] = cuenta.get(v["c"], 0) + 1
             reels.append(v)
 
-    datos = {
-        "version": 1,
-        "actualizado": AHORA.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "dias": DIAS,
-        "noticias": noticias,
-        "reels": reels,
-        "canales": cache,
-    }
-    with open(salida_path, "w", encoding="utf-8") as fh:
-        json.dump(datos, fh, ensure_ascii=False, separators=(",", ":"))
+    guardar(os.path.join(salida, "mundo.json"), {
+        "version": 3, "actualizado": actualizado, "dias": DIAS,
+        "paises": {k: p["nombre"] for k, p in fuentes["paises"].items()},
+        "noticias": noticias, "reels": reels, "canales": cache,
+    })
     print("\n".join(sorted(estado)))
-    print(f"\nTotal: {len(noticias)} noticias y {len(reels)} videos ({sum(v['corto'] for v in reels)} cortos). "
-          f"Archivo: {os.path.getsize(salida_path) / 1024:.0f} KB")
+    print("\n" + "\n".join(resumen))
+    print(f"\nInternacional: {len(noticias)} noticias y {len(reels)} videos ({sum(v['corto'] for v in reels)} cortos).")
     if not noticias:
-        sys.exit("No se obtuvo ninguna noticia.")
+        sys.exit("No se obtuvo ninguna noticia internacional.")
 
 
 if __name__ == "__main__":
