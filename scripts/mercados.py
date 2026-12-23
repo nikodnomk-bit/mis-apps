@@ -169,7 +169,7 @@ def argentina(prev):
                     continue
                 fe = date(2000 + int(mm.group(3)), int(mm.group(2)), int(mm.group(1))).isoformat()
                 try:
-                    hoja = xlrd.open_workbook(file_contents=zf.read(inf)).sheet_by_index(0)
+                    hoja = xlrd.open_workbook(file_contents=zf.read(inf), encoding_override="cp850", logfile=open(os.devnull, "w")).sheet_by_index(0)
                 except Exception as e:
                     print("  AR no pude leer", inf.filename, e)
                     continue
@@ -190,6 +190,8 @@ def argentina(prev):
                     if v <= 0:
                         continue
                     var = str(f[iv]).strip() if iv is not None else ""
+                    if var.upper().startswith("PROM"):
+                        continue                      # fila de promedio de la especie: repetida
                     k = nombre(str(f[ie])) + (" " + var.lower() if var else "") + "|Kilo"
                     acc.setdefault(k, []).append(v)
         if len(dias) >= 5:

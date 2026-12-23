@@ -1,0 +1,36 @@
+name: Actualizar precios mayoristas por país
+
+on:
+  schedule:
+    - cron: "30 13 * * *"   # 8:30 a. m. hora de Colombia
+    - cron: "30 23 * * *"   # 6:30 p. m. hora de Colombia
+  workflow_dispatch:        # permite ejecutarlo a mano desde la pestaña Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: datos-main
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar lector de Excel antiguo
+        run: pip install xlrd
+      - name: Descargar precios de México, Chile, Argentina y Brasil
+        run: python scripts/mercados.py
+      - name: Guardar cambios
+        run: |
+          git config user.name "Bot Mercados"
+          git config user.email "bot@users.noreply.github.com"
+          git add mercados/
+          if ! git diff --cached --quiet; then
+            git commit -m "Precios mayoristas $(date -u +%F)"
+            for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+          fi
