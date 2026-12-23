@@ -61,7 +61,8 @@ enApp('.AvisoReceiver', `
 enApp('.PreciosJob', `
 <service android:name=".PreciosJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />`);
 // Permisos de los avisos: notificaciones y volver a programarlos al encender el celular.
-for (const p of ['android.permission.POST_NOTIFICATIONS', 'android.permission.RECEIVE_BOOT_COMPLETED']) {
+// ACCESS_NETWORK_STATE: la revisión de precios pide internet a JobScheduler, y sin este permiso Android la rechaza.
+for (const p of ['android.permission.POST_NOTIFICATIONS', 'android.permission.RECEIVE_BOOT_COMPLETED', 'android.permission.ACCESS_NETWORK_STATE']) {
   if (!m.includes(p)) m = m.replace('<application', `<uses-permission android:name="${p}" />\n\n    <application`);
 }
 // Android 11 o más nuevo: permite ver si hay reconocimiento de voz instalado.

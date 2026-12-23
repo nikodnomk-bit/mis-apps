@@ -44,7 +44,11 @@ public class PreciosJob extends JobService {
         try {
             js.schedule(b.build());
         } catch (Exception e) {
-            js.schedule(b.setPersisted(false).build());
+            try {
+                js.schedule(b.setPersisted(false).build());
+            } catch (Exception e2) {
+                Errores.nota(c, e2);
+            }
         }
     }
 

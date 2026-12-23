@@ -11,6 +11,7 @@ cdp(){ PID=$(adb shell pidof $P | tr -d '\r'); adb forward --remove-all; adb for
 echo "=== 1. Primera apertura"; abrir; viva 12; cdp crear; viva 8
 echo "=== 2. Revisión de precios en segundo plano"; adb shell cmd jobscheduler run -f $P 4300; viva 15
 echo "=== 3. Cerrar y volver a abrir (sesión abierta)"; adb shell am force-stop $P; abrir; viva 15; cdp ver; viva 5
+adb shell dumpsys jobscheduler | grep -A3 "co.misfinanzas.app/.PreciosJob" | head -8
 echo "=== 4. Otra vez"; adb shell am force-stop $P; abrir; viva 15
 echo "=== 5. Forzar dos cierres y ver el modo seguro"; adb shell am crash $P; sleep 4; abrir; sleep 8; adb shell am crash $P; sleep 4; abrir; viva 12; cdp seguro; adb shell ls /sdcard/Download/
 adb logcat -d > $T/logcat-completo.txt
