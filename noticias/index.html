@@ -22,6 +22,12 @@
   --soft:color-mix(in srgb,var(--acc) 15%,transparent);
   --sh1:0 1px 2px rgba(0,0,0,.25);--sh2:0 12px 32px rgba(0,0,0,.35);
 }
+html[data-theme=noche]{--s0:#0B1220;--s1:#131C2E;--s2:#1B263B;--s3:#24314A;--tx:#EEF2FA;--mut:#8C9AB5;--g:30%}
+html[data-theme=bosque]{--s0:#0B1410;--s1:#132019;--s2:#1A2B22;--s3:#23382D;--tx:#ECF5EF;--mut:#8BA596;--g:28%}
+html[data-theme=vino]{--s0:#16090D;--s1:#221117;--s2:#2D1820;--s3:#3A2029;--tx:#F7ECEF;--mut:#B08C97;--g:30%}
+html[data-theme=sepia]{--s0:#F4ECDD;--s1:#FBF6EC;--s2:#EDE3D0;--s3:#E2D6BF;--tx:#2B2118;--mut:#7A6A58;--hair:rgba(60,40,10,.09);--g:20%;--sh1:0 1px 2px rgba(60,40,10,.08);--sh2:0 12px 32px rgba(60,40,10,.12)}
+html[data-theme=lavanda]{--s0:#F1EEF8;--s1:#FBFAFE;--s2:#E9E4F4;--s3:#DED7EE;--tx:#1E1A2B;--mut:#6B6482;--hair:rgba(40,20,80,.08);--g:20%;--sh1:0 1px 2px rgba(40,20,80,.07);--sh2:0 12px 32px rgba(40,20,80,.11)}
+html[data-theme=menta]{--s0:#EBF5F0;--s1:#F9FDFB;--s2:#E0EEE7;--s3:#D2E6DC;--tx:#14231C;--mut:#5F7A6D;--hair:rgba(10,60,40,.08);--g:20%;--sh1:0 1px 2px rgba(10,60,40,.07);--sh2:0 12px 32px rgba(10,60,40,.11)}
 html[data-theme=black]{--s0:#000;--s1:#0F1013;--s2:#17181C;--s3:#202227;--g:24%}
 html[data-theme=light]{--s0:#F5F5F2;--s1:#FFFFFF;--s2:#EFEFEB;--s3:#E4E4DF;--tx:#121418;--mut:#646B7A;--hair:rgba(0,0,0,.07);--g:18%;--sh1:0 1px 2px rgba(20,22,28,.06);--sh2:0 12px 32px rgba(20,22,28,.10)}
 @supports not (color:color-mix(in srgb,red,blue)){:root,html[data-theme]{--card:var(--s1);--card2:var(--s2);--glass:var(--s1);--soft:rgba(128,128,128,.16)}}
@@ -39,6 +45,11 @@ img{display:block}
 :is(html[data-bg=aurora]>body,.pv[data-bg=aurora])>.bgl{background:radial-gradient(70% 45% at 0% 0%,color-mix(in srgb,var(--acc) var(--g),transparent),transparent 70%),radial-gradient(60% 40% at 100% 4%,color-mix(in srgb,var(--acc2) var(--g),transparent),transparent 70%)}
 :is(html[data-bg=malla]>body,.pv[data-bg=malla])>.bgl{background:radial-gradient(45% 32% at 12% 8%,color-mix(in srgb,var(--acc) var(--g),transparent),transparent 72%),radial-gradient(45% 35% at 92% 32%,color-mix(in srgb,var(--acc2) var(--g),transparent),transparent 72%),radial-gradient(55% 40% at 10% 78%,color-mix(in srgb,var(--acc2) calc(var(--g)*.8),transparent),transparent 72%),radial-gradient(45% 32% at 88% 98%,color-mix(in srgb,var(--acc) calc(var(--g)*.8),transparent),transparent 72%)}
 :is(html[data-bg=puntos]>body,.pv[data-bg=puntos])>.bgl{background:radial-gradient(60% 35% at 50% 0%,color-mix(in srgb,var(--acc) calc(var(--g)*.6),transparent),transparent 70%),radial-gradient(color-mix(in srgb,var(--tx) 14%,transparent) 1px,transparent 1.5px) 0 0/18px 18px}
+:is(html[data-bg=ondas]>body,.pv[data-bg=ondas])>.bgl{background:repeating-radial-gradient(circle at 0% 0%,color-mix(in srgb,var(--acc) calc(var(--g)*.45),transparent) 0 2px,transparent 2px 22px),radial-gradient(70% 45% at 0% 0%,color-mix(in srgb,var(--acc) var(--g),transparent),transparent 70%)}
+:is(html[data-bg=cuadricula]>body,.pv[data-bg=cuadricula])>.bgl{background:radial-gradient(60% 40% at 80% 0%,color-mix(in srgb,var(--acc2) var(--g),transparent),transparent 70%),linear-gradient(color-mix(in srgb,var(--tx) 7%,transparent) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,color-mix(in srgb,var(--tx) 7%,transparent) 1px,transparent 1px) 0 0/24px 24px}
+:is(html[data-bg=rayas]>body,.pv[data-bg=rayas])>.bgl{background:radial-gradient(60% 40% at 0% 0%,color-mix(in srgb,var(--acc) var(--g),transparent),transparent 70%),repeating-linear-gradient(135deg,color-mix(in srgb,var(--acc) calc(var(--g)*.35),transparent) 0 2px,transparent 2px 16px)}
+:is(html[data-bg=halo]>body,.pv[data-bg=halo])>.bgl{background:radial-gradient(55% 38% at 50% 18%,color-mix(in srgb,var(--acc) calc(var(--g)*1.3),transparent),transparent 72%),radial-gradient(40% 30% at 50% 100%,color-mix(in srgb,var(--acc2) calc(var(--g)*.8),transparent),transparent 72%)}
+:is(html[data-bg=niebla]>body,.pv[data-bg=niebla])>.bgl{background:linear-gradient(160deg,color-mix(in srgb,var(--acc2) calc(var(--g)*.9),var(--s0)) 0%,var(--s0) 45%,var(--s0) 60%,color-mix(in srgb,var(--acc) calc(var(--g)*.9),var(--s0)) 100%)}
 :is(html[data-bg=atardecer]>body,.pv[data-bg=atardecer])>.bgl{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) calc(var(--g)*1.2),var(--s0)) 0%,var(--s0) 48%,color-mix(in srgb,var(--acc2) calc(var(--g)*.7),var(--s0)) 100%)}
 
 #app{position:relative;z-index:1;height:100%;display:flex;flex-direction:column}
@@ -236,7 +247,11 @@ h2.pg{font-size:2rem;letter-spacing:-.035em;margin:6px 0 0;font-weight:780}
 .tile{border-radius:16px;overflow:hidden;background:var(--card2);text-align:center;padding-bottom:8px;font-size:.78rem;font-weight:620;color:var(--mut);box-shadow:inset 0 0 0 2px transparent}
 .tile.on{box-shadow:inset 0 0 0 2px var(--acc);color:var(--tx)}
 .tile .pv{height:58px;margin-bottom:7px;position:relative;background:var(--s0);overflow:hidden}
-.tile .pv .bgl{position:absolute}
+.tile .pv .bgl{position:absolute;inset:0}
+.tile .pv.tm{display:flex;align-items:flex-end;gap:6px;padding:10px}
+.tile .pv.tm i{flex:1;height:26px;border-radius:7px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.tile .pv.tm b{width:14px;height:14px;border-radius:50%;margin-bottom:6px}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
 .tile .aa{height:58px;display:grid;place-items:center;font-size:1.65rem;color:var(--tx);margin-bottom:2px}
 .tile small{display:block;font-size:.68rem;font-weight:500;opacity:.8;margin-top:1px}
 
@@ -259,7 +274,7 @@ body.dark-nav nav button.on{color:#fff;background:rgba(255,255,255,.14)}
 /* Introducción */
 #intro{position:fixed;inset:0;z-index:60;background:var(--s0);overflow-y:auto;display:none}
 #intro.on{display:block}
-#intro .bgl{position:fixed}
+#intro>.bgl{position:fixed}
 .iw{position:relative;z-index:1;max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 22px) 22px calc(env(safe-area-inset-bottom) + 22px)}
 .idots{display:flex;gap:6px;justify-content:center;margin-bottom:22px}
 .idots i{width:7px;height:7px;border-radius:4px;background:var(--s3);transition:.25s}
@@ -384,9 +399,12 @@ const TEMAS={
   actualidad:{c:'#FF5A3C',es:'Actualidad',en:'Current affairs',pt:'Atualidade'}
 };
 const FIJOS=['nacional','mundo','actualidad'];
-const ACC={coral:['#FF5A3C','#FF9F43'],violeta:['#7C5CFF','#C26BFF'],azul:['#2F7BFF','#00C2FF'],verde:['#12B886','#82C91E'],ambar:['#F59F00','#FF6B3D'],rosa:['#F03E8C','#FF8FB1'],turquesa:['#0FB5AE','#4C8DFF'],grafito:['#5C677D','#9AA5B8']};
+const ACC={coral:['#FF5A3C','#FF9F43'],violeta:['#7C5CFF','#C26BFF'],azul:['#2F7BFF','#00C2FF'],verde:['#12B886','#82C91E'],ambar:['#F59F00','#FF6B3D'],rosa:['#F03E8C','#FF8FB1'],turquesa:['#0FB5AE','#4C8DFF'],grafito:['#5C677D','#9AA5B8'],
+ cereza:['#E03131','#FF6B6B'],oceano:['#1971C2','#4DABF7'],lima:['#66A80F','#C0EB75'],durazno:['#FF8787','#FFC078'],indigo:['#4C6EF5','#9775FA'],oro:['#C7932F','#F3D27A'],menta:['#12B886','#63E6BE'],vino:['#A61E4D','#E64980']};
 const FONTS={sistema:['system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'],inter:['"Inter Variable",system-ui,sans-serif','Inter'],nunito:['"Nunito Variable",system-ui,sans-serif','Nunito'],grotesk:['"Space Grotesk Variable",system-ui,sans-serif','Space Grotesk'],fraunces:['"Fraunces Variable",Georgia,serif','Fraunces'],atkinson:['"Atkinson Hyperlegible",system-ui,sans-serif','Atkinson']};
-const BGS=['liso','aurora','malla','puntos','atardecer'];
+const BGS=['liso','aurora','malla','puntos','atardecer','ondas','cuadricula','rayas','halo','niebla'];
+const TEMAS_UI={auto:['#F5F5F2','#0B0C10'],light:['#F5F5F2','#FFFFFF'],sepia:['#F4ECDD','#FBF6EC'],lavanda:['#F1EEF8','#FBFAFE'],menta:['#EBF5F0','#F9FDFB'],dark:['#0B0C10','#1D2027'],black:['#000000','#17181C'],noche:['#0B1220','#1B263B'],bosque:['#0B1410','#1A2B22'],vino:['#16090D','#2D1820']};
+const OSCUROS=['dark','black','noche','bosque','vino'];
 
 const T={
  es:{inicio:'Inicio',reels:'Reels',lecturas:'Lecturas',guardados:'Guardados',ajustes:'Ajustes',todo:'Para ti',nac:'Nacional',int:'Internacional',
@@ -457,7 +475,7 @@ const T={
   copiado:'Link copiado',ahora:'agora'}
 };
 
-Object.assign(T.es,{pais:'País',paisD:'De aquí salen tus noticias nacionales',otroPais:'Otro país',otroPaisD:'Solo noticias internacionales',
+Object.assign(T.es,{th_auto:'Auto',th_light:'Claro',th_sepia:'Sepia',th_lavanda:'Lavanda',th_menta:'Menta',th_dark:'Oscuro',th_black:'Negro',th_noche:'Noche',th_bosque:'Bosque',th_vino:'Vino',bg_ondas:'Ondas',bg_cuadricula:'Cuadrícula',bg_rayas:'Rayas',bg_halo:'Halo',bg_niebla:'Niebla',pais:'País',paisD:'De aquí salen tus noticias nacionales',otroPais:'Otro país',otroPaisD:'Solo noticias internacionales',
  misTemas:'Mis temas',misTemasD:'Palabras que te interesan. Las busco en Google Noticias de tu país.',agregar:'Agregar',ejTema:'Ej.: biofloc, energía solar',
  avisos:'Avisos',resumenD:'Resumen diario',resumenDD:'Las noticias más importantes, a la hora que elijas',hora:'Hora',dias:'Días',diasC:['D','L','M','M','J','V','S'],
  recordatorios:'Recordatorios',nuevoRec:'Nuevo recordatorio',recTxt:'¿Qué te recuerdo?',cuando:'Cuándo',repetir:'Repetir',una:'Una vez',diario:'Cada día',semanal:'Cada semana',dia:'Día',
@@ -471,12 +489,12 @@ Object.assign(T.es,{pais:'País',paisD:'De aquí salen tus noticias nacionales',
  recordarme:'Recordarme',en1h:'En 1 hora',estaNoche:'Esta noche, 8 p. m.',manana:'Mañana, 8 a. m.',elegir:'Elegir…',recListo:'Listo, te lo recuerdo',
  intro1T:'Bienvenido a Nuntius',intro1D:'Noticias de tu país y del mundo, videos y lecturas, a tu manera.',empezar:'Empezar',siguiente:'Siguiente',atras:'Atrás',listoB:'Listo',
  intro2T:'¿De qué país quieres las noticias nacionales?',intro2D:'Puedes cambiarlo cuando quieras en Ajustes.',
- intro3T:'¿Qué te interesa?',intro3D:'Acuicultura ya viene marcada. Elige los demás temas y agrega los tuyos.',
+ intro3T:'¿Qué te interesa?',intro3D:'Elige los temas que te interesen y agrega los tuyos.',
  intro4T:'Tu estilo',intro4D:'Elige cómo se ve la app.',intro5T:'Avisos',intro5D:'Un resumen al día y alertas sobre lo que vigilas.',
  resumenQ:'Quiero un resumen diario',alertaLuego:'Las alertas por palabras las creas en Avisos, con la campana de arriba.',verIntro:'Ver la introducción otra vez',
  leerResumen:'Leer el resumen completo',resumenTit:'Resumen',portadaDe:'Portada',imagenDe:'Imagen',incluido:'Siempre a mano',vistaPrevia:'Así se verá',
  elegidos:'elegidos',ninguno:'Ninguno'});
-Object.assign(T.en,{pais:'Country',paisD:'Where your national news comes from',otroPais:'Other country',otroPaisD:'International news only',
+Object.assign(T.en,{th_auto:'Auto',th_light:'Light',th_sepia:'Sepia',th_lavanda:'Lavender',th_menta:'Mint',th_dark:'Dark',th_black:'Black',th_noche:'Night',th_bosque:'Forest',th_vino:'Wine',bg_ondas:'Waves',bg_cuadricula:'Grid',bg_rayas:'Stripes',bg_halo:'Halo',bg_niebla:'Mist',pais:'Country',paisD:'Where your national news comes from',otroPais:'Other country',otroPaisD:'International news only',
  misTemas:'My topics',misTemasD:'Words you care about. I search them in Google News for your country.',agregar:'Add',ejTema:'E.g.: biofloc, solar energy',
  avisos:'Alerts',resumenD:'Daily briefing',resumenDD:'The most important news, at the time you choose',hora:'Time',dias:'Days',diasC:['S','M','T','W','T','F','S'],
  recordatorios:'Reminders',nuevoRec:'New reminder',recTxt:'What should I remind you?',cuando:'When',repetir:'Repeat',una:'Once',diario:'Every day',semanal:'Every week',dia:'Day',
@@ -490,12 +508,12 @@ Object.assign(T.en,{pais:'Country',paisD:'Where your national news comes from',o
  recordarme:'Remind me',en1h:'In 1 hour',estaNoche:'Tonight, 8 p.m.',manana:'Tomorrow, 8 a.m.',elegir:'Choose…',recListo:'Done, I\'ll remind you',
  intro1T:'Welcome to Nuntius',intro1D:'News from your country and the world, videos and reads, your way.',empezar:'Start',siguiente:'Next',atras:'Back',listoB:'Done',
  intro2T:'Which country should your national news come from?',intro2D:'You can change it anytime in Settings.',
- intro3T:'What are you into?',intro3D:'Aquaculture is already selected. Pick other topics and add your own.',
+ intro3T:'What are you into?',intro3D:'Choose the topics you\'re interested in and add your own.',
  intro4T:'Your style',intro4D:'Choose how the app looks.',intro5T:'Alerts',intro5D:'A daily briefing and alerts about what you follow.',
  resumenQ:'I want a daily briefing',alertaLuego:'You create keyword alerts in Alerts, with the bell at the top.',verIntro:'See the introduction again',
  leerResumen:'Read the full summary',resumenTit:'Summary',portadaDe:'Cover',imagenDe:'Image',incluido:'Always at hand',vistaPrevia:'Preview',
  elegidos:'selected',ninguno:'None'});
-Object.assign(T.pt,{pais:'País',paisD:'De onde vêm suas notícias nacionais',otroPais:'Outro país',otroPaisD:'Só notícias internacionais',
+Object.assign(T.pt,{th_auto:'Auto',th_light:'Claro',th_sepia:'Sépia',th_lavanda:'Lavanda',th_menta:'Menta',th_dark:'Escuro',th_black:'Preto',th_noche:'Noite',th_bosque:'Floresta',th_vino:'Vinho',bg_ondas:'Ondas',bg_cuadricula:'Grade',bg_rayas:'Listras',bg_halo:'Halo',bg_niebla:'Névoa',pais:'País',paisD:'De onde vêm suas notícias nacionais',otroPais:'Outro país',otroPaisD:'Só notícias internacionais',
  misTemas:'Meus temas',misTemasD:'Palavras que te interessam. Eu as busco no Google Notícias do seu país.',agregar:'Adicionar',ejTema:'Ex.: bioflocos, energia solar',
  avisos:'Avisos',resumenD:'Resumo diário',resumenDD:'As notícias mais importantes, no horário que você escolher',hora:'Hora',dias:'Dias',diasC:['D','S','T','Q','Q','S','S'],
  recordatorios:'Lembretes',nuevoRec:'Novo lembrete',recTxt:'O que devo lembrar?',cuando:'Quando',repetir:'Repetir',una:'Uma vez',diario:'Todo dia',semanal:'Toda semana',dia:'Dia',
@@ -509,7 +527,7 @@ Object.assign(T.pt,{pais:'País',paisD:'De onde vêm suas notícias nacionais',o
  recordarme:'Lembrar-me',en1h:'Em 1 hora',estaNoche:'Hoje, 20h',manana:'Amanhã, 8h',elegir:'Escolher…',recListo:'Pronto, eu te lembro',
  intro1T:'Bem-vindo ao Nuntius',intro1D:'Notícias do seu país e do mundo, vídeos e leituras, do seu jeito.',empezar:'Começar',siguiente:'Seguinte',atras:'Voltar',listoB:'Pronto',
  intro2T:'De que país você quer as notícias nacionais?',intro2D:'Você pode mudar quando quiser em Ajustes.',
- intro3T:'O que te interessa?',intro3D:'Aquicultura já vem marcada. Escolha os outros temas e adicione os seus.',
+ intro3T:'O que te interessa?',intro3D:'Escolha os temas que te interessam e adicione os seus.',
  intro4T:'Seu estilo',intro4D:'Escolha como o app fica.',intro5T:'Avisos',intro5D:'Um resumo por dia e alertas sobre o que você acompanha.',
  resumenQ:'Quero um resumo diário',alertaLuego:'Os alertas por palavras você cria em Avisos, no sino lá em cima.',verIntro:'Ver a introdução de novo',
  leerResumen:'Ler o resumo completo',resumenTit:'Resumo',portadaDe:'Capa',imagenDe:'Imagem',incluido:'Sempre à mão',vistaPrevia:'Prévia',
@@ -555,15 +573,15 @@ function grad(s){const h=hash(s);const c1=PAL[h%8],c2=PAL[(h>>3)%8===h%8?(h+3)%8
 function ph(n){const k=n.tema==='colombia'?'nacional':n.tema;return '<div class="ph" style="background:'+grad(n.f||n.t)+'">'+ic(k==='mis'?'tag':'t_'+(TEMAS[k]?k:'actualidad'))+'</div>'}
 function img(n){const u=okUrl(n.i);return u?'<img src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=\''+ph(n).replace(/'/g,"\\'").replace(/"/g,'&quot;')+'\'">':ph(n)}
 function thumbYT(v,q){return 'https://i.ytimg.com/vi/'+ytOk(v)+'/'+(q||'hqdefault')+'.jpg'}
-function isDark(){return S.theme==='dark'||S.theme==='black'||(S.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)}
+function isDark(){return OSCUROS.includes(S.theme)||(S.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)}
 function applyTheme(){const r=document.documentElement,st=r.style;
- r.dataset.theme=S.theme==='black'?'black':isDark()?'dark':'light';
+ r.dataset.theme=TEMAS_UI[S.theme]&&S.theme!=='auto'?S.theme:isDark()?'dark':'light';
  r.dataset.bg=BGS.includes(S.bg)?S.bg:'aurora';
  const a=S.acc==='custom'?[hexOk(S.accC),'color-mix(in oklch,'+hexOk(S.accC)+',#ffffff 32%)']:(ACC[S.acc]||ACC.coral);
  st.setProperty('--acc',a[0]);st.setProperty('--acc2',a[1]);
  st.setProperty('--alpha',Math.min(1,Math.max(.3,+S.alpha||.9)));st.setProperty('--fs',S.fs);
  st.setProperty('--font',(FONTS[S.font]||FONTS.inter)[0]);r.lang=S.lang;
- document.querySelector('meta[name=theme-color]').content=S.theme==='black'?'#000000':isDark()?'#0B0C10':'#F5F5F2'}
+ document.querySelector('meta[name=theme-color]').content=(TEMAS_UI[S.theme]&&S.theme!=='auto'?TEMAS_UI[S.theme][0]:isDark()?'#0B0C10':'#F5F5F2')}
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',applyTheme);
 
 /* ===== Descarga de datos ===== */
@@ -772,7 +790,7 @@ function setS(k,v){S[k]=v;saveS();applyTheme();render();if($('#intro').classList
 function itm(icon,label,right,sub){return '<div class="it"><span><span class="icb">'+ic(icon)+'</span><span>'+esc(label)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></span>'+right+'</div>'}
 function itc(icon,label,body,sub){return '<div class="it col"><span><span class="icb">'+ic(icon)+'</span><span>'+esc(label)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></span>'+body+'</div>'}
 function styleItems(){
- return itc('theme',t('tema'),'<div class="opts">'+['auto','light','dark','black'].map(v=>opt(S.theme,v,t({auto:'auto',light:'claro',dark:'oscuro',black:'negro'}[v]),"setS('theme','"+v+"')")).join('')+'</div>')+
+ return itc('theme',t('tema'),'<div class="tiles">'+Object.keys(TEMAS_UI).map(v=>{const c=TEMAS_UI[v];return '<button class="tile'+(S.theme===v?' on':'')+'" onclick="setS(\'theme\',\''+v+'\')"><div class="pv tm" style="background:'+(v==='auto'?'linear-gradient(90deg,#F5F5F2 50%,#0B0C10 50%)':c[0])+'"><i style="background:'+(v==='auto'?'linear-gradient(90deg,#fff 50%,#1D2027 50%)':c[1])+'"></i><b style="background:var(--acc)"></b></div>'+esc(t('th_'+v))+'</button>'}).join('')+'</div>')+
   itc('palette',t('color'),'<div class="sw">'+Object.keys(ACC).map(k=>'<button class="'+(S.acc===k?'on':'')+'" style="background:linear-gradient(135deg,'+ACC[k][0]+','+ACC[k][1]+')" aria-label="'+k+'" onclick="setS(\'acc\',\''+k+'\')">'+(S.acc===k?ic('check2'):'')+'</button>').join('')+
    '<label class="'+(S.acc==='custom'?'on':'')+'" aria-label="'+esc(t('otro'))+'" style="'+(S.acc==='custom'?'background:'+hexOk(S.accC):'')+'">'+(S.acc==='custom'?ic('check2'):'')+'<input type="color" value="'+hexOk(S.accC)+'" oninput="S.accC=this.value;S.acc=\'custom\';applyTheme()" onchange="S.accC=this.value;setS(\'acc\',\'custom\')"></label></div>')+
   itc('drop',t('transp'),'<div class="rng"><input type="range" min="30" max="100" step="5" value="'+Math.round((+S.alpha||.9)*100)+'" aria-label="'+esc(t('transp'))+'" oninput="S.alpha=this.value/100;applyTheme();this.nextElementSibling.textContent=(100-this.value)+\'%\'" onchange="saveS()"><b>'+(100-Math.round((+S.alpha||.9)*100))+'%</b></div>',t('transpD'))+
@@ -825,7 +843,7 @@ function syncWidget(){if(!WG)return;clearTimeout(syncWidget.t);syncWidget.t=setT
  const items=topNews(5).map(n=>({t:n.t,f:n.f,tn:tn(n.tema),c:tc(n.tema),u:n.u,h:hm(n.d)}));
  const sel=books().length?deck('b'):[];
  const acc=S.acc==='custom'?hexOk(S.accC):(ACC[S.acc]||ACC.coral)[0];
- const datos={titulo:APP,fecha:today()+(FEED?' · '+hm(FEED.actualizado):''),theme:S.theme,acc:acc,alpha:+S.alpha||.9,items:items,
+ const datos={titulo:APP,fecha:today()+(FEED?' · '+hm(FEED.actualizado):''),theme:S.theme==='black'?'black':S.theme==='auto'?'auto':isDark()?'dark':'light',acc:acc,alpha:+S.alpha||.9,items:items,
   lect:sel[0]?t('libroSem')+': '+sel[0].titulo:''};
  window.Capacitor.nativePromise('MisNoticiasWidget','sync',{datos:JSON.stringify(datos)}).catch(()=>{})}catch(e){}},400)}
 
