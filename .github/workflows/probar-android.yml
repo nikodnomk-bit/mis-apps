@@ -1,0 +1,56 @@
+name: Probar Android en celular virtual (temporal)
+on:
+  push:
+    branches: [finanzas-v2]
+    paths: [".github/workflows/probar-android.yml", "scripts/prueba-android/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: empaque
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm install --no-audit --no-fund
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+      - name: Proyecto Android (con depuración del WebView solo para la prueba)
+        run: |
+          node -e "const f='capacitor.config.json',c=JSON.parse(require('fs').readFileSync(f));c.android.webContentsDebuggingEnabled=true;require('fs').writeFileSync(f,JSON.stringify(c,null,2))"
+          node copiar.js && npx cap add android && npx cap sync android && node widget/instalar.js
+      - name: Compilar release firmada con llave de prueba
+        working-directory: empaque/android
+        run: |
+          keytool -genkeypair -keystore $RUNNER_TEMP/p.jks -storetype PKCS12 -alias p -keyalg RSA -keysize 2048 -validity 30 -dname CN=P -storepass prueba123 -keypass prueba123 >/dev/null
+          ./gradlew assembleRelease --no-daemon -Pandroid.injected.signing.store.file=$RUNNER_TEMP/p.jks -Pandroid.injected.signing.store.password=prueba123 -Pandroid.injected.signing.key.alias=p -Pandroid.injected.signing.key.password=prueba123
+          cp app/build/outputs/apk/release/app-release.apk $RUNNER_TEMP/app.apk
+      - name: Activar KVM
+        working-directory: .
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Celular virtual
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          working-directory: .
+          script: bash scripts/prueba-android/correr.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prueba-android-log
+          path: ${{ runner.temp }}/logcat*.txt
