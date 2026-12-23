@@ -128,6 +128,10 @@ TEMA_URL = [
 ]
 
 
+# Notas que no son noticias: resultados de lotería y horóscopos.
+RUIDO = re.compile(r"\b(loter[ií]as?|hor[oó]scopos?|baloto|chance|astral|tarot)\b", re.I)
+
+
 def tema_por_url(url, defecto):
     for patron, tema in TEMA_URL:
         if re.search(patron, url.lower()):
@@ -160,6 +164,8 @@ def leer_rss(f, region, pais=None):
             if src is not None and (src.text or "").strip():
                 fuente = limpiar(src.text)
             titulo = re.sub(r"\s+-\s+[^-]{2,60}$", "", titulo)   # quita " - Nombre del medio"
+        if RUIDO.search(titulo):
+            continue
         tema = tema_por_url(enlace, f["tema"]) if f.get("auto") else f["tema"]
         if not tema:
             continue
