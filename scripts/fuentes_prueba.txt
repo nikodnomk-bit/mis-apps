@@ -14,3 +14,7 @@ https://precios.maga.gob.gt/
 https://www.dane.gov.co/index.php/estadisticas-por-tema/agropecuario/sistema-de-informacion-de-precios-sipsa/mayoristas-boletin-semanal-1
 https://www.ams.usda.gov/market-news/fruit-and-vegetable-terminal-markets-standard-reports
 https://corabastos.com.co/
+https://stooq.com/q/l/?s=aapl.us,msft.us,ec.us&f=sd2t2ohlcvn&h&e=csv
+https://query1.finance.yahoo.com/v7/finance/quote?symbols=AAPL,MSFT
+https://api.gold-api.com/price/XAU
+https://open.er-api.com/v6/latest/USD
