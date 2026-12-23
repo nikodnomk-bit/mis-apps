@@ -21,7 +21,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 /**
- * Widget de pantalla de inicio de Mis noticias.
+ * Widget de pantalla de inicio de Nuntius.
  * Pequeño (2x1 o 3x1): una noticia a la vez y una flecha para pasar a la siguiente.
  * Alto (2x2 o más): encabezado con la fecha y varias noticias; si sobra espacio, la lectura de la semana.
  * Usa lo que la app ya descargó y guardó en el celular: no se conecta a internet por su cuenta.

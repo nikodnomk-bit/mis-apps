@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="wg_descripcion">The most relevant news of the day</string>
-    <string name="wg_vacio">Open Mis noticias to load today\'s news.</string>
+    <string name="wg_vacio">Open Nuntius to load today\'s news.</string>
     <string name="wg_siguiente">Next story</string>
 </resources>

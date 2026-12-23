@@ -1,6 +1,6 @@
 {
   "appId": "co.misnoticias.app",
-  "appName": "Mis noticias",
+  "appName": "Nuntius",
   "webDir": "www",
   "backgroundColor": "#0A0B10",
   "android": { "allowMixedContent": false },

@@ -22,8 +22,26 @@ if (!m.includes('.MisNoticiasWidget')) {
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/wg_mis_noticias_info" />
         </receiver>
     </application>`);
-  fs.writeFileSync(mf, m);
 }
+const enApp = (marca, xml) => {
+  if (!m.includes(marca)) m = m.replace('</application>', xml.trim().split('\n').map(l => '        ' + l).join('\n') + '\n    </application>');
+};
+// Avisos: resumen diario, recordatorios y alertas por palabras.
+enApp('.AvisoReceiver', `
+<receiver android:name=".AvisoReceiver" android:exported="false">
+    <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+        <action android:name="android.intent.action.TIME_SET" />
+        <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+    </intent-filter>
+</receiver>`);
+enApp('.AlertasJob', `
+<service android:name=".AlertasJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />`);
+for (const p of ['android.permission.POST_NOTIFICATIONS', 'android.permission.RECEIVE_BOOT_COMPLETED']) {
+  if (!m.includes(p)) m = m.replace('<application', `<uses-permission android:name="${p}" />\n\n    <application`);
+}
+fs.writeFileSync(mf, m);
 
 // Registrar el puente entre la app web y el widget.
 const ma = path.join(pkg, 'MainActivity.java');
@@ -45,4 +63,4 @@ if (!a.includes('WidgetPlugin')) {
   }
   fs.writeFileSync(ma, a);
 }
-console.log('Widget agregado al proyecto Android');
+console.log('Widget, avisos e ícono agregados al proyecto Android');

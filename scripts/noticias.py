@@ -11,7 +11,7 @@ Uso (lo hace GitHub Actions solo cada 3 horas):
 CARPETA_ANTERIOR tiene los archivos de la vez pasada (puede estar vacía).
 Todo es gratuito: no usa claves ni servicios de pago.
 """
-import html, json, os, re, sys, threading, time, urllib.request, urllib.error
+import html, json, os, re, sys, threading, time, urllib.parse, urllib.request, urllib.error
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -43,12 +43,13 @@ _google = threading.Lock()
 def bajar(url, tiempo=25):
     if "news.google.com" in url:          # Google Noticias: de a una y con pausa (evita el error 429)
         with _google:
-            time.sleep(1.2)
+            time.sleep(2)
             return _bajar(url, tiempo)
     return _bajar(url, tiempo)
 
 
 def _bajar(url, tiempo):
+    url = urllib.parse.quote(url, safe=":/?&=+%#,;@!$'()*~")   # letras con tilde en la búsqueda
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "es-CO,es;q=0.9,en;q=0.8"})
     with urllib.request.urlopen(req, timeout=tiempo) as r:
         return r.read()
