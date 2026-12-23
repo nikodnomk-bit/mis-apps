@@ -1,0 +1,16 @@
+https://datos.odepa.gob.cl/api/3/action/package_show?id=precios-mayoristas-de-frutas-y-hortalizas
+https://datos.gob.ar/api/3/action/package_show?id=agroindustria-frutas-hortalizas---precios-mayoristas
+https://www.mercadocentral.gob.ar/informacion/precios-mayoristas
+https://datos.madrid.es/dataset/300357-0-mercamadrid-volumen-precio/resource/300357-15-mercamadrid-volumen-precio/download/volpre2026.csv
+http://www.economia-sniim.gob.mx/NUEVO/Consultas/MercadosNacionales/PreciosDeMercado/Agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=22/12/2026&fechaFinal=22/12/2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF:%20Central%20de%20Abasto%20de%20Iztapalapa&PreciosPorId=2&RegistrosPorPagina=500
+http://www.economia-sniim.gob.mx/nuevo/
+https://sistemas.midagri.gob.pe/sisap/portal2/mayorista/
+https://ceagesp.gov.br/cotacoes/
+https://www.ceagesp.gov.br/entrepostos/servicos/cotacoes/
+https://sipa.agricultura.gob.ec/index.php/precios-mayoristas
+https://www.pima.go.cr/cenada/
+https://www.uam.com.uy/precios
+https://precios.maga.gob.gt/
+https://www.dane.gov.co/index.php/estadisticas-por-tema/agropecuario/sistema-de-informacion-de-precios-sipsa/mayoristas-boletin-semanal-1
+https://www.ams.usda.gov/market-news/fruit-and-vegetable-terminal-markets-standard-reports
+https://corabastos.com.co/

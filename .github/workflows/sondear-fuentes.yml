@@ -1,0 +1,14 @@
+name: Sondear fuentes de precios (prueba temporal)
+on:
+  push:
+    branches: [finanzas-v2]
+    paths: ["scripts/fuentes_prueba.txt", "scripts/sondear_fuentes.py", ".github/workflows/sondear-fuentes.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sondear:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/sondear_fuentes.py scripts/fuentes_prueba.txt
