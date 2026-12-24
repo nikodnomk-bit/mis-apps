@@ -5,7 +5,7 @@ on:
     - cron: "17 */3 * * *"   # cada 3 horas
   workflow_dispatch:          # permite ejecutarlo a mano desde la pestaña Actions
   push:
-    branches: [main, noticias-v3]
+    branches: [main]
     paths:
       - "noticias/fuentes.json"
       - "scripts/noticias.py"

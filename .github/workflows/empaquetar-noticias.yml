@@ -2,7 +2,7 @@ name: Empaquetar Nuntius (Android y Windows)
 
 on:
   push:
-    branches: [main, noticias-v3]
+    branches: [main]
     paths:
       - "noticias/index.html"
       - "noticias/libros.json"
