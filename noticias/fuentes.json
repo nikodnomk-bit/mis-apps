@@ -1,263 +1,1206 @@
 {
-  "_nota": "Fuentes de la app Mis noticias. Todas son gratuitas y no piden clave. Para quitar una fuente, bórrala de la lista; para agregar otra, copia una línea y cambia sus datos. \"auto\": true quiere decir que el tema se deduce de la dirección de cada nota.",
-  "noticias": [
+ "_nota": "Fuentes de la app Nuntius. Todas son gratuitas y no piden clave. \"paises\" tiene las fuentes nacionales de cada país; \"internacional\", las que ven todos. \"auto\": true quiere decir que el tema se deduce de la dirección de cada nota. Para quitar una fuente, bórrala; para agregar otra, copia una línea y cambia sus datos.",
+ "version": 3,
+ "paises": {
+  "CO": {
+   "nombre": "Colombia",
+   "idioma": "es",
+   "fuentes": [
     {
-      "fuente": "BBC Mundo",
-      "url": "https://feeds.bbci.co.uk/mundo/rss.xml",
-      "tema": "mundo",
-      "idioma": "es",
-      "region": "internacional"
+     "fuente": "El Tiempo",
+     "url": "https://www.eltiempo.com/rss/colombia.xml",
+     "tema": "nacional"
     },
     {
-      "fuente": "BBC News",
-      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
-      "tema": "mundo",
-      "idioma": "en",
-      "region": "internacional"
+     "fuente": "El Tiempo",
+     "url": "https://www.eltiempo.com/rss/politica.xml",
+     "tema": "nacional"
     },
     {
-      "fuente": "BBC News",
-      "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
-      "tema": "economia",
-      "idioma": "en",
-      "region": "internacional"
+     "fuente": "El Tiempo",
+     "url": "https://www.eltiempo.com/rss/economia.xml",
+     "tema": "economia"
     },
     {
-      "fuente": "BBC News",
-      "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
-      "tema": "ciencia",
-      "idioma": "en",
-      "region": "internacional"
+     "fuente": "El Tiempo",
+     "url": "https://www.eltiempo.com/rss/tecnosfera.xml",
+     "tema": "tecnologia"
     },
     {
-      "fuente": "BBC News",
-      "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
-      "tema": "tecnologia",
-      "idioma": "en",
-      "region": "internacional"
+     "fuente": "El Tiempo",
+     "url": "https://www.eltiempo.com/rss/cultura.xml",
+     "tema": "cultura"
     },
     {
-      "fuente": "BBC News",
-      "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
-      "tema": "cultura",
-      "idioma": "en",
-      "region": "internacional"
+     "fuente": "El Espectador",
+     "url": "https://www.elespectador.com/arc/outboundfeeds/discover/?outputType=xml",
+     "tema": "nacional",
+     "auto": true
     },
     {
-      "fuente": "BBC News Brasil",
-      "url": "https://feeds.bbci.co.uk/portuguese/rss.xml",
-      "tema": "mundo",
-      "idioma": "pt",
-      "region": "internacional"
+     "fuente": "Semana",
+     "url": "https://www.semana.com/arc/outboundfeeds/rss/?outputType=xml",
+     "tema": "nacional",
+     "auto": true
     },
     {
-      "fuente": "El Tiempo",
-      "url": "https://www.eltiempo.com/rss/colombia.xml",
-      "tema": "colombia",
-      "idioma": "es",
-      "region": "nacional"
+     "fuente": "El Tiempo",
+     "url": "https://www.eltiempo.com/rss/vida.xml",
+     "tema": "ciencia"
     },
     {
-      "fuente": "El Tiempo",
-      "url": "https://www.eltiempo.com/rss/politica.xml",
-      "tema": "colombia",
-      "idioma": "es",
-      "region": "nacional"
+     "fuente": "El Tiempo",
+     "url": "https://www.eltiempo.com/rss/salud.xml",
+     "tema": "ciencia"
     },
     {
-      "fuente": "El Tiempo",
-      "url": "https://www.eltiempo.com/rss/mundo.xml",
-      "tema": "mundo",
-      "idioma": "es",
-      "region": "internacional"
+     "fuente": "Portafolio",
+     "url": "https://www.portafolio.co/rss/economia.xml",
+     "tema": "economia"
     },
     {
-      "fuente": "El Tiempo",
-      "url": "https://www.eltiempo.com/rss/economia.xml",
-      "tema": "economia",
-      "idioma": "es",
-      "region": "nacional"
+     "fuente": "La República",
+     "url": "https://www.larepublica.co/rss/",
+     "tema": "economia",
+     "auto": true
     },
     {
-      "fuente": "El Tiempo",
-      "url": "https://www.eltiempo.com/rss/tecnosfera.xml",
-      "tema": "tecnologia",
-      "idioma": "es",
-      "region": "nacional"
+     "fuente": "El Colombiano",
+     "url": "https://www.elcolombiano.com/rss/colombia.xml",
+     "tema": "nacional"
     },
     {
-      "fuente": "El Tiempo",
-      "url": "https://www.eltiempo.com/rss/cultura.xml",
-      "tema": "cultura",
-      "idioma": "es",
-      "region": "nacional"
+     "fuente": "Caracol Radio",
+     "url": "https://caracol.com.co/arc/outboundfeeds/rss/?outputType=xml",
+     "tema": "nacional",
+     "auto": true
     },
     {
-      "fuente": "DW Español",
-      "url": "https://rss.dw.com/xml/rss-sp-all",
-      "tema": "mundo",
-      "idioma": "es",
-      "region": "internacional"
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/NATION?hl=es-419&gl=CO&ceid=CO:es-419",
+     "tema": "nacional"
     },
     {
-      "fuente": "France 24",
-      "url": "https://www.france24.com/es/rss",
-      "tema": "mundo",
-      "idioma": "es",
-      "region": "internacional"
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=es-419&gl=CO&ceid=CO:es-419",
+     "tema": "economia"
     },
     {
-      "fuente": "Xataka",
-      "url": "https://www.xataka.com/feedburner.xml",
-      "tema": "tecnologia",
-      "idioma": "es",
-      "region": "internacional"
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=es-419&gl=CO&ceid=CO:es-419",
+     "tema": "tecnologia"
     },
     {
-      "fuente": "Google Noticias",
-      "url": "https://news.google.com/rss/search?q=acuicultura+OR+piscicultura+OR+acu%C3%ADcola&hl=es-419&gl=CO&ceid=CO:es-419",
-      "tema": "acuicultura",
-      "idioma": "es",
-      "region": "nacional"
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=es-419&gl=CO&ceid=CO:es-419",
+     "tema": "ciencia"
     },
     {
-      "fuente": "Google Noticias",
-      "url": "https://news.google.com/rss/search?q=becas+maestr%C3%ADa+OR+becas+posgrado+OR+convocatoria+becas&hl=es-419&gl=CO&ceid=CO:es-419",
-      "tema": "becas",
-      "idioma": "es",
-      "region": "internacional"
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/HEALTH?hl=es-419&gl=CO&ceid=CO:es-419",
+     "tema": "salud"
     },
     {
-      "fuente": "El Espectador",
-      "url": "https://www.elespectador.com/arc/outboundfeeds/discover/?outputType=xml",
-      "tema": "colombia",
-      "idioma": "es",
-      "region": "nacional",
-      "auto": true
-    },
-    {
-      "fuente": "Semana",
-      "url": "https://www.semana.com/arc/outboundfeeds/rss/?outputType=xml",
-      "tema": "colombia",
-      "idioma": "es",
-      "region": "nacional",
-      "auto": true
-    },
-    {
-      "fuente": "El País",
-      "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/america/portada",
-      "tema": "mundo",
-      "idioma": "es",
-      "region": "internacional"
-    },
-    {
-      "fuente": "El País",
-      "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/ciencia/portada",
-      "tema": "ciencia",
-      "idioma": "es",
-      "region": "internacional"
-    },
-    {
-      "fuente": "El País",
-      "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/cultura/portada",
-      "tema": "cultura",
-      "idioma": "es",
-      "region": "internacional"
-    },
-    {
-      "fuente": "El Tiempo",
-      "url": "https://www.eltiempo.com/rss/vida.xml",
-      "tema": "ciencia",
-      "idioma": "es",
-      "region": "nacional"
-    },
-    {
-      "fuente": "El Tiempo",
-      "url": "https://www.eltiempo.com/rss/salud.xml",
-      "tema": "ciencia",
-      "idioma": "es",
-      "region": "nacional"
-    },
-    {
-      "fuente": "Global Seafood Alliance",
-      "url": "https://www.globalseafood.org/advocate/feed/",
-      "tema": "acuicultura",
-      "idioma": "en",
-      "region": "internacional"
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=acuicultura+OR+piscicultura+OR+acu%C3%ADcola&hl=es-419&gl=CO&ceid=CO:es-419",
+     "tema": "acuicultura"
     }
-  ],
-  "reels": [
+   ]
+  },
+  "MX": {
+   "nombre": "México",
+   "idioma": "es",
+   "fuentes": [
     {
-      "canal": "@kurzgesagt",
-      "tema": "ciencia"
+     "fuente": "El Financiero",
+     "url": "https://www.elfinanciero.com.mx/arc/outboundfeeds/rss/?outputType=xml",
+     "tema": "nacional",
+     "auto": true
     },
     {
-      "canal": "@veritasium",
-      "tema": "ciencia"
+     "fuente": "Expansión",
+     "url": "https://expansion.mx/rss",
+     "tema": "economia",
+     "auto": true
     },
     {
-      "canal": "@NASA",
-      "tema": "ciencia"
+     "fuente": "La Jornada",
+     "url": "https://www.jornada.com.mx/rss/edicion.xml",
+     "tema": "nacional",
+     "auto": true
     },
     {
-      "canal": "@QuantumFracture",
-      "tema": "ciencia"
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/NATION?hl=es-419&gl=MX&ceid=MX:es-419",
+     "tema": "nacional"
     },
     {
-      "canal": "@DateUnVoltio",
-      "tema": "ciencia"
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=es-419&gl=MX&ceid=MX:es-419",
+     "tema": "economia"
     },
     {
-      "canal": "@CdeCiencia",
-      "tema": "ciencia"
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=es-419&gl=MX&ceid=MX:es-419",
+     "tema": "tecnologia"
     },
     {
-      "canal": "@SciShow",
-      "tema": "ciencia"
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=es-419&gl=MX&ceid=MX:es-419",
+     "tema": "ciencia"
     },
     {
-      "canal": "@TEDEd",
-      "tema": "cultura"
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/HEALTH?hl=es-419&gl=MX&ceid=MX:es-419",
+     "tema": "salud"
     },
     {
-      "canal": "@NatGeo",
-      "tema": "cultura"
-    },
-    {
-      "canal": "@CuriosaMente",
-      "tema": "cultura"
-    },
-    {
-      "canal": "@smithsonianchannel",
-      "tema": "cultura"
-    },
-    {
-      "canal": "@CrashCourse",
-      "tema": "cultura"
-    },
-    {
-      "canal": "@bbcmundo",
-      "tema": "actualidad"
-    },
-    {
-      "canal": "@dwespanol",
-      "tema": "actualidad"
-    },
-    {
-      "canal": "@France24_es",
-      "tema": "actualidad"
-    },
-    {
-      "canal": "@cnnee",
-      "tema": "actualidad"
-    },
-    {
-      "canal": "@elespectador",
-      "tema": "actualidad"
-    },
-    {
-      "canal": "@ElTiempo",
-      "tema": "actualidad"
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=acuicultura+OR+piscicultura+OR+acu%C3%ADcola&hl=es-419&gl=MX&ceid=MX:es-419",
+     "tema": "acuicultura"
     }
-  ]
+   ]
+  },
+  "AR": {
+   "nombre": "Argentina",
+   "idioma": "es",
+   "fuentes": [
+    {
+     "fuente": "Clarín",
+     "url": "https://www.clarin.com/rss/lo-ultimo/",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "La Nación",
+     "url": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "Ámbito",
+     "url": "https://www.ambito.com/rss/pages/home.xml",
+     "tema": "economia",
+     "auto": true
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/NATION?hl=es-419&gl=AR&ceid=AR:es-419",
+     "tema": "nacional"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=es-419&gl=AR&ceid=AR:es-419",
+     "tema": "economia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=es-419&gl=AR&ceid=AR:es-419",
+     "tema": "tecnologia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=es-419&gl=AR&ceid=AR:es-419",
+     "tema": "ciencia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/HEALTH?hl=es-419&gl=AR&ceid=AR:es-419",
+     "tema": "salud"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=acuicultura+OR+piscicultura+OR+acu%C3%ADcola&hl=es-419&gl=AR&ceid=AR:es-419",
+     "tema": "acuicultura"
+    }
+   ]
+  },
+  "CL": {
+   "nombre": "Chile",
+   "idioma": "es",
+   "fuentes": [
+    {
+     "fuente": "La Tercera",
+     "url": "https://www.latercera.com/arc/outboundfeeds/rss/?outputType=xml",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "Cooperativa",
+     "url": "https://www.cooperativa.cl/noticias/site/tax/port/all/rss_3___1.xml",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/NATION?hl=es-419&gl=CL&ceid=CL:es-419",
+     "tema": "nacional"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=es-419&gl=CL&ceid=CL:es-419",
+     "tema": "economia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=es-419&gl=CL&ceid=CL:es-419",
+     "tema": "tecnologia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=es-419&gl=CL&ceid=CL:es-419",
+     "tema": "ciencia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/HEALTH?hl=es-419&gl=CL&ceid=CL:es-419",
+     "tema": "salud"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=acuicultura+OR+piscicultura+OR+acu%C3%ADcola&hl=es-419&gl=CL&ceid=CL:es-419",
+     "tema": "acuicultura"
+    }
+   ]
+  },
+  "PE": {
+   "nombre": "Perú",
+   "idioma": "es",
+   "fuentes": [
+    {
+     "fuente": "El Comercio",
+     "url": "https://elcomercio.pe/arcio/rss/",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "Gestión",
+     "url": "https://gestion.pe/arcio/rss/",
+     "tema": "economia",
+     "auto": true
+    },
+    {
+     "fuente": "RPP",
+     "url": "https://rpp.pe/rss",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/NATION?hl=es-419&gl=PE&ceid=PE:es-419",
+     "tema": "nacional"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=es-419&gl=PE&ceid=PE:es-419",
+     "tema": "economia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=es-419&gl=PE&ceid=PE:es-419",
+     "tema": "tecnologia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=es-419&gl=PE&ceid=PE:es-419",
+     "tema": "ciencia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/HEALTH?hl=es-419&gl=PE&ceid=PE:es-419",
+     "tema": "salud"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=acuicultura+OR+piscicultura+OR+acu%C3%ADcola&hl=es-419&gl=PE&ceid=PE:es-419",
+     "tema": "acuicultura"
+    }
+   ]
+  },
+  "EC": {
+   "nombre": "Ecuador",
+   "idioma": "es",
+   "fuentes": [
+    {
+     "fuente": "El Universo",
+     "url": "https://www.eluniverso.com/arc/outboundfeeds/rss/?outputType=xml",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "El Comercio",
+     "url": "https://www.elcomercio.com/feed/",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=Ecuador&hl=es-419&gl=EC&ceid=EC:es-419",
+     "tema": "nacional"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=Ecuador+econom%C3%ADa&hl=es-419&gl=EC&ceid=EC:es-419",
+     "tema": "economia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=acuicultura+OR+piscicultura+OR+acu%C3%ADcola&hl=es-419&gl=EC&ceid=EC:es-419",
+     "tema": "acuicultura"
+    }
+   ]
+  },
+  "VE": {
+   "nombre": "Venezuela",
+   "idioma": "es",
+   "fuentes": [
+    {
+     "fuente": "Efecto Cocuyo",
+     "url": "https://efectococuyo.com/feed/",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "El Pitazo",
+     "url": "https://elpitazo.net/feed/",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "El Nacional",
+     "url": "https://www.elnacional.com/feed/",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/NATION?hl=es-419&gl=VE&ceid=VE:es-419",
+     "tema": "nacional"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=es-419&gl=VE&ceid=VE:es-419",
+     "tema": "economia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=es-419&gl=VE&ceid=VE:es-419",
+     "tema": "tecnologia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=es-419&gl=VE&ceid=VE:es-419",
+     "tema": "ciencia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/HEALTH?hl=es-419&gl=VE&ceid=VE:es-419",
+     "tema": "salud"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=acuicultura+OR+piscicultura+OR+acu%C3%ADcola&hl=es-419&gl=VE&ceid=VE:es-419",
+     "tema": "acuicultura"
+    }
+   ]
+  },
+  "UY": {
+   "nombre": "Uruguay",
+   "idioma": "es",
+   "fuentes": [
+    {
+     "fuente": "la diaria",
+     "url": "https://ladiaria.com.uy/feeds/articulos/",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "Montevideo Portal",
+     "url": "https://www.montevideo.com.uy/anxml.aspx?59",
+     "tema": "nacional"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=Uruguay&hl=es-419&gl=UY&ceid=UY:es-419",
+     "tema": "nacional"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=Uruguay+econom%C3%ADa&hl=es-419&gl=UY&ceid=UY:es-419",
+     "tema": "economia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=acuicultura+OR+piscicultura+OR+acu%C3%ADcola&hl=es-419&gl=UY&ceid=UY:es-419",
+     "tema": "acuicultura"
+    }
+   ]
+  },
+  "BO": {
+   "nombre": "Bolivia",
+   "idioma": "es",
+   "fuentes": [
+    {
+     "fuente": "Opinión",
+     "url": "https://www.opinion.com.bo/rss/",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=Bolivia&hl=es-419&gl=BO&ceid=BO:es-419",
+     "tema": "nacional"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=Bolivia+econom%C3%ADa&hl=es-419&gl=BO&ceid=BO:es-419",
+     "tema": "economia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=acuicultura+OR+piscicultura+OR+acu%C3%ADcola&hl=es-419&gl=BO&ceid=BO:es-419",
+     "tema": "acuicultura"
+    }
+   ]
+  },
+  "PY": {
+   "nombre": "Paraguay",
+   "idioma": "es",
+   "fuentes": [
+    {
+     "fuente": "ABC Color",
+     "url": "https://www.abc.com.py/arc/outboundfeeds/rss/?outputType=xml",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=Paraguay&hl=es-419&gl=PY&ceid=PY:es-419",
+     "tema": "nacional"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=Paraguay+econom%C3%ADa&hl=es-419&gl=PY&ceid=PY:es-419",
+     "tema": "economia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=acuicultura+OR+piscicultura+OR+acu%C3%ADcola&hl=es-419&gl=PY&ceid=PY:es-419",
+     "tema": "acuicultura"
+    }
+   ]
+  },
+  "CR": {
+   "nombre": "Costa Rica",
+   "idioma": "es",
+   "fuentes": [
+    {
+     "fuente": "La Nación",
+     "url": "https://www.nacion.com/arc/outboundfeeds/rss/?outputType=xml",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=Costa+Rica&hl=es-419&gl=CR&ceid=CR:es-419",
+     "tema": "nacional"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=Costa+Rica+econom%C3%ADa&hl=es-419&gl=CR&ceid=CR:es-419",
+     "tema": "economia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=acuicultura+OR+piscicultura+OR+acu%C3%ADcola&hl=es-419&gl=CR&ceid=CR:es-419",
+     "tema": "acuicultura"
+    }
+   ]
+  },
+  "PA": {
+   "nombre": "Panamá",
+   "idioma": "es",
+   "fuentes": [
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=Panamá&hl=es-419&gl=PA&ceid=PA:es-419",
+     "tema": "nacional"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=Panamá+econom%C3%ADa&hl=es-419&gl=PA&ceid=PA:es-419",
+     "tema": "economia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=acuicultura+OR+piscicultura+OR+acu%C3%ADcola&hl=es-419&gl=PA&ceid=PA:es-419",
+     "tema": "acuicultura"
+    }
+   ]
+  },
+  "GT": {
+   "nombre": "Guatemala",
+   "idioma": "es",
+   "fuentes": [
+    {
+     "fuente": "Prensa Libre",
+     "url": "https://www.prensalibre.com/feed/",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=Guatemala&hl=es-419&gl=GT&ceid=GT:es-419",
+     "tema": "nacional"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=Guatemala+econom%C3%ADa&hl=es-419&gl=GT&ceid=GT:es-419",
+     "tema": "economia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=acuicultura+OR+piscicultura+OR+acu%C3%ADcola&hl=es-419&gl=GT&ceid=GT:es-419",
+     "tema": "acuicultura"
+    }
+   ]
+  },
+  "DO": {
+   "nombre": "República Dominicana",
+   "idioma": "es",
+   "fuentes": [
+    {
+     "fuente": "Diario Libre",
+     "url": "https://www.diariolibre.com/rss/portada.xml",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=República+Dominicana&hl=es-419&gl=DO&ceid=DO:es-419",
+     "tema": "nacional"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=República+Dominicana+econom%C3%ADa&hl=es-419&gl=DO&ceid=DO:es-419",
+     "tema": "economia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=acuicultura+OR+piscicultura+OR+acu%C3%ADcola&hl=es-419&gl=DO&ceid=DO:es-419",
+     "tema": "acuicultura"
+    }
+   ]
+  },
+  "ES": {
+   "nombre": "España",
+   "idioma": "es",
+   "fuentes": [
+    {
+     "fuente": "El País",
+     "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "El Mundo",
+     "url": "https://e00-elmundo.uecdn.es/elmundo/rss/portada.xml",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "20minutos",
+     "url": "https://www.20minutos.es/rss/",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "La Vanguardia",
+     "url": "https://www.lavanguardia.com/rss/home.xml",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "elDiario.es",
+     "url": "https://www.eldiario.es/rss/",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "Europa Press",
+     "url": "https://www.europapress.es/rss/rss.aspx",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "Expansión",
+     "url": "https://www.expansion.com/rss/portada.xml",
+     "tema": "economia",
+     "auto": true
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/NATION?hl=es&gl=ES&ceid=ES:es",
+     "tema": "nacional"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=es&gl=ES&ceid=ES:es",
+     "tema": "economia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=es&gl=ES&ceid=ES:es",
+     "tema": "tecnologia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=es&gl=ES&ceid=ES:es",
+     "tema": "ciencia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/HEALTH?hl=es&gl=ES&ceid=ES:es",
+     "tema": "salud"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=acuicultura+OR+piscicultura+OR+acu%C3%ADcola&hl=es&gl=ES&ceid=ES:es",
+     "tema": "acuicultura"
+    }
+   ]
+  },
+  "US": {
+   "nombre": "Estados Unidos",
+   "idioma": "en",
+   "fuentes": [
+    {
+     "fuente": "NPR",
+     "url": "https://feeds.npr.org/1001/rss.xml",
+     "tema": "nacional"
+    },
+    {
+     "fuente": "The New York Times",
+     "url": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "CBS News",
+     "url": "https://www.cbsnews.com/latest/rss/main",
+     "tema": "nacional"
+    },
+    {
+     "fuente": "ABC News",
+     "url": "https://abcnews.go.com/abcnews/topstories",
+     "tema": "nacional"
+    },
+    {
+     "fuente": "The Washington Post",
+     "url": "https://feeds.washingtonpost.com/rss/national",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/NATION?hl=en-US&gl=US&ceid=US:en",
+     "tema": "nacional"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en",
+     "tema": "economia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en",
+     "tema": "tecnologia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=en-US&gl=US&ceid=US:en",
+     "tema": "ciencia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/HEALTH?hl=en-US&gl=US&ceid=US:en",
+     "tema": "salud"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=aquaculture+OR+%22fish+farming%22&hl=en-US&gl=US&ceid=US:en",
+     "tema": "acuicultura"
+    }
+   ]
+  },
+  "BR": {
+   "nombre": "Brasil",
+   "idioma": "pt",
+   "fuentes": [
+    {
+     "fuente": "g1",
+     "url": "https://g1.globo.com/rss/g1/",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "Folha de S.Paulo",
+     "url": "https://feeds.folha.uol.com.br/emcimadahora/rss091.xml",
+     "tema": "nacional"
+    },
+    {
+     "fuente": "Agência Brasil",
+     "url": "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "CNN Brasil",
+     "url": "https://www.cnnbrasil.com.br/feed/",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "Estadão",
+     "url": "https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/ultimas/?outputType=xml",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/NATION?hl=pt-BR&gl=BR&ceid=BR:pt-419",
+     "tema": "nacional"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=pt-BR&gl=BR&ceid=BR:pt-419",
+     "tema": "economia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=pt-BR&gl=BR&ceid=BR:pt-419",
+     "tema": "tecnologia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=pt-BR&gl=BR&ceid=BR:pt-419",
+     "tema": "ciencia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/HEALTH?hl=pt-BR&gl=BR&ceid=BR:pt-419",
+     "tema": "salud"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=aquicultura+OR+piscicultura&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+     "tema": "acuicultura"
+    }
+   ]
+  },
+  "PT": {
+   "nombre": "Portugal",
+   "idioma": "pt",
+   "fuentes": [
+    {
+     "fuente": "Público",
+     "url": "https://feeds.feedburner.com/PublicoRSS",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "RTP",
+     "url": "https://www.rtp.pt/noticias/rss",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "Observador",
+     "url": "https://observador.pt/feed/",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/NATION?hl=pt-PT&gl=PT&ceid=PT:pt-150",
+     "tema": "nacional"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=pt-PT&gl=PT&ceid=PT:pt-150",
+     "tema": "economia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=pt-PT&gl=PT&ceid=PT:pt-150",
+     "tema": "tecnologia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=pt-PT&gl=PT&ceid=PT:pt-150",
+     "tema": "ciencia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/HEALTH?hl=pt-PT&gl=PT&ceid=PT:pt-150",
+     "tema": "salud"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=aquicultura+OR+piscicultura&hl=pt-PT&gl=PT&ceid=PT:pt-150",
+     "tema": "acuicultura"
+    }
+   ]
+  },
+  "GB": {
+   "nombre": "Reino Unido",
+   "idioma": "en",
+   "fuentes": [
+    {
+     "fuente": "BBC News",
+     "url": "https://feeds.bbci.co.uk/news/uk/rss.xml",
+     "tema": "nacional"
+    },
+    {
+     "fuente": "The Guardian",
+     "url": "https://www.theguardian.com/uk/rss",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "Sky News",
+     "url": "https://feeds.skynews.com/feeds/rss/uk.xml",
+     "tema": "nacional"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/NATION?hl=en-GB&gl=GB&ceid=GB:en",
+     "tema": "nacional"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-GB&gl=GB&ceid=GB:en",
+     "tema": "economia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-GB&gl=GB&ceid=GB:en",
+     "tema": "tecnologia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=en-GB&gl=GB&ceid=GB:en",
+     "tema": "ciencia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/HEALTH?hl=en-GB&gl=GB&ceid=GB:en",
+     "tema": "salud"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=aquaculture+OR+%22fish+farming%22&hl=en-GB&gl=GB&ceid=GB:en",
+     "tema": "acuicultura"
+    }
+   ]
+  },
+  "CA": {
+   "nombre": "Canadá",
+   "idioma": "en",
+   "fuentes": [
+    {
+     "fuente": "CBC",
+     "url": "https://www.cbc.ca/webfeed/rss/rss-topstories",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "Global News",
+     "url": "https://globalnews.ca/feed/",
+     "tema": "nacional",
+     "auto": true
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/NATION?hl=en-CA&gl=CA&ceid=CA:en",
+     "tema": "nacional"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-CA&gl=CA&ceid=CA:en",
+     "tema": "economia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-CA&gl=CA&ceid=CA:en",
+     "tema": "tecnologia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=en-CA&gl=CA&ceid=CA:en",
+     "tema": "ciencia"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/headlines/section/topic/HEALTH?hl=en-CA&gl=CA&ceid=CA:en",
+     "tema": "salud"
+    },
+    {
+     "fuente": "Google Noticias",
+     "url": "https://news.google.com/rss/search?q=aquaculture+OR+%22fish+farming%22&hl=en-CA&gl=CA&ceid=CA:en",
+     "tema": "acuicultura"
+    }
+   ]
+  }
+ },
+ "internacional": [
+  {
+   "fuente": "BBC Mundo",
+   "url": "https://feeds.bbci.co.uk/mundo/rss.xml",
+   "tema": "mundo",
+   "idioma": "es"
+  },
+  {
+   "fuente": "BBC News",
+   "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+   "tema": "mundo",
+   "idioma": "en"
+  },
+  {
+   "fuente": "BBC News",
+   "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+   "tema": "economia",
+   "idioma": "en"
+  },
+  {
+   "fuente": "BBC News",
+   "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+   "tema": "ciencia",
+   "idioma": "en"
+  },
+  {
+   "fuente": "BBC News",
+   "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+   "tema": "tecnologia",
+   "idioma": "en"
+  },
+  {
+   "fuente": "BBC News",
+   "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+   "tema": "cultura",
+   "idioma": "en"
+  },
+  {
+   "fuente": "BBC News Brasil",
+   "url": "https://feeds.bbci.co.uk/portuguese/rss.xml",
+   "tema": "mundo",
+   "idioma": "pt"
+  },
+  {
+   "fuente": "El Tiempo",
+   "url": "https://www.eltiempo.com/rss/mundo.xml",
+   "tema": "mundo",
+   "idioma": "es"
+  },
+  {
+   "fuente": "DW Español",
+   "url": "https://rss.dw.com/xml/rss-sp-all",
+   "tema": "mundo",
+   "idioma": "es"
+  },
+  {
+   "fuente": "France 24",
+   "url": "https://www.france24.com/es/rss",
+   "tema": "mundo",
+   "idioma": "es"
+  },
+  {
+   "fuente": "Xataka",
+   "url": "https://www.xataka.com/feedburner.xml",
+   "tema": "tecnologia",
+   "idioma": "es"
+  },
+  {
+   "fuente": "Google Noticias",
+   "url": "https://news.google.com/rss/search?q=becas+maestr%C3%ADa+OR+becas+posgrado+OR+convocatoria+becas&hl=es-419&gl=CO&ceid=CO:es-419",
+   "tema": "becas",
+   "idioma": "es"
+  },
+  {
+   "fuente": "El País",
+   "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/america/portada",
+   "tema": "mundo",
+   "idioma": "es"
+  },
+  {
+   "fuente": "El País",
+   "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/ciencia/portada",
+   "tema": "ciencia",
+   "idioma": "es"
+  },
+  {
+   "fuente": "El País",
+   "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/cultura/portada",
+   "tema": "cultura",
+   "idioma": "es"
+  },
+  {
+   "fuente": "Global Seafood Alliance",
+   "url": "https://www.globalseafood.org/advocate/feed/",
+   "tema": "acuicultura",
+   "idioma": "en"
+  },
+  {
+   "fuente": "Deutsche Welle",
+   "url": "https://rss.dw.com/xml/rss-br-all",
+   "tema": "mundo",
+   "idioma": "pt"
+  },
+  {
+   "fuente": "RFI",
+   "url": "https://www.rfi.fr/es/rss",
+   "tema": "mundo",
+   "idioma": "es"
+  },
+  {
+   "fuente": "RFI",
+   "url": "https://www.rfi.fr/br/rss",
+   "tema": "mundo",
+   "idioma": "pt"
+  },
+  {
+   "fuente": "Al Jazeera",
+   "url": "https://www.aljazeera.com/xml/rss/all.xml",
+   "tema": "mundo",
+   "idioma": "en"
+  },
+  {
+   "fuente": "The Guardian",
+   "url": "https://www.theguardian.com/world/rss",
+   "tema": "mundo",
+   "idioma": "en"
+  },
+  {
+   "fuente": "NPR",
+   "url": "https://feeds.npr.org/1004/rss.xml",
+   "tema": "mundo",
+   "idioma": "en"
+  },
+  {
+   "fuente": "Genbeta",
+   "url": "https://www.genbeta.com/feedburner.xml",
+   "tema": "tecnologia",
+   "idioma": "es"
+  },
+  {
+   "fuente": "Motorpasión",
+   "url": "https://www.motorpasion.com/feedburner.xml",
+   "tema": "motor",
+   "idioma": "es"
+  },
+  {
+   "fuente": "ScienceDaily",
+   "url": "https://www.sciencedaily.com/rss/all.xml",
+   "tema": "ciencia",
+   "idioma": "en"
+  },
+  {
+   "fuente": "Google Noticias",
+   "url": "https://news.google.com/rss/search?q=aquaculture&hl=en-US&gl=US&ceid=US:en",
+   "tema": "acuicultura",
+   "idioma": "en"
+  },
+  {
+   "fuente": "Google Noticias",
+   "url": "https://news.google.com/rss/search?q=scholarship+master%27s+OR+%22fully+funded%22+scholarship&hl=en-US&gl=US&ceid=US:en",
+   "tema": "becas",
+   "idioma": "en"
+  },
+  {
+   "fuente": "Google Noticias",
+   "url": "https://news.google.com/rss/search?q=bolsas+de+mestrado+OR+bolsas+de+estudo+exterior&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+   "tema": "becas",
+   "idioma": "pt"
+  },
+  {
+   "fuente": "Google Noticias",
+   "url": "https://news.google.com/rss/search?q=lanzamiento+celular+OR+smartphone&hl=es-419&gl=MX&ceid=MX:es-419",
+   "tema": "tecnologia",
+   "idioma": "es"
+  }
+ ],
+ "reels": [
+  {
+   "canal": "@kurzgesagt",
+   "tema": "ciencia"
+  },
+  {
+   "canal": "@veritasium",
+   "tema": "ciencia"
+  },
+  {
+   "canal": "@NASA",
+   "tema": "ciencia"
+  },
+  {
+   "canal": "@QuantumFracture",
+   "tema": "ciencia"
+  },
+  {
+   "canal": "@DateUnVoltio",
+   "tema": "ciencia"
+  },
+  {
+   "canal": "@CdeCiencia",
+   "tema": "ciencia"
+  },
+  {
+   "canal": "@SciShow",
+   "tema": "ciencia"
+  },
+  {
+   "canal": "@TEDEd",
+   "tema": "cultura"
+  },
+  {
+   "canal": "@NatGeo",
+   "tema": "cultura"
+  },
+  {
+   "canal": "@CuriosaMente",
+   "tema": "cultura"
+  },
+  {
+   "canal": "@smithsonianchannel",
+   "tema": "cultura"
+  },
+  {
+   "canal": "@CrashCourse",
+   "tema": "cultura"
+  },
+  {
+   "canal": "@bbcmundo",
+   "tema": "actualidad"
+  },
+  {
+   "canal": "@dwespanol",
+   "tema": "actualidad"
+  },
+  {
+   "canal": "@France24_es",
+   "tema": "actualidad"
+  },
+  {
+   "canal": "@cnnee",
+   "tema": "actualidad"
+  },
+  {
+   "canal": "@elespectador",
+   "tema": "actualidad"
+  },
+  {
+   "canal": "@ElTiempo",
+   "tema": "actualidad"
+  }
+ ]
 }

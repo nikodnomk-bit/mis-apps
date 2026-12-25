@@ -1,4 +1,4 @@
-name: Empaquetar Mis noticias (Android y Windows)
+name: Empaquetar Nuntius (Android y Windows)
 
 on:
   push:
@@ -40,16 +40,43 @@ jobs:
           npx cap sync android
           node widget/instalar.js
       - name: Poner el ícono de la app
-        run: npx capacitor-assets generate --android --iconBackgroundColor '#FF5A3C' --iconBackgroundColorDark '#8B5CFF' --splashBackgroundColor '#0A0B10' --splashBackgroundColorDark '#0A0B10'
-      - name: Compilar APK
+        run: npx capacitor-assets generate --android --iconBackgroundColor '#C55A8E' --iconBackgroundColorDark '#C55A8E' --splashBackgroundColor '#0A0B10' --splashBackgroundColorDark '#0A0B10'
+      # Firma con la llave fija de Nuntius si existe en los secretos privados del repositorio
+      # (así cada versión se instala encima de la anterior sin borrar datos). Si no existe,
+      # firma con una llave de un solo uso: para instalar habría que desinstalar la versión anterior.
+      - name: Compilar APK firmada
         working-directory: noticias-empaque/android
-        run: ./gradlew assembleDebug --no-daemon
-      - name: Renombrar APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk MisNoticias.apk
+        env:
+          KS_B64: ${{ secrets.NUNTIUS_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.NUNTIUS_KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.NUNTIUS_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.NUNTIUS_KEY_PASS }}
+        run: |
+          KS="$RUNNER_TEMP/nuntius.jks"
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$KS"
+            echo "Firmando con la llave fija de Nuntius"
+          else
+            echo "::warning::No hay llave fija en los secretos: se firma con una llave de un solo uso"
+            KS_PASS=temporal123; KEY_PASS=temporal123; KEY_ALIAS=temporal
+            keytool -genkeypair -keystore "$KS" -storetype PKCS12 -alias temporal -keyalg RSA -keysize 2048 -validity 30 \
+              -dname "CN=Prueba" -storepass "$KS_PASS" -keypass "$KEY_PASS" >/dev/null
+          fi
+          ./gradlew assembleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file="$KS" \
+            -Pandroid.injected.signing.store.password="$KS_PASS" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$KEY_PASS"
+          rm -f "$KS"
+      - name: Renombrar APK y mostrar su firma
+        run: |
+          APK=$(ls android/app/build/outputs/apk/release/*.apk | grep -v unsigned | head -1)
+          cp "$APK" Nuntius.apk
+          "$ANDROID_HOME"/build-tools/$(ls "$ANDROID_HOME"/build-tools | sort -V | tail -1)/apksigner verify --print-certs Nuntius.apk | grep -i "SHA-256"
       - uses: actions/upload-artifact@v4
         with:
-          name: MisNoticias-android
-          path: noticias-empaque/MisNoticias.apk
+          name: Nuntius-android
+          path: noticias-empaque/Nuntius.apk
 
   windows:
     runs-on: windows-latest
@@ -69,6 +96,6 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
       - uses: actions/upload-artifact@v4
         with:
-          name: MisNoticias-windows
+          name: Nuntius-windows
           path: |
             noticias-empaque/salida/*.exe

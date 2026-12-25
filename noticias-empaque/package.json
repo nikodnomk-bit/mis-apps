@@ -1,8 +1,8 @@
 {
-  "name": "mis-noticias",
-  "productName": "Mis noticias",
-  "version": "1.0.0",
-  "description": "Mis noticias: noticias, reels y libros en un solo feed",
+  "name": "nuntius",
+  "productName": "Nuntius",
+  "version": "3.0.0",
+  "description": "Nuntius: noticias de tu país y del mundo, videos y lecturas",
   "author": "nikodnomk-bit",
   "private": true,
   "main": "electron/main.js",
@@ -21,7 +21,7 @@
   },
   "build": {
     "appId": "co.misnoticias.app",
-    "productName": "Mis noticias",
+    "productName": "Nuntius",
     "icon": "assets/icono-windows.png",
     "directories": {
       "output": "salida"
@@ -34,11 +34,11 @@
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "shortcutName": "Mis noticias",
-      "artifactName": "MisNoticias-${version}-instalador.${ext}"
+      "shortcutName": "Nuntius",
+      "artifactName": "Nuntius-${version}-instalador.${ext}"
     },
     "portable": {
-      "artifactName": "MisNoticias-${version}-portable.exe"
+      "artifactName": "Nuntius-${version}-portable.exe"
     }
   }
 }
