@@ -693,7 +693,6 @@
 "Vista en planta · {0} secciones · profundidad {1}": "Plan view · {0} sections · depth {1}",
 "Vista en planta · {0} sección · profundidad {1}": "Plan view · {0} section · depth {1}",
 "Gira con un dedo, acerca con dos y toca una parte. Al acercarte aparecen más puntos.": "Rotate with one finger, zoom with two and tap a part. More points appear as you zoom in.",
-"Marca lo que ves y obtén un orden de posibilidades con la muestra que las confirma.": "Mark what you see and get a ranked list of possibilities with the sample that confirms each one.",
 "Signos": "Signs",
 "Limpiar": "Clear",
 "Conducta": "Behavior",
@@ -746,7 +745,8 @@
 "Bacterias": "Bacteria",
 "Hongos y afines": "Fungi and similar",
 "Parásitos": "Parasites",
-"Ambiente": "Environment"
+"Ambiente": "Environment",
+"Marca lo que ves y obtén un orden de posibilidades, con la muestra que las confirma.": "Mark what you see and get a ranked list of possibilities with the sample that confirms each one."
 },
 "pt": {
 "A partir de un muestreo con red": "A partir de uma amostragem com rede",
@@ -1442,7 +1442,6 @@
 "Vista en planta · {0} secciones · profundidad {1}": "Vista em planta · {0} seções · profundidade {1}",
 "Vista en planta · {0} sección · profundidad {1}": "Vista em planta · {0} seção · profundidade {1}",
 "Gira con un dedo, acerca con dos y toca una parte. Al acercarte aparecen más puntos.": "Gire com um dedo, aproxime com dois e toque numa parte. Ao aproximar aparecem mais pontos.",
-"Marca lo que ves y obtén un orden de posibilidades con la muestra que las confirma.": "Marque o que você vê e obtenha uma ordem de possibilidades com a amostra que as confirma.",
 "Signos": "Sinais",
 "Limpiar": "Limpar",
 "Conducta": "Comportamento",
@@ -1495,7 +1494,8 @@
 "Bacterias": "Bactérias",
 "Hongos y afines": "Fungos e afins",
 "Parásitos": "Parasitas",
-"Ambiente": "Ambiente"
+"Ambiente": "Ambiente",
+"Marca lo que ves y obtén un orden de posibilidades, con la muestra que las confirma.": "Marque o que você vê e obtenha uma ordem de possibilidades com a amostra que as confirma."
 },
 "de": {
 "A partir de un muestreo con red": "Aus einer Netzprobe",
@@ -2191,7 +2191,6 @@
 "Vista en planta · {0} secciones · profundidad {1}": "Draufsicht · {0} Abschnitte · Tiefe {1}",
 "Vista en planta · {0} sección · profundidad {1}": "Draufsicht · {0} Abschnitt · Tiefe {1}",
 "Gira con un dedo, acerca con dos y toca una parte. Al acercarte aparecen más puntos.": "Mit einem Finger drehen, mit zwei zoomen und auf ein Teil tippen. Beim Heranzoomen erscheinen mehr Punkte.",
-"Marca lo que ves y obtén un orden de posibilidades con la muestra que las confirma.": "Markiere, was du siehst, und erhalte eine Rangfolge der Möglichkeiten mit der Probe, die sie bestätigt.",
 "Signos": "Anzeichen",
 "Limpiar": "Leeren",
 "Conducta": "Verhalten",
@@ -2244,7 +2243,8 @@
 "Bacterias": "Bakterien",
 "Hongos y afines": "Pilze und ähnliche",
 "Parásitos": "Parasiten",
-"Ambiente": "Umwelt"
+"Ambiente": "Umwelt",
+"Marca lo que ves y obtén un orden de posibilidades, con la muestra que las confirma.": "Markiere, was du siehst, und erhalte eine Rangfolge der Möglichkeiten mit der Probe, die sie bestätigt."
 },
 "zh": {
 "A partir de un muestreo con red": "根据网捕取样",
@@ -2940,7 +2940,6 @@
 "Vista en planta · {0} secciones · profundidad {1}": "平面图 · {0} 段 · 水深 {1}",
 "Vista en planta · {0} sección · profundidad {1}": "平面图 · {0} 段 · 水深 {1}",
 "Gira con un dedo, acerca con dos y toca una parte. Al acercarte aparecen más puntos.": "单指旋转，双指缩放，点击部位。放大后会出现更多标注点。",
-"Marca lo que ves y obtén un orden de posibilidades con la muestra que las confirma.": "勾选你看到的症状，获得可能病因的排序及确诊所需样本。",
 "Signos": "症状",
 "Limpiar": "清除",
 "Conducta": "行为",
@@ -2993,7 +2992,8 @@
 "Bacterias": "细菌",
 "Hongos y afines": "真菌及类似生物",
 "Parásitos": "寄生虫",
-"Ambiente": "环境"
+"Ambiente": "环境",
+"Marca lo que ves y obtén un orden de posibilidades, con la muestra que las confirma.": "勾选你看到的症状，获得可能病因的排序及确诊所需样本。"
 },
 "ja": {
 "A partir de un muestreo con red": "網による採捕サンプルから",
@@ -3689,7 +3689,6 @@
 "Vista en planta · {0} secciones · profundidad {1}": "平面図 · {0} 区画 · 水深 {1}",
 "Vista en planta · {0} sección · profundidad {1}": "平面図 · {0} 区画 · 水深 {1}",
 "Gira con un dedo, acerca con dos y toca una parte. Al acercarte aparecen más puntos.": "1本指で回転、2本指で拡大し、部位をタップします。拡大するとさらに点が表示されます。",
-"Marca lo que ves y obtén un orden de posibilidades con la muestra que las confirma.": "見られる症状を選ぶと、可能性の高い順と確認に必要な検体が表示されます。",
 "Signos": "症状",
 "Limpiar": "クリア",
 "Conducta": "行動",
@@ -3742,6 +3741,7 @@
 "Bacterias": "細菌",
 "Hongos y afines": "真菌類",
 "Parásitos": "寄生虫",
-"Ambiente": "環境"
+"Ambiente": "環境",
+"Marca lo que ves y obtén un orden de posibilidades, con la muestra que las confirma.": "見られる症状を選ぶと、可能性の高い順と確認に必要な検体が表示されます。"
 }
 }
