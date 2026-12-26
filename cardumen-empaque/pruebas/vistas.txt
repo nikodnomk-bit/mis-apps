@@ -1,1 +1,1 @@
-c/estanque,c/canal,c/tanque,c/jaula,c/raceway,c/bocatoma
+anatomia/tilapia,anatomia/trucha,anatomia/cachama,anatomia/bagre,anatomia/camaron,c/jaula
