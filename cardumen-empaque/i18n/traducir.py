@@ -3,7 +3,7 @@
 # Uso: traducir.py textos.json carpeta_salida carpeta_cache idioma
 import json, os, re, sys, time
 import argostranslate.package as P
-import ctranslate2, sentencepiece
+import ctranslate2
 textos = json.load(open(sys.argv[1], encoding='utf-8')); salida, cache_dir, l = sys.argv[2], sys.argv[3], sys.argv[4]
 os.makedirs(cache_dir, exist_ok=True); os.makedirs(salida, exist_ok=True)
 ruta = [('es', 'en')] if l == 'en' else [('es', 'pt')] if l == 'pt' else [('es', 'en'), ('en', l)]
@@ -11,14 +11,13 @@ P.update_package_index(); disp = P.get_available_packages(); mods = []
 for a, b in ruta:
     pk = next(x for x in disp if x.from_code == a and x.to_code == b); P.install_from_path(pk.download())
     inst = next(x for x in P.get_installed_packages() if x.from_code == a and x.to_code == b)
-    d = str(inst.package_path); sp = next(os.path.join(d, f) for f in os.listdir(d) if f.endswith('.model'))
-    mods.append((ctranslate2.Translator(os.path.join(d, 'model'), device='cpu', inter_threads=1, intra_threads=os.cpu_count() or 2), sentencepiece.SentencePieceProcessor(model_file=sp)))
+    mods.append((ctranslate2.Translator(str(inst.package_path / 'model'), device='cpu', inter_threads=1, intra_threads=os.cpu_count() or 2), inst.tokenizer))
 def lote(frases, m):
-    tr, sp = m; out = []
+    tr, tk = m; out = []
     for i in range(0, len(frases), 48):
         b = frases[i:i + 48]
-        r = tr.translate_batch([sp.encode(f, out_type=str) for f in b], beam_size=2, max_decoding_length=400)
-        out += [sp.decode(x.hypotheses[0]).replace('▁', ' ').strip() for x in r]
+        r = tr.translate_batch([tk.encode(f) for f in b], beam_size=2, max_decoding_length=400)
+        out += [tk.decode(x.hypotheses[0]).strip() for x in r]
     return out
 def piezas(t):
     # separa marcadores {0} y trozos sin letras; divide frases largas por punto

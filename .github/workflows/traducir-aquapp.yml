@@ -56,6 +56,7 @@ jobs:
           path: /tmp/todo
       - name: Guardar traducciones
         run: |
+          mkdir -p cardumen/i18n cardumen-empaque/i18n/cache
           for d in /tmp/todo/trad-*; do cp $d/js/*.js cardumen/i18n/ 2>/dev/null || true; cp $d/cache/*.json cardumen-empaque/i18n/cache/ 2>/dev/null || true; done
           ls -la cardumen/i18n cardumen-empaque/i18n/cache
           git config user.name "traductor"; git config user.email "traductor@users.noreply.github.com"
