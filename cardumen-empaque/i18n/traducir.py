@@ -1,5 +1,11 @@
 # Traduce los textos de Aquapp con Argos Translate (traducción automática sin conexión). Se ejecuta en GitHub Actions.
 import json, os, re, sys
+import torch
+_carga = torch.load
+def _carga_sin_restriccion(*a, **k):
+    k['weights_only'] = False
+    return _carga(*a, **k)
+torch.load = _carga_sin_restriccion  # los modelos de Argos usan el formato antiguo de PyTorch
 import argostranslate.package as P, argostranslate.translate as T
 textos = json.load(open(sys.argv[1], encoding='utf-8')); salida = sys.argv[2]; cache_dir = sys.argv[3]
 os.makedirs(cache_dir, exist_ok=True); os.makedirs(salida, exist_ok=True)
