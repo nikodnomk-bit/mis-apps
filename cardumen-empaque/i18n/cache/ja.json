@@ -435,7 +435,6 @@
 "Aquabirnavirus (IPNV)": "アクアビルナウイルス(IPNV)",
 "Aquaculture establishments and transporters": "養殖施設およびキャリア",
 "Aquapp": "アクアップ",
-"Aquapp 3.0 (antes Cardumen). Las herramientas orientan; no sustituyen asesoría veterinaria, de ingeniería ni jurídica. Usa three.js (MIT) y la fuente Outfit (OFL).": "Aquapp 3.0(旧Cardumen)。 ツールガイドは、獣医、エンジニアリング、法的アドバイスを交換しません。 up.js (MIT) および Outfit (OFL) ソースを使用します。",
 "Aquapp estrena diseño. El anterior sigue en Ajustes, como «Cristal».": "アクアップはデザインを改革します。 以前の1つは「クリスタル」として調整されたままです。",
 "Aquapp necesita JavaScript activado.": "AquappはJavaScriptを有効にする必要があります。",
 "Aquapp · Acuicultura": "Aquapp・養殖",
@@ -2621,9 +2620,6 @@
 "Gaster": "ガスター",
 "Generaciones": "ジェネレーション",
 "Generación": "ジェネレーション",
-"Generado con Aquapp 3.0 el": "Aquapp 3.0で生成",
-"Generado con Aquapp 3.0 el {0} a partir de {1} registros guardados en este dispositivo.": "Aquapp 3.0で生成 {0} から {1} 私たちが話しているのはなんです。",
-"Generado con Aquapp 3.0. Resultado orientativo: verifica los datos de entrada y consulta a un profesional antes de decisiones de riesgo.": "Aquapp 3.0で生成される。 ガイダンスの結果:リスク決定の前に、専門家とのエントリーと相談をチェックします。",
 "General framework for environmental management: right to a healthy environment, environmental impact assessment and quality standards, which also apply to farms.": "環境管理のための一般的な枠組み: 健康環境、環境影響評価、品質基準、農場にも適用します。",
 "Genotipo AA": "遺伝子型AA",
 "Genotipo Aa": "Genotype Aaの特長",
@@ -6338,5 +6334,9 @@
 "≤ 0,01 mg/L": "≤ 0.01 mg/L",
 "≤ 0,1 mg/L": "≤ 0.1 mg/L",
 "≥ 5 mg/L; mortalidad a 3 mg/L": "≥5のmg/Lおよび3のmg/Lの死亡率",
-"农业农村部 (Ministerio de Agricultura y Asuntos Rurales) · autoridades pesqueras locales": "(農業・農村部省)"
+"农业农村部 (Ministerio de Agricultura y Asuntos Rurales) · autoridades pesqueras locales": "(農業・農村部省)",
+"Aquapp 3.1 (antes Cardumen). Las herramientas orientan; no sustituyen asesoría veterinaria, de ingeniería ni jurídica. Usa three.js (MIT) y la fuente Outfit (OFL).": "Aquapp 3.1(旧Cardumen) ツールガイド; 彼らは獣医、エンジニアリング、または法的アドバイスを交換しません。 up.js (MIT) と Outfit ソース (OFL) を使用します。",
+"Generado con Aquapp 3.1 el": "Aquapp 3.1で生成される",
+"Generado con Aquapp 3.1 el {0} a partir de {1} registros guardados en este dispositivo.": "Aquapp 3.1で生成される {0} から {1} このデバイスに保存されているレコード。",
+"Generado con Aquapp 3.1. Resultado orientativo: verifica los datos de entrada y consulta a un profesional antes de decisiones de riesgo.": "Aquapp 3.1 で生成される。 ガイダンスの結果:エントリーと相談データをリスク決定の前に専門家に確認します。"
 }

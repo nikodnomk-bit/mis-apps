@@ -435,7 +435,6 @@
 "Aquabirnavirus (IPNV)": "Aquabirnavirus (IPNV)",
 "Aquaculture establishments and transporters": "Aquaculture establishments and carriers",
 "Aquapp": "Aquapp",
-"Aquapp 3.0 (antes Cardumen). Las herramientas orientan; no sustituyen asesoría veterinaria, de ingeniería ni jurídica. Usa three.js (MIT) y la fuente Outfit (OFL).": "Aquapp 3.0 (formerly Cardumen). The tools guide and do not replace veterinary, engineering and legal advice. Use rise.js (MIT) and Outfit (OFL) source.",
 "Aquapp estrena diseño. El anterior sigue en Ajustes, como «Cristal».": "Aquapp Reforms Design. The previous one remains with Adjustments as \"Crystal.\"",
 "Aquapp necesita JavaScript activado.": "Aquapp needs JavaScript activated.",
 "Aquapp · Acuicultura": "Aquapp · Aquaculture",
@@ -2621,9 +2620,6 @@
 "Gaster": "Gaster",
 "Generaciones": "Generation",
 "Generación": "Generation",
-"Generado con Aquapp 3.0 el": "Generated with Aquapp 3.0",
-"Generado con Aquapp 3.0 el {0} a partir de {1} registros guardados en este dispositivo.": "Generated with Aquapp 3.0 {0} from {1} That's what we're talking about.",
-"Generado con Aquapp 3.0. Resultado orientativo: verifica los datos de entrada y consulta a un profesional antes de decisiones de riesgo.": "Generated with Aquapp 3.0. Guidance result: checks entry and consultation with a professional before risk decisions.",
 "General framework for environmental management: right to a healthy environment, environmental impact assessment and quality standards, which also apply to farms.": "General framework for environmental management: right to a healthy environment, environmental impact assessment and quality standards, which also apply to farms.",
 "Genotipo AA": "Genotype AA",
 "Genotipo Aa": "Genotype Aa",
@@ -6338,5 +6334,9 @@
 "≤ 0,01 mg/L": "≤ 0.01 mg / L",
 "≤ 0,1 mg/L": "≤ 0.1 mg / L",
 "≥ 5 mg/L; mortalidad a 3 mg/L": "≥ 5 mg / L and 3 mg / L mortality",
-"农业农村部 (Ministerio de Agricultura y Asuntos Rurales) · autoridades pesqueras locales": "(Ministry of Agriculture and Rural Affairs)"
+"农业农村部 (Ministerio de Agricultura y Asuntos Rurales) · autoridades pesqueras locales": "(Ministry of Agriculture and Rural Affairs)",
+"Aquapp 3.1 (antes Cardumen). Las herramientas orientan; no sustituyen asesoría veterinaria, de ingeniería ni jurídica. Usa three.js (MIT) y la fuente Outfit (OFL).": "Aquapp 3.1 (formerly Cardumen). The tools guide; they do not replace veterinary, engineering or legal advice. Use rise.js (MIT) and the Outfit source (OFL).",
+"Generado con Aquapp 3.1 el": "Generated with Aquapp 3.1 the",
+"Generado con Aquapp 3.1 el {0} a partir de {1} registros guardados en este dispositivo.": "Generated with Aquapp 3.1 the {0} from {1} records stored on this device.",
+"Generado con Aquapp 3.1. Resultado orientativo: verifica los datos de entrada y consulta a un profesional antes de decisiones de riesgo.": "Generated with Aquapp 3.1. Guidance result: verifies the entry and consultation data to a professional before risk decisions."
 }

@@ -435,7 +435,6 @@
 "Aquabirnavirus (IPNV)": "水生病毒(IPNV)",
 "Aquaculture establishments and transporters": "水产养殖企业和承运人",
 "Aquapp": "阿华普",
-"Aquapp 3.0 (antes Cardumen). Las herramientas orientan; no sustituyen asesoría veterinaria, de ingeniería ni jurídica. Usa three.js (MIT) y la fuente Outfit (OFL).": "阿夸普3.0(原卡杜门). 工具指导而不是替代兽医、工程和法律咨询。 使用rise.js(MIT)和Outfit(OFL)来源.",
 "Aquapp estrena diseño. El anterior sigue en Ajustes, como «Cristal».": "Aquapp改革设计. 前一款仍保留\"晶体\"的调整.",
 "Aquapp necesita JavaScript activado.": "Aquapp需要JavaScript启动.",
 "Aquapp · Acuicultura": "Aquapp 水产",
@@ -2621,9 +2620,6 @@
 "Gaster": "盖斯特",
 "Generaciones": "生成",
 "Generación": "生成",
-"Generado con Aquapp 3.0 el": "用 Aquapp 3.0 生成",
-"Generado con Aquapp 3.0 el {0} a partir de {1} registros guardados en este dispositivo.": "用 Aquapp 3.0 生成 {0} 从 {1} 师便打曰.",
-"Generado con Aquapp 3.0. Resultado orientativo: verifica los datos de entrada y consulta a un profesional antes de decisiones de riesgo.": "由Aquapp 3.0创造. 指导结果:在作出风险决定之前,检查输入并与专业人员协商。",
 "General framework for environmental management: right to a healthy environment, environmental impact assessment and quality standards, which also apply to farms.": "环境管理总框架:健康环境权、环境影响评估和质量标准,也适用于农场。",
 "Genotipo AA": "基因类型 AA",
 "Genotipo Aa": "热类型 Aa",
@@ -6338,5 +6334,9 @@
 "≤ 0,01 mg/L": "0.01毫克/升",
 "≤ 0,1 mg/L": "□ 0.1毫克/升",
 "≥ 5 mg/L; mortalidad a 3 mg/L": "* 5毫克/升和3毫克/升死亡率",
-"农业农村部 (Ministerio de Agricultura y Asuntos Rurales) · autoridades pesqueras locales": "(农业农村部负责) (二○○○年十二月)"
+"农业农村部 (Ministerio de Agricultura y Asuntos Rurales) · autoridades pesqueras locales": "(农业农村部负责) (二○○○年十二月)",
+"Aquapp 3.1 (antes Cardumen). Las herramientas orientan; no sustituyen asesoría veterinaria, de ingeniería ni jurídica. Usa three.js (MIT) y la fuente Outfit (OFL).": "阿夸普克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克 工具指南;不取代兽医、工程或法律咨询。 使用起重机.js(MIT)和外接源(OFL).",
+"Generado con Aquapp 3.1 el": "由Aquapp 3.1 创建",
+"Generado con Aquapp 3.1 el {0} a partir de {1} registros guardados en este dispositivo.": "由Aquapp 3.1 创建 {0} 从 {1} 存储于此设备的记录 。",
+"Generado con Aquapp 3.1. Resultado orientativo: verifica los datos de entrada y consulta a un profesional antes de decisiones de riesgo.": "由Aquapp 3.1所生成. 指导结果:在作出风险决定之前向专业人员核实输入和咨询数据。"
 }
