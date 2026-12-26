@@ -1,0 +1,34 @@
+name: Traducir Aquapp
+on:
+  push:
+    branches: [aquapp]
+    paths: ['cardumen-empaque/i18n/traducir.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  traducir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Extraer textos
+        run: |
+          mkdir -p /tmp/ex && cd /tmp/ex && npm init -y >/dev/null && npm i acorn acorn-walk >/dev/null
+          NODE_PATH=/tmp/ex/node_modules node $GITHUB_WORKSPACE/cardumen-empaque/i18n/extraer.js $GITHUB_WORKSPACE/cardumen /tmp/textos.json
+      - name: Traducir
+        run: |
+          pip install -q argostranslate
+          python cardumen-empaque/i18n/traducir.py /tmp/textos.json cardumen/i18n cardumen-empaque/i18n/cache
+      - name: Guardar traducciones
+        run: |
+          git config user.name "traductor"; git config user.email "traductor@users.noreply.github.com"
+          git add cardumen/i18n cardumen-empaque/i18n/cache
+          git commit -qm "Traducciones automáticas de Aquapp" || echo "sin cambios"
+          git pull -q --rebase origin aquapp && git push -q origin HEAD:aquapp
