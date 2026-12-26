@@ -1,1 +1,1 @@
-idioma:en,enfermedades,c/raceway,c/estanque,anatomia/tilapia,idioma:zh,enfermedades,idioma:pt,c/tanque
+anatomia/tilapia,anatomia/trucha,anatomia/salmon,anatomia/cachama,anatomia/bagre,anatomia/carpa,anatomia/pargo,anatomia/atun,anatomia/bocachico,anatomia/yamu,anatomia/pirarucu,anatomia/cobia
