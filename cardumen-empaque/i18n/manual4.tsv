@@ -1,0 +1,34 @@
+Buenos días, {0}	Good morning, {0}	Bom dia, {0}	Guten Morgen, {0}	早上好，{0}	おはようございます、{0}さん
+Buenas tardes, {0}	Good afternoon, {0}	Boa tarde, {0}	Guten Tag, {0}	下午好，{0}	こんにちは、{0}さん
+Buenas noches, {0}	Good evening, {0}	Boa noite, {0}	Guten Abend, {0}	晚上好，{0}	こんばんは、{0}さん
+Los menús y botones están revisados a mano. Las guías, normas, fichas y demás textos largos usan traducción automática y pueden tener errores: ante una duda, vuelve al español. Los números siguen con coma decimal.	Menus and buttons were translated by hand. Guides, regulations, sheets and other long texts use machine translation and may contain errors: if in doubt, switch back to Spanish. Numbers keep the decimal comma.	Os menus e botões foram traduzidos à mão. Guias, normas, fichas e outros textos longos usam tradução automática e podem ter erros: na dúvida, volte ao espanhol. Os números mantêm a vírgula decimal.	Menüs und Schaltflächen wurden von Hand übersetzt. Anleitungen, Vorschriften, Datenblätter und andere lange Texte sind maschinell übersetzt und können Fehler enthalten: Im Zweifel zurück zu Spanisch wechseln. Zahlen behalten das Dezimalkomma.	菜单和按钮为人工翻译。指南、法规、资料卡等长文本为机器翻译，可能有错误：如有疑问，请切换回西班牙语。数字仍使用逗号作小数点。	メニューとボタンは手作業で翻訳しています。ガイド、法令、資料などの長い文章は機械翻訳のため誤りがあることがあります。迷ったときはスペイン語に戻してください。数字の小数点はカンマのままです。
+Crea un lote para registrar agua, peso, alimento y mortalidad, y recibir alertas.	Create a batch to log water, weight, feed and mortality, and get alerts.	Crie um lote para registrar água, peso, ração e mortalidade, e receber alertas.	Lege eine Charge an, um Wasser, Gewicht, Futter und Mortalität zu erfassen und Warnungen zu erhalten.	创建一个批次，记录水质、体重、饲料和死亡率，并接收提醒。	ロットを作成して、水質・体重・給餌・死亡を記録し、アラートを受け取りましょう。
+Biomasa máxima	Maximum biomass	Biomassa máxima	Maximale Biomasse	最大生物量	最大バイオマス
+Largo útil	Useful length	Comprimento útil	Nutzlänge	有效长度	有効長
+Profundidad del agua	Water depth	Profundidade da água	Wassertiefe	水深	水深
+Secciones separadas por mallas	Sections separated by screens	Seções separadas por telas	Durch Gitter getrennte Abschnitte	由网隔开的分段数	網で仕切った区画数
+Caudal de entrada	Inflow	Vazão de entrada	Zufluss	进水流量	流入量
+Longitud de los peces	Fish length	Comprimento dos peixes	Fischlänge	鱼体长	魚の体長
+Criterio	Criterion	Critério	Kriterium	标准	基準
+Prudente (0,5 × longitud)	Conservative (0.5 × length)	Prudente (0,5 × comprimento)	Vorsichtig (0,5 × Länge)	保守（0.5 × 体长）	控えめ（0.5 × 体長）
+Intermedio (0,75 × longitud)	Intermediate (0.75 × length)	Intermediário (0,75 × comprimento)	Mittel (0,75 × Länge)	中等（0.75 × 体长）	中間（0.75 × 体長）
+Máximo (1 × longitud)	Maximum (1 × length)	Máximo (1 × comprimento)	Maximal (1 × Länge)	最大（1 × 体长）	最大（1 × 体長）
+Oxígeno del agua que entra, % de saturación	Inflow oxygen, % saturation	Oxigênio da água que entra, % de saturação	Sauerstoff im Zulauf, % Sättigung	进水溶氧饱和度 %	流入水の酸素飽和度（%）
+Uso de la capacidad	Capacity used	Uso da capacidade	Kapazitätsauslastung	容量使用率	容量の使用率
+Máximo por espacio	Maximum by space	Máximo por espaço	Maximum nach Raum	按空间的最大值	空間による最大
+Máximo por caudal	Maximum by flow	Máximo por vazão	Maximum nach Durchfluss	按流量的最大值	流量による最大
+Peso final	Final weight	Peso final	Endgewicht	终重	最終体重
+Peso objetivo	Target weight	Peso alvo	Zielgewicht	目标体重	目標体重
+Peces sembrados	Fish stocked	Peixes estocados	Besetzte Fische	放养鱼数	放流尾数
+Número de peces	Number of fish	Número de peixes	Anzahl Fische	鱼的数量	尾数
+Mortalidad	Mortality	Mortalidade	Mortalität	死亡率	死亡率
+Alcalinidad	Alkalinity	Alcalinidade	Alkalinität	碱度	アルカリ度
+Salinidad	Salinity	Salinidade	Salinität	盐度	塩分
+Caudal	Flow	Vazão	Durchfluss	流量	流量
+Profundidad	Depth	Profundidade	Tiefe	深度	水深
+Área	Area	Área	Fläche	面积	面積
+Costo	Cost	Custo	Kosten	成本	コスト
+Precio de venta	Sale price	Preço de venda	Verkaufspreis	售价	販売価格
+Proteína	Protein	Proteína	Protein	蛋白质	タンパク質
+Energía	Energy	Energia	Energie	能量	エネルギー
+Lote	Batch	Lote	Charge	批次	ロット
