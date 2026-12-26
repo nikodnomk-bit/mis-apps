@@ -1,1 +1,1 @@
-inicio,c/estanque,c/canal,c/tanque,c/desarenador,c/jaula,c/aforo,c/raceway,c/bocatoma
+c/estanque,c/canal,c/tanque,c/jaula,c/raceway,c/bocatoma

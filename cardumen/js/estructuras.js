@@ -30,12 +30,12 @@ const E2 = {
   conc: 'fill="var(--ink2)" fill-opacity=".22" stroke="var(--ink2)" stroke-width="1.2"',
   n: x => nf(x, x < 10 ? 2 : 1) + ' m',
   estanque(d) {
-    const H = d.h + d.bl, inn = d.z * H, ext = d.ze * H, ancho = inn + d.co + ext, W = 360, Hh = 190, e = Math.min((W - 60) / (ancho * 2 + 4), 120 / H), x0 = 30, y0 = 150;
-    const X = m => x0 + m * e, Y = m => y0 - m * e, dq = (o) => `${X(o)},${Y(0)} ${X(o + inn)},${Y(H)} ${X(o + inn + d.co)},${Y(H)} ${X(o + ancho)},${Y(0)}`;
-    const ag = `${X(0)},${Y(0)} ${X(d.z * d.h)},${Y(d.h)} ${X(-2)},${Y(d.h)} ${X(-2)},${Y(0)}`;
-    let g = `<rect x="0" y="${Y(0)}" width="${W}" height="${Hh - Y(0)}" ${E2.tierra}/><polygon points="${ag}" ${E2.agua}/><polygon points="${dq(0)}" ${E2.tierra}/>`;
-    g += DG.cota(X(inn), Y(H) - 12, X(inn + d.co), Y(H) - 12, 'Corona ' + E2.n(d.co)) + DG.cota(X(ancho) + 14, Y(0), X(ancho) + 14, Y(H), E2.n(H), 26, 4) + DG.cota(X(0), y0 + 16, X(ancho), y0 + 16, 'Base ' + E2.n(ancho), 0, 16);
-    g += DG.txt(X(-1.2), Y(d.h / 2), 'Agua ' + E2.n(d.h), 's') + DG.txt(X(inn / 2) - 6, Y(H / 2) - 8, `${nf(d.z, 1)}:1`, 's') + DG.txt(X(inn + d.co + ext / 2) + 8, Y(H / 2) - 8, `${nf(d.ze, 1)}:1`, 's') + DG.txt(X(d.z * d.h) + 4, Y(d.h) - 6, 'Borde libre ' + E2.n(d.bl), 's', 'start');
+    const H = d.h + d.bl, inn = d.z * H, ext = d.ze * H, ancho = inn + d.co + ext, W = 360, Hh = 200, x0 = 112, e = Math.min((W - x0 - 40) / ancho, 110 / H), y0 = 150;
+    const X = m => x0 + m * e, Y = m => y0 - m * e, dq = `${X(0)},${Y(0)} ${X(inn)},${Y(H)} ${X(inn + d.co)},${Y(H)} ${X(ancho)},${Y(0)}`;
+    let g = `<rect x="0" y="${Y(0)}" width="${W}" height="${Hh - Y(0)}" ${E2.tierra}/><polygon points="0,${Y(0)} ${X(0)},${Y(0)} ${X(d.z * d.h)},${Y(d.h)} 0,${Y(d.h)}" ${E2.agua}/><polygon points="${dq}" ${E2.tierra}/>`;
+    g += DG.cota(X(inn), Y(H) - 12, X(inn + d.co), Y(H) - 12, 'Corona ' + E2.n(d.co)) + DG.cota(X(ancho) + 12, Y(0), X(ancho) + 12, Y(H), '', 0, 0) + DG.txt(X(ancho) + 18, Y(H / 2) + 4, E2.n(H), 's', 'start') + DG.cota(X(0), y0 + 18, X(ancho), y0 + 18, 'Base ' + E2.n(ancho), 0, 16);
+    g += DG.cota(16, Y(0), 16, Y(d.h), '', 0, 0) + DG.txt(22, Y(d.h / 2) + 4, 'Agua ' + E2.n(d.h), 's', 'start') + DG.cota(16, Y(d.h), 16, Y(H), '', 0, 0) + DG.txt(22, Y(d.h + d.bl / 2) + 4, 'Borde libre ' + E2.n(d.bl), 's', 'start');
+    g += DG.txt(X(inn / 2) - 4, Y(H / 2) + 16, `${nf(d.z, 1)}:1`, 's', 'end') + DG.txt(X(inn + d.co + ext / 2) + 6, Y(H / 2) + 16, `${nf(d.ze, 1)}:1`, 's', 'start');
     return DG.svg(W, Hh, g, 'Corte del dique');
   },
   canal(d) {
@@ -43,14 +43,14 @@ const E2 = {
     const sec = `${X(-hb - d.z * (d.y + d.bl))},${Y(d.y + d.bl)} ${X(-hb)},${Y(0)} ${X(hb)},${Y(0)} ${X(hb + d.z * (d.y + d.bl))},${Y(d.y + d.bl)}`;
     let g = `<path d="M10 ${Y(d.y + d.bl)}L${X(-hb - d.z * (d.y + d.bl))} ${Y(d.y + d.bl)}L${X(-hb)} ${Y(0)}L${X(hb)} ${Y(0)}L${X(hb + d.z * (d.y + d.bl))} ${Y(d.y + d.bl)}L${W - 10} ${Y(d.y + d.bl)}L${W - 10} ${Hh}L10 ${Hh}z" ${E2.tierra}/>`;
     g += `<polygon points="${X(-hb - d.z * d.y)},${Y(d.y)} ${X(-hb)},${Y(0)} ${X(hb)},${Y(0)} ${X(hb + d.z * d.y)},${Y(d.y)}" ${E2.agua}/><polyline points="${sec}" fill="none" stroke="var(--ink2)" stroke-width="1.5"/>`;
-    g += DG.cota(X(-hb), yb + 14, X(hb), yb + 14, 'b = ' + E2.n(d.b), 0, 14) + DG.cota(X(hb + d.z * (d.y + d.bl)) + 16, Y(0), X(hb + d.z * (d.y + d.bl)) + 16, Y(d.y), 'y = ' + E2.n(d.y), 34, 4) + DG.cota(X(-hb - d.z * d.y), Y(d.y) - 10, X(hb + d.z * d.y), Y(d.y) - 10, 'Espejo ' + E2.n(d.b + 2 * d.z * d.y)) + DG.txt(X(-hb - d.z * (d.y + d.bl) / 2) - 16, Y((d.y + d.bl) / 2), `${nf(d.z, 1)}:1`, 's');
+    g += DG.cota(X(-hb), yb + 14, X(hb), yb + 14, 'b = ' + E2.n(d.b), 0, 14) + DG.cota(X(0), Y(0), X(0), Y(d.y), '', 0, 0) + DG.txt(X(0) + 6, Y(d.y / 2) + 4, 'y = ' + E2.n(d.y), 's', 'start') + DG.cota(X(-hb - d.z * d.y), Y(d.y) - 10, X(hb + d.z * d.y), Y(d.y) - 10, 'Espejo ' + E2.n(d.b + 2 * d.z * d.y)) + DG.txt(X(-hb - d.z * (d.y + d.bl) / 2) - 16, Y((d.y + d.bl) / 2), `${nf(d.z, 1)}:1`, 's');
     return DG.svg(W, Hh, g, 'Corte del canal');
   },
   tanque(d) {
     const W = 340, Hh = 170, e = Math.min(280 / d.D, 110 / (d.h * 1.2)), cx = W / 2, yb = 140, X = m => cx + m * e, Y = m => yb - m * e, R = d.D / 2, hp = d.h * 1.2;
     let g = `<rect x="${X(-R)}" y="${Y(d.h)}" width="${d.D * e}" height="${d.h * e}" ${E2.agua}/><path d="M${X(-R)} ${Y(hp)}L${X(-R)} ${Y(0)}L${X(R)} ${Y(0)}L${X(R)} ${Y(hp)}" fill="none" stroke="var(--ink2)" stroke-width="3"/>`;
     g += `<rect x="${X(-.08 * R) }" y="${Y(0) - 1}" width="${.16 * R * e}" height="8" fill="var(--ink2)"/><path d="M${X(R * .9)} ${Y(hp + .2)}L${X(R * .9)} ${Y(.15)}" stroke="var(--acc)" stroke-width="4"/>` + DG.flecha(X(R * .9) - 4, Y(d.h * .5), X(R * .6), Y(d.h * .5));
-    g += DG.cota(X(-R), yb + 16, X(R), yb + 16, 'D = ' + E2.n(d.D), 0, 14) + DG.cota(X(-R) - 14, Y(0), X(-R) - 14, Y(d.h), 'h = ' + E2.n(d.h), -30, 4) + DG.txt(cx, Y(0) - 8, 'Desagüe central', 's');
+    g += DG.cota(X(-R), yb + 16, X(R), yb + 16, 'D = ' + E2.n(d.D), 0, 14) + DG.cota(X(-R) + 12, Y(0), X(-R) + 12, Y(d.h), '', 0, 0) + DG.txt(X(-R) + 18, Y(d.h / 2) + 4, 'h = ' + E2.n(d.h), 's', 'start') + DG.txt(cx, Y(0) - 8, 'Desagüe central', 's');
     return DG.svg(W, Hh, g, 'Corte del tanque');
   },
   desarenador(d) {
@@ -64,7 +64,7 @@ const E2 = {
     const W = 340, Hh = 190, e = Math.min(240 / d.D, 130 / d.h), cx = W / 2, ys = 40, X = m => cx + m * e, Y = m => ys + m * e, R = d.D / 2;
     let g = `<rect x="0" y="${ys}" width="${W}" height="${Hh - ys}" ${E2.agua}/><rect x="${X(-R)}" y="${ys}" width="${d.D * e}" height="${d.h * e}" fill="none" stroke="var(--ink2)" stroke-width="1.5" stroke-dasharray="4 3"/><ellipse cx="${X(-R)}" cy="${ys}" rx="6" ry="4" fill="var(--acc)"/><ellipse cx="${X(R)}" cy="${ys}" rx="6" ry="4" fill="var(--acc)"/>`;
     const an = d.an * Math.PI / 180, lx = Math.min(70, (Hh - ys) / Math.tan(an) * .6); g += `<path d="M${X(R)} ${ys}L${X(R) + lx} ${ys + lx * Math.tan(an)}M${X(-R)} ${ys}L${X(-R) - lx} ${ys + lx * Math.tan(an)}" stroke="var(--ink)" stroke-width="1.5"/>` + DG.flecha(18, ys + 30, 60, ys + 30);
-    g += DG.cota(X(-R), ys - 14, X(R), ys - 14, 'D = ' + E2.n(d.D)) + DG.cota(X(R) + 10, Y(0), X(R) + 10, Y(d.h), 'Red ' + E2.n(d.h), 34, 4) + DG.txt(40, ys + 22, 'Corriente', 's');
+    g += DG.cota(X(-R), ys - 14, X(R), ys - 14, 'D = ' + E2.n(d.D)) + DG.cota(X(R) - 10, Y(0), X(R) - 10, Y(d.h), '', 0, 0) + DG.txt(X(R) - 16, Y(d.h / 2) + 4, 'Red ' + E2.n(d.h), 's', 'end') + DG.txt(40, ys + 22, 'Corriente', 's');
     return DG.svg(W, Hh, g, 'Corte de la jaula');
   },
   vertedero(d) {
@@ -84,7 +84,7 @@ const E2 = {
     return DG.svg(W, Hh, g, 'Planta del canal de corriente');
   },
   bocatoma(d) {
-    const W = 360, Hh = 190, Rw = Math.max(d.br, d.b * 3), e = Math.min(150 / Rw, 70 / (d.hr + .5)), x0 = 20, yr = 40, X = m => x0 + m * e, Y = m => yr + m * e;
+    const W = 360, Hh = 200, Rw = Math.max(d.br, d.b * 3), e = Math.min(70 / Rw, 260 / (d.b * 2.5)), x0 = 20, yr = 20, X = m => x0 + m * e, Y = m => yr + m * e;
     let g = `<rect x="0" y="${yr}" width="${W}" height="${Rw * e}" ${E2.agua}/>` + DG.flecha(30, yr + Rw * e / 2, 90, yr + Rw * e / 2) + DG.txt(60, yr + Rw * e / 2 - 8, 'Río', 's');
     const xo = W / 2 - d.b * e / 2, yo = yr + Rw * e; g += `<rect x="0" y="${yo}" width="${W}" height="10" ${E2.conc}/><rect x="${xo}" y="${yo}" width="${d.b * e}" height="10" fill="var(--c1)" fill-opacity=".6"/>`;
     for (let i = 1; i < d.nb + 1; i++) g += `<path d="M${xo + i * d.b * e / (d.nb + 1)} ${yo}l0 10" stroke="var(--ink)" stroke-width="1.5"/>`;
@@ -113,7 +113,7 @@ const E3 = {
       const k = new THREE.Group(); mm.position.set(0, 0, 0); k.add(mm); k.children[0].position.z = 0;
       const ct = new THREE.Group(); const p2 = prisma(sec.map(([x, y]) => [x - inn, y]), lon + 2 * (d.co + ext), M.tierra); p2.rotation.y = -Math.PI / 2; p2.position.z = off; const cont = new THREE.Group(); cont.add(p2); cont.rotation.y = rot; G.add(cont);
     });
-    const suelo = caja3(LH + 2 * (inn + d.co + ext) + 8, .04, AH + 2 * (inn + d.co + ext) + 8, M.pasto); suelo.position.y = -.06; G.add(suelo);
+    const suelo = caja3(LH + 2 * (inn + d.co + ext) + 8, .04, AH + 2 * (inn + d.co + ext) + 8, M.pasto); suelo.position.y = -.06; suelo.userData.nofit = 1; G.add(suelo);
     return G;
   },
   canal(d, M) {
@@ -146,7 +146,7 @@ const E3 = {
     [0, .5].forEach(o => { const a = new THREE.Mesh(new THREE.TorusGeometry(R + o * tr * 3, tr, 12, 96), M.flot); a.rotation.x = Math.PI / 2; a.position.y = .05; G.add(a); });
     const red = new THREE.Mesh(new THREE.CylinderGeometry(R, R, d.h, 48, Math.max(4, Math.round(d.h)), true), M.red); red.position.y = -d.h / 2; G.add(red);
     const fondo = new THREE.Mesh(new THREE.CircleGeometry(R, 32), M.red); fondo.rotation.x = Math.PI / 2; fondo.position.y = -d.h; G.add(fondo);
-    const sup = new THREE.Mesh(new THREE.CircleGeometry(R * 3.2, 64), M3('#2e8fb3', { r: .1, op: .35, ds: true })); sup.rotation.x = -Math.PI / 2; G.add(sup);
+    const sup = new THREE.Mesh(new THREE.CircleGeometry(R * 3.2, 64), M3('#2e8fb3', { r: .1, op: .35, ds: true })); sup.rotation.x = -Math.PI / 2; sup.userData.nofit = 1; G.add(sup);
     const an = d.an * Math.PI / 180, prof = d.h * 1.6, Lh = prof / Math.tan(an);
     for (let i = 0; i < d.nl; i++) { const t = i / d.nl * Math.PI * 2 + .3, p0 = new THREE.Vector3(Math.cos(t) * R, 0, Math.sin(t) * R), p1 = new THREE.Vector3(Math.cos(t) * (R + Lh), -prof, Math.sin(t) * (R + Lh)); const g = new THREE.BufferGeometry().setFromPoints([p0, p1]); G.add(new THREE.Line(g, new THREE.LineBasicMaterial({ color: '#222' }))); const an2 = caja3(.6, .4, .6, M.metal); an2.position.copy(p1); G.add(an2); }
     return G;
@@ -181,7 +181,7 @@ const E3 = {
     for (let i = 1; i <= d.nb; i++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(.015, .015, d.a, 6), M.metal); b.position.set(-d.b / 2 + d.b * i / (d.nb + 1), .15 + d.a / 2, t / 2); G.add(b); }
     const Lc = Math.max(3, d.b * 5), ca = caja3(d.b, d.a * .8, Lc, M.agua); ca.position.set(0, .15 + d.a * .4, t + Lc / 2); G.add(ca);
     [-1, 1].forEach(s => { const p = caja3(.15, d.a + .4, Lc, M.conc); p.position.set(s * (d.b / 2 + .075), (d.a + .4) / 2, t + Lc / 2); G.add(p); });
-    const so = caja3(Lr, .1, Rw + Lc + 2, M.pasto); so.position.set(0, -.25, (Lc - Rw) / 2); G.add(so);
+    const so = caja3(Lr, .1, Rw + Lc + 2, M.pasto); so.position.set(0, -.25, (Lc - Rw) / 2); so.userData.nofit = 1; G.add(so);
     return G;
   }
 };
@@ -206,7 +206,7 @@ const Est = {
     if (this.rd) return true; if (typeof THREE === 'undefined') return false; const cv = $('.m3 canvas', this.el); let rd; try { rd = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { $('.m3 p', this.el).textContent = 'Tu dispositivo no puede mostrar el modelo 3D. Usa la vista 2D.'; return false; }
     this.rd = rd; rd.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); const es = this.es = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(38, 1, .05, 5000);
     es.add(new THREE.HemisphereLight('#eaf4ff', '#6b5a44', 1.6)); const l = new THREE.DirectionalLight('#fff3dd', 1.8); l.position.set(5, 9, 6); es.add(l);
-    this.orb = { th: .7, ph: 1.05, r: 10 }; const pt = new Map(); let d0 = 0;
+    this.orb = { th: .7, ph: .95, r: 10 }; const pt = new Map(); let d0 = 0;
     cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); pt.set(e.pointerId, [e.clientX, e.clientY]); if (pt.size === 2) { const [a, b] = [...pt.values()]; d0 = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
     cv.addEventListener('pointermove', e => { if (!pt.has(e.pointerId)) return; const p = pt.get(e.pointerId); if (pt.size === 1) { this.orb.th -= (e.clientX - p[0]) * .008; this.orb.ph = cl(this.orb.ph - (e.clientY - p[1]) * .006, .15, 1.52); } pt.set(e.pointerId, [e.clientX, e.clientY]); if (pt.size === 2) { const [a, b] = [...pt.values()], dd = Math.hypot(a[0] - b[0], a[1] - b[1]); if (d0) this.orb.r = cl(this.orb.r * d0 / dd, this.r0 * .25, this.r0 * 3); d0 = dd; } this.dib(); });
     const fin = e => { pt.delete(e.pointerId); d0 = 0; }; cv.addEventListener('pointerup', fin); cv.addEventListener('pointercancel', fin);
@@ -215,7 +215,7 @@ const Est = {
   },
   poner3() {
     if (!this.el || !this.d || !this.iniciar3()) return; if (this.g) { this.es.remove(this.g); this.g.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
-    this.g = E3[this.d.t](this.d, MAT()); this.es.add(this.g); const b = new THREE.Box3().setFromObject(this.g), s = b.getSize(new THREE.Vector3()); this.c = b.getCenter(new THREE.Vector3()); this.r0 = Math.max(s.x, s.y * 1.6, s.z) * 1.25; this.orb.r = this.r0; this.dib();
+    this.g = E3[this.d.t](this.d, MAT()); this.es.add(this.g); const b = new THREE.Box3(); this.g.children.forEach(o => { if (!o.userData.nofit) b.expandByObject(o); }); const sf = b.getBoundingSphere(new THREE.Sphere()); this.c = sf.center; const asp = Math.min(1, (this.rd.domElement.clientWidth || 1) / (this.rd.domElement.clientHeight || 1)); this.r0 = sf.radius / Math.sin(19 * Math.PI / 180) / Math.max(.6, asp) * 1.02; this.orb.r = this.r0; this.dib();
   },
   dib() {
     if (!this.rd || !this.g) return; const cv = this.rd.domElement, w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; this.rd.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix();
