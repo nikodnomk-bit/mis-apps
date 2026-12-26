@@ -27,3 +27,10 @@ if (!a.includes('HuellaPlugin')) {
   fs.writeFileSync(ma, a);
 }
 console.log('Entrada con huella agregada al proyecto Android');
+/* Versión de la APK: el código de versión sube con cada compilación para que cada APK se instale encima de la anterior */
+const raizE = path.join(__dirname, '..'), bg = path.join(raizE, 'android', 'app', 'build.gradle');
+if (fs.existsSync(bg)) {
+  const info = JSON.parse(fs.readFileSync(path.join(raizE, 'package.json'), 'utf8')), cod = 300 + (+process.env.GITHUB_RUN_NUMBER || 0);
+  let g = fs.readFileSync(bg, 'utf8').replace(/versionCode\s+\d+/, 'versionCode ' + cod).replace(/versionName\s+"[^"]*"/, `versionName "${info.version}"`);
+  fs.writeFileSync(bg, g); console.log('Versión', info.version, 'código', cod);
+}

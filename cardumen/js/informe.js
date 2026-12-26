@@ -36,7 +36,7 @@ function infCalc(id) {
   <section><h2>Interpretación</h2>${recs(r.c)}</section>
   <section><h2>Datos de entrada</h2><div class="dosc">${tb(cor.slice(0, mi))}${cor.length > mi ? tb(cor.slice(mi)) : ''}</div>${lar.map(i => `<p style="margin-top:10px;overflow-wrap:anywhere"><span style="color:var(--ink2)">${esc(i.l)}:</span> ${esc(val(i))}</p>`).join('')}</section>
   <section><h2>Método</h2>${c.M && c.M[v.met] ? `<p><b>${esc(c.M[v.met].n)}.</b> ${c.M[v.met].cu}</p>` : ''}${c.e.filter(e => !e[2] || e[2].includes(v.met)).map(([e, t]) => `<div class="ecu">${ecu(e)}</div>${t ? `<p class="mini" style="color:var(--ink2)">${t}</p>` : ''}`).join('')}${r.nota ? `<p class="mini" style="margin-top:8px">${r.nota}</p>` : ''}</section>
-  <section><h2>Referencias</h2><ul class="mini">${c.ref.map(k => `<li>${esc(REF[k] || k)}</li>`).join('')}</ul></section><footer>Generado con Aquapp 3.0. Resultado orientativo: verifica los datos de entrada y consulta a un profesional antes de decisiones de riesgo.</footer>`, r.g || [], `informe-${id}-${hoy()}`);
+  <section><h2>Referencias</h2><ul class="mini">${c.ref.map(k => `<li>${esc(REF[k] || k)}</li>`).join('')}</ul></section><footer>Generado con Aquapp 3.1. Resultado orientativo: verifica los datos de entrada y consulta a un profesional antes de decisiones de riesgo.</footer>`, r.g || [], `informe-${id}-${hoy()}`);
 }
 function infLote(id) {
   const l = Ses.d.lotes.find(x => x.id === id); if (!l) return ir('datos'); const e = ESP[l.sp] || ESP.tilapia, R = l.reg, D = f => Math.round((new Date(f) - new Date(l.f)) / 864e5), w = ultR(l, 'w'), p = w ? w.w : l.w, viv = vivos(l), B = viv * p / 1000, al = R.reduce((s, r) => s + (r.a || 0), 0), g = B - l.N * l.w / 1000, A = alertas().filter(a => a[2] === id), S = viv / l.N * 100;
@@ -48,5 +48,5 @@ function infLote(id) {
   <section><h2>Desempeño</h2><table>${[['Animales vivos', viv, '', null, 0], ['Supervivencia', S, '%', S >= 85 ? 'good' : S >= 70 ? 'warning' : 'serious', 1], ['Peso promedio', p, 'g'], ['Densidad', B / l.V, 'kg/m³'], ['Alimento entregado', al, 'kg', null, 1], ['Factor de conversión', al && g > 0 ? al / g : null, '', al && g > 0 ? (al / g <= e.fca * 1.1 ? 'good' : 'warning') : null]].map(filaE).join('')}</table></section>
   <section id="grafs"><h2>Evolución</h2></section>${A.length ? `<section><h2>Requiere atención</h2>${recs(A.map(a => [a[0], esc(a[1])]))}</section>` : ''}
   ${rs.length ? `<section><h2>Resumen de registros</h2><table><tr><th>Variable</th><th class="d">Datos</th><th class="d">Mínimo</th><th class="d">Media</th><th class="d">Máximo</th></tr>${rs.map(x => `<tr><td>${x[0]}</td>${x.slice(1).map((y, i) => `<td class="d">${nf(y, i ? null : 0)}</td>`).join('')}</tr>`).join('')}</table></section>` : ''}
-  <footer>Generado con Aquapp 3.0 el ${fechaL()} a partir de ${R.length} registros guardados en este dispositivo.</footer>`, gs, `informe-lote-${hoy()}`);
+  <footer>Generado con Aquapp 3.1 el ${fechaL()} a partir de ${R.length} registros guardados en este dispositivo.</footer>`, gs, `informe-lote-${hoy()}`);
 }

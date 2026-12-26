@@ -1,7 +1,7 @@
 {
   "name": "cardumen",
   "productName": "Aquapp",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Aquapp: entiende y simula tu cultivo (antes Cardumen)",
   "author": "nikodnomk-bit",
   "private": true,
