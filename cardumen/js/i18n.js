@@ -1,7 +1,7 @@
 /* Idioma de la app. Los textos se escriben en español y se traducen al pintarse, con los diccionarios de i18n/xx.js
    (interfaz revisada a mano y textos largos con traducción automática). Se carga solo el idioma elegido. */
 'use strict';
-const T18 = {};
+const T18 = {}, T18M = {}; /* T18: traducción automática · T18M: textos revisados a mano, con prioridad */
 const IDIOMAS_APP = [['es', 'Español'], ['en', 'English'], ['pt', 'Português'], ['de', 'Deutsch'], ['zh', '中文'], ['ja', '日本語']];
 const Tr = {
   l: 'es', d: null, pat: [], ok: new WeakMap(),
@@ -14,8 +14,9 @@ const Tr = {
   poner(l, ini) {
     const antes = this.l; this.l = l; try { Alm.set('idioma', l); } catch (e) { } document.documentElement.lang = l === 'zh' ? 'zh-Hans' : l;
     if (l === 'es') { this.d = null; if (!ini && antes !== 'es') location.reload(); return; }
-    const ya = () => { if (this.l !== l) return; this.d = T18[l] || {}; this.prep(); this.nodo(document.body); };
-    if (T18[l]) ya(); else { const s = document.createElement('script'); s.src = 'i18n/' + l + '.js'; s.onload = ya; s.onerror = () => { if (typeof aviso === 'function') aviso('No se encontró la traducción. Sigue en español.'); }; document.head.append(s); }
+    const ya = () => { if (this.l !== l) return; this.d = Object.assign({}, T18[l] || {}, T18M[l] || {}); if (!Object.keys(this.d).length) { if (typeof aviso === 'function') aviso('No se encontró la traducción. Sigue en español.'); this.d = null; return; } this.prep(); this.nodo(document.body); };
+    const carga = (src, sig) => { const s = document.createElement('script'); s.src = src; s.onload = s.onerror = sig; document.head.append(s); };
+    if (T18M[l] || T18[l]) ya(); else carga('i18n/m-' + l + '.js', () => carga('i18n/' + l + '.js', ya));
   },
   prep() {
     const esc2 = p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
