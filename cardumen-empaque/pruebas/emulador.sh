@@ -20,15 +20,8 @@ echo "== Instalando la versión anterior"; adb install viejo/*.apk || { echo "FA
 adb shell dumpsys package $PKG | grep -E "versionCode|versionName" | head -2
 abrir; foto 1-anterior-inicio
 X=$(ui); echo "$X" | grep -o 'text="[^"]*"' | head -40
-P=$(echo "$X" | python3 -c "
-import re,sys
-x=sys.stdin.read(); ns=re.findall(r'<node [^>]*>', x); vis=False
-for n in ns:
-  if 'text=\"Nombre\"' in n: vis=True; continue
-  if vis and ('EditText' in n or 'focusable=\"true\"' in n):
-    b=re.search(r'bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"', n); a=list(map(int,b.groups())); print((a[0]+a[2])//2, (a[1]+a[3])//2); break
-"); echo "campo: $P"; echo "$X" | grep -o '<node [^>]*>' | grep -A3 'text="Nombre"' | head -4
-if [ -n "$P" ]; then adb shell input tap $P; sleep 1; adb shell input text "Prueba"; sleep 1; adb shell input keyevent 111 2>/dev/null; fi
+P=$(echo "$X" | centro 'text="Nombre"'); echo "campo (rótulo Nombre): $P"
+if [ -n "$P" ]; then adb shell input tap $P; sleep 2; adb shell input text "Prueba"; sleep 1; X2=$(ui); echo "$X2" | grep -o 'text="Prueba"' | head -1; sleep 1; adb shell input keyevent 111 2>/dev/null; fi
 sleep 1; X=$(ui); B=$(echo "$X" | centro 'text="Crear y entrar"|content-desc="Crear y entrar"'); echo "botón: $B"
 [ -n "$B" ] && adb shell input tap $B; sleep 6; foto 2-anterior-con-perfil
 X=$(ui); echo "$X" | grep -o 'text="[^"]*"' | head -30
