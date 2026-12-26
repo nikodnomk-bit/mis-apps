@@ -370,3 +370,30 @@ html.claro[data-estilo=instrumento] .kpi.g b{color:var(--ink)}
 @media(min-width:960px){[data-estilo=instrumento] main{max-width:1480px;padding:22px 24px 40px}[data-estilo=instrumento] .nav a{border-radius:var(--r)}}
 @media print{.noimp{display:none!important}html,body{background:#fff!important}.marco{display:block!important}main:has(.inf){padding:0!important;max-width:none!important}main>*{animation:none!important}}
 #el{scroll-margin-top:70px}
+
+/* ---- Aquapp 3.0: inicio sin recuadros, selector de métodos y guía ---- */
+.secs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,124px),1fr));gap:6px 10px}
+.sec2{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px 6px 14px;text-align:center;text-decoration:none;color:var(--ink);border-radius:var(--r);transition:transform .2s,color .2s}
+.sec2 .ic{width:58px;height:58px;stroke-width:1.25;color:var(--acc)}
+html.claro .sec2 .ic{color:var(--ink)}
+.sec2:nth-child(3n+2) .ic{color:var(--acc2)}
+.sec2 span{font-size:1rem;font-weight:500;line-height:1.2}
+.sec2:hover{transform:translateY(-3px)}.sec2:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+html[data-densidad=compacta] .sec2 .ic{width:46px;height:46px}
+.c.met select{font-weight:500}
+.metinfo .mi{margin-top:10px;padding:12px 14px;border-left:3px solid var(--acc);background:color-mix(in srgb,var(--card2) 70%,transparent);border-radius:calc(var(--r)*.6)}
+.metinfo .mi p{margin:0 0 8px;color:var(--ink)}
+.metinfo dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:.86rem}
+.metinfo dt{color:var(--ink2)}.metinfo dd{margin:0;color:var(--ink)}
+.metusado{display:flex;align-items:center;gap:6px;color:var(--ink2)}.metusado .ic{width:16px;height:16px}.metusado b{color:var(--ink);font-weight:500}
+.guia .pasos{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.guia .paso h3{display:flex;align-items:center;gap:8px;margin-bottom:6px}.guia .paso h3 .ic{width:20px;height:20px;color:var(--acc)}
+html.claro .guia .paso h3 .ic{color:var(--ink)}
+.guia .paso p{margin:0;color:var(--ink2);line-height:1.55}
+.guia table td:first-child{color:var(--ink)}.guia table td{vertical-align:top}
+.resumen .kp{font-size:1.45rem}
+.mu-oceano{background:linear-gradient(160deg,#0f4a63,#071c2c);border-radius:14px;color:#eaf6fb}.mu-oceano i{height:7px;border-radius:9px;background:#7fe0d0;opacity:.85}.mu-oceano b{font-weight:500}
+.mu-laboratorio{background:#ffffff;color:#141a26;border:1px solid #cfd6e2}.mu-laboratorio b{font-family:system-ui,sans-serif;font-weight:500}.mu-laboratorio i{background:#35bdb0;height:2px}
+.mu-terminal{background:#05070d;color:#7aa2ff;border-radius:0}.mu-terminal b{font-family:ui-monospace,Consolas,monospace;font-weight:400}.mu-terminal i{background:#5ef0c8;height:2px}
+.mu-calido{background:radial-gradient(circle at 70% 20%,#4a2a10,#120e0b);color:#fbf4ec}.mu-calido b{font-family:Georgia,Cambria,serif;font-weight:400}.mu-calido i{background:#ffb454}
+.mu-sereno{background:#edf3ee;color:#132218;border-radius:16px}.mu-sereno i{background:#2e7d3d;height:5px;border-radius:5px}

@@ -1,8 +1,8 @@
 {
   "name": "cardumen",
-  "productName": "Cardumen",
-  "version": "2.0.0",
-  "description": "Cardumen: calculo, simulacion, fisiologia 3D y legislacion acuicola",
+  "productName": "Aquapp",
+  "version": "3.0.0",
+  "description": "Aquapp: entiende y simula tu cultivo (antes Cardumen)",
   "author": "nikodnomk-bit",
   "private": true,
   "main": "electron/main.js",
@@ -24,7 +24,7 @@
   },
   "build": {
     "appId": "co.cardumen.app",
-    "productName": "Cardumen",
+    "productName": "Aquapp",
     "icon": "assets/icono-windows.png",
     "directories": {
       "output": "salida"
@@ -38,11 +38,11 @@
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "shortcutName": "Cardumen",
-      "artifactName": "Cardumen-${version}-instalador.${ext}"
+      "shortcutName": "Aquapp",
+      "artifactName": "Aquapp-${version}-instalador.${ext}"
     },
     "portable": {
-      "artifactName": "Cardumen-${version}-portable.exe"
+      "artifactName": "Aquapp-${version}-portable.exe"
     }
   }
 }

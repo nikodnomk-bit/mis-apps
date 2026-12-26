@@ -1,6 +1,6 @@
 {
   "appId": "co.cardumen.app",
-  "appName": "Cardumen",
+  "appName": "Aquapp",
   "webDir": "www",
   "backgroundColor": "#4A554C",
   "android": { "allowMixedContent": false }

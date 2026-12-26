@@ -1,7 +1,7 @@
 {
-  "name": "Cardumen · Acuicultura",
-  "short_name": "Cardumen",
-  "description": "Cálculo, simulación, fisiología 3D y legislación acuícola",
+  "name": "Aquapp · Acuicultura",
+  "short_name": "Aquapp",
+  "description": "Entiende y simula tu cultivo",
   "lang": "es",
   "start_url": "./index.html",
   "scope": "./",

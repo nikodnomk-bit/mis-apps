@@ -79,6 +79,14 @@ const G = {
     return el;
   },
 
+  /* Dona con leyenda: o:{t, d:[{n, v, c}], u, centro} */
+  dona(o) {
+    const el = document.createElement('div'); el.className = 'gr'; const T = o.d.reduce((s, d) => s + Math.max(0, d.v), 0) || 1; let a0 = -Math.PI / 2;
+    const arcs = o.d.filter(d => d.v > 0).map((d, i) => { const a1 = a0 + d.v / T * Math.PI * 2 - (o.d.length > 1 ? .02 : 0), big = a1 - a0 > Math.PI ? 1 : 0, P = (a, r) => `${(80 + r * Math.cos(a)).toFixed(2)} ${(80 + r * Math.sin(a)).toFixed(2)}`, x = `<path d="M${P(a0, 62)}A62 62 0 ${big} 1 ${P(a1, 62)}" fill="none" stroke="${colS(d.c == null ? i : d.c)}" stroke-width="20"/>`; a0 += d.v / T * Math.PI * 2; return x; }).join('');
+    el.innerHTML = (o.t ? `<h3 style="margin-bottom:10px">${esc(o.t)}</h3>` : '') + `<div class="fila wrap" style="gap:18px;align-items:center"><svg viewBox="0 0 160 160" style="width:150px;flex:none" role="img" aria-label="${esc(o.t || '')}">${arcs}<text x="80" y="84" text-anchor="middle" style="font-size:22px;fill:var(--ink);font-weight:500">${esc(o.centro != null ? String(o.centro) : nf(T))}</text></svg><div class="pila" style="gap:6px;flex:1;min-width:150px">${o.d.map((d, i) => `<div class="fila entre mini"><span class="fila" style="gap:8px"><i style="width:10px;height:10px;border-radius:50%;background:${colS(d.c == null ? i : d.c)}"></i>${esc(d.n)}</span><span class="num">${nf(d.v)} ${esc(o.u || '')} · ${nf(d.v / T * 100, 0)} %</span></div>`).join('')}</div></div>`;
+    return el;
+  },
+
   /* Medidor radial con zonas: o:{v,a,b,z:[[hasta,estado]],n,u} */
   medidor(o) {
     const el = document.createElement('div'); el.className = 'gr';

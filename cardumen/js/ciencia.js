@@ -2,7 +2,7 @@
 'use strict';
 const Q = {
   /* --- agua --- */
-  pKa: T => 0.09018 + 2729.92 / (T + 273.15),                                   // Emerson et al. 1975
+  pKa: T => 0.09018 + 2729.92 / (T + 273.2),                                    // Emerson et al. 1975 (273,2 como en sus tablas y en el procedimiento FDEP)
   fNH3: (T, pH) => 1 / (1 + 10 ** (Q.pKa(T) - pH)),
   presion: h => (1 - 2.25577e-5 * h) ** 5.25588,                                  // atm, atmósfera estándar
   odSat(T, S = 0, h = 0) {                                                       // mg/L, Benson y Krause

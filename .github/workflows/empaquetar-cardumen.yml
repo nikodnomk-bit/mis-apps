@@ -1,4 +1,4 @@
-name: Empaquetar Cardumen (Android y Windows)
+name: Empaquetar Aquapp (Android y Windows)
 
 on:
   push:
@@ -36,17 +36,18 @@ jobs:
           node copiar.js
           npx cap add android
           npx cap sync android
+          node nativo/instalar.js
       - name: Poner el ícono de la app
         run: npx capacitor-assets generate --android --iconBackgroundColor '#363F39' --iconBackgroundColorDark '#363F39' --splashBackgroundColor '#4A554C' --splashBackgroundColorDark '#4A554C'
       - name: Compilar APK
         working-directory: cardumen-empaque/android
         run: ./gradlew assembleDebug --no-daemon
       - name: Renombrar APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Cardumen.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Aquapp.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Cardumen-android
-          path: cardumen-empaque/Cardumen.apk
+          name: Aquapp-android
+          path: cardumen-empaque/Aquapp.apk
 
   windows:
     runs-on: windows-latest
@@ -66,6 +67,6 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
       - uses: actions/upload-artifact@v4
         with:
-          name: Cardumen-windows
+          name: Aquapp-windows
           path: |
             cardumen-empaque/salida/*.exe

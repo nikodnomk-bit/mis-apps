@@ -1,4 +1,4 @@
-/* Cardumen — núcleo: utilidades, almacenamiento local, cuentas y apariencia */
+/* Aquapp (antes Cardumen) — núcleo: utilidades, almacenamiento local, cuentas y apariencia */
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -42,7 +42,7 @@ const ICONOS = {
   enlace: '<path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/>', comparar: '<rect x="3.500" y="5" width="7" height="14" rx="2"/><rect x="13.500" y="5" width="7" height="14" rx="2"/>',
   idioma: '<path d="M4 6h9M8.500 4v2M11 6c-1 4-3.500 6.500-7 8M6 9c1.500 2.500 3 3.800 5.500 5M12.500 20l4-9.500 4 9.500M14 17h5"/>',
   salir: '<path d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9"/>', calc: '<rect x="5" y="3.500" width="14" height="17" rx="2.500"/><path d="M8.500 7.500h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16h.01M12 16h.01M15.500 16h.01"/>',
-  play: '<path d="M8 5.500v13l10.500-6.500z"/>', candado: '<rect x="5" y="10.500" width="14" height="9.500" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/>', micro: '<circle cx="12" cy="12" r="5"/><path d="M12 7V3M12 21v-4M7 12H3M21 12h-4M8.500 8.500 5.600 5.600M18.400 18.400l-2.900-2.900M15.500 8.500l2.900-2.900M5.600 18.400l2.900-2.900"/>'
+  play: '<path d="M8 5.500v13l10.500-6.500z"/>', huella: '<path d="M7.500 19.500c1.500-2.300 2-4.600 2-7.500a2.500 2.500 0 0 1 5 0c0 2.200-.300 4.200-1 6"/><path d="M5 16.500c.700-1.400 1-2.800 1-4.500a6 6 0 0 1 10.500-4"/><path d="M18 10c.300 1 .500 2 .500 3 0 2.400-.500 4.700-1.500 6.700"/><path d="M12 12c0 3-.700 5.800-2.200 8"/>', candado: '<rect x="5" y="10.500" width="14" height="9.500" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/>', micro: '<circle cx="12" cy="12" r="5"/><path d="M12 7V3M12 21v-4M7 12H3M21 12h-4M8.500 8.500 5.600 5.600M18.400 18.400l-2.900-2.900M15.500 8.500l2.900-2.900M5.600 18.400l2.900-2.900"/>'
 };
 const ic = (n, c = '') => `<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${ICONOS[n] || ''}</svg>`;
 
@@ -118,7 +118,12 @@ const ESTILOS = {
   esencial: { n: 'Esencial', d: 'Líneas finas, aire y números grandes', p: { tema: 'grafito', op: 100, blur: 0, radio: 6, fondo: 'liso', fuente: 'outfit', densidad: 'comoda' } },
   cristal: { n: 'Cristal', d: 'El diseño original, con tarjetas de vidrio', p: { tema: 'salvia', op: 88, blur: 18, radio: 22, fondo: 'resplandor', fuente: 'outfit', densidad: 'comoda' } },
   editorial: { n: 'Editorial', d: 'Serif y papel, como una publicación', p: { tema: 'papel', op: 100, blur: 0, radio: 2, fondo: 'liso', fuente: 'outfit', densidad: 'comoda' } },
-  instrumento: { n: 'Instrumento', d: 'Denso y técnico, para pantallas grandes', p: { tema: 'marino', op: 100, blur: 0, radio: 4, fondo: 'liso', fuente: 'outfit', densidad: 'compacta' } }
+  instrumento: { n: 'Instrumento', d: 'Denso y técnico, para pantallas grandes', p: { tema: 'marino', op: 100, blur: 0, radio: 4, fondo: 'liso', fuente: 'outfit', densidad: 'compacta' } },
+  oceano: { n: 'Océano', b: 'cristal', d: 'Vidrio sobre ondas de agua profunda', p: { tema: 'abisal', op: 78, blur: 16, radio: 20, fondo: 'ondas', fuente: 'outfit', densidad: 'comoda' } },
+  laboratorio: { n: 'Laboratorio', b: 'esencial', d: 'Limpio y clínico, letra del sistema', p: { tema: 'atenea', op: 100, blur: 0, radio: 10, fondo: 'liso', fuente: 'sistema', densidad: 'comoda' } },
+  terminal: { n: 'Terminal', b: 'instrumento', d: 'Monoespaciada y sin esquinas', p: { tema: 'medianoche', op: 100, blur: 0, radio: 0, fondo: 'liso', fuente: 'mono', densidad: 'compacta' } },
+  calido: { n: 'Cálido', b: 'editorial', d: 'Serif, ámbar y luz de tarde', p: { tema: 'brasa', op: 94, blur: 6, radio: 10, fondo: 'resplandor', fuente: 'serif', densidad: 'comoda' } },
+  sereno: { n: 'Sereno', b: 'esencial', d: 'Mucho aire, esquinas suaves y verde', p: { tema: 'bosque', op: 100, blur: 0, radio: 16, fondo: 'resplandor', fuente: 'outfit', densidad: 'comoda' } }
 };
 const AJ0 = { estilo: 'esencial', modo: 'oscuro', acento: '', letra: 16, foto: '', quieto: false, especie: 'tilapia', modelo: '', ...ESTILOS.esencial.p };
 const D0 = () => ({ aj: { ...AJ0 }, lotes: [], guardados: [], entradas: {}, recientes: [], ley: {} });
@@ -128,7 +133,7 @@ const Ses = {
   cargar(u) {
     this.u = u; const g = Alm.get('datos:' + u.id, null), b = D0();
     this.d = g ? { ...b, ...g, aj: { ...b.aj, ...g.aj } } : b;
-    if (g && !(g.aj || {}).estilo) { Object.assign(this.d.aj, { estilo: 'esencial', acento: '', ...ESTILOS.esencial.p }); setTimeout(() => aviso('Cardumen 2.0 estrena diseño. El anterior sigue en Ajustes, como «Cristal».'), 900); this.u && setTimeout(() => this.guardar(), 0); }
+    if (g && !(g.aj || {}).estilo) { Object.assign(this.d.aj, { estilo: 'esencial', acento: '', ...ESTILOS.esencial.p }); setTimeout(() => aviso('Aquapp estrena diseño. El anterior sigue en Ajustes, como «Cristal».'), 900); this.u && setTimeout(() => this.guardar(), 0); }
     Alm.set('activa', u.id); aplicar();
   },
   guardar() { if (this.u) return Alm.set('datos:' + this.u.id, this.d); },
@@ -153,10 +158,27 @@ const Ses = {
     if (!u || await derivar(cod.trim().toUpperCase(), u.sal, u.alg) !== u.r) throw Error('El código de recuperación no coincide.');
     u.h = await derivar(nueva, u.sal, u.alg); Alm.set('usuarios', us); this.cargar(u);
   },
+  /* Entrada con huella: Android confirma a la persona y la app abre el perfil. La contraseña y el código siguen sirviendo. */
+  async entrarHuella(id) { const u = this.usuarios().find(x => x.id === id); if (!u || !u.bio) throw Error('Este perfil no tiene la huella activada.'); await Huella.verificar(u.n); this.cargar(u); },
+  async huella(si) { const us = this.usuarios(), u = us.find(x => x.id === this.u.id); if (si) { if (!u.h) throw Error('Primero pon una contraseña al perfil.'); await Huella.verificar(u.n); } u.bio = !!si; Alm.set('usuarios', us); this.u = u; },
+  async ponerClave(actual, nueva) {
+    const us = this.usuarios(), u = us.find(x => x.id === this.u.id); if (u.h && await derivar(actual || '', u.sal, u.alg) !== u.h) throw Error('La contraseña actual no coincide.');
+    if (!nueva) { delete u.h; delete u.r; u.bio = false; Alm.set('usuarios', us); this.u = u; return ''; }
+    const cod = azar(6).toUpperCase().match(/.{4}/g).join('-'); u.alg = window.crypto && crypto.subtle ? 'pbkdf2' : 'js'; u.sal = azar(16); u.h = await derivar(nueva, u.sal, u.alg); u.r = await derivar(cod, u.sal, u.alg); Alm.set('usuarios', us); this.u = u; return cod;
+  },
   salir() { this.guardar(); Alm.del('activa'); this.u = null; this.d = D0(); aplicar(); },
   borrar() { const id = this.u.id; Alm.set('usuarios', this.usuarios().filter(u => u.id !== id)); Alm.del('datos:' + id); Alm.del('activa'); this.u = null; this.d = D0(); aplicar(); },
   /* Reabre la última sesión solo si el perfil no tiene contraseña */
   reanudar() { const id = Alm.get('activa', null), u = this.usuarios().find(x => x.id === id); if (u && (!u.h || sessionStorage.getItem('cdm:s') === u.id)) { this.cargar(u); return true; } return false; }
+};
+
+/* ---------- huella (solo en la app de Android) ---------- */
+const Huella = {
+  nat: () => { const K = window.Capacitor; return !!(K && K.isNativePlatform && K.isNativePlatform() && K.nativePromise); },
+  async estado() { if (!this.nat()) return 4; try { const r = await window.Capacitor.nativePromise('Huella', 'disponible', {}); return r.estado; } catch (e) { return 4; } },
+  async disponible() { return (await this.estado()) === 0; },
+  async verificar(n) { try { await window.Capacitor.nativePromise('Huella', 'verificar', { titulo: 'Entrar a Aquapp', subtitulo: n || '', otro: 'Usar contraseña' }); } catch (e) { throw Error(/CANCEL|E10|E13/.test((e && e.code) || '') ? 'Entrada con huella cancelada.' : 'No se reconoció la huella. Usa tu contraseña.'); } },
+  texto: e => ['La huella está lista en este teléfono.', 'Este teléfono no tiene lector de huella disponible.', 'Registra una huella en los ajustes del teléfono para usarla aquí.', 'La huella necesita Android 9 o más reciente.', 'La entrada con huella funciona en la app de Android. En Windows y en el navegador sigues entrando con contraseña.'][e] || ''
 };
 
 /* ---------- apariencia ---------- */
@@ -175,6 +197,18 @@ const TEMAS = {
     c: { bg: '#e8ecf2', glow1: '#ffffff', glow2: '#cfe9e8', card: '#ffffff', card2: '#edf1f6', ink: '#141a26', ink2: '#515b6c', acc: '#35bdb0', 'acc-ink': '#03201d', acc2: '#6ea8ff', inv: '#141a26', 'inv-ink': '#f0f3f8' } },
   brasa: { n: 'Brasa', o: { bg: '#120e0b', glow1: '#4a2a10', glow2: '#2a1a10', card: '#1f1915', card2: '#2f2620', ink: '#fbf4ec', ink2: '#c5b5a6', acc: '#ffb454', 'acc-ink': '#2a1600', acc2: '#ff7e5f', inv: '#050403', 'inv-ink': '#fbf4ec' },
     c: { bg: '#efe5da', glow1: '#fff3df', glow2: '#f3cfae', card: '#fdf8f2', card2: '#f1e7dc', ink: '#2a1d13', ink2: '#6c5846', acc: '#f4a640', 'acc-ink': '#2a1600', acc2: '#ff7e5f', inv: '#2a1d13', 'inv-ink': '#fbf4ec' } },
+  coral: { n: 'Coral', o: { bg: '#1a1214', glow1: '#3a2026', glow2: '#24171b', card: '#22181b', card2: '#302226', ink: '#fbeff0', ink2: '#c9aeb2', acc: '#ff8577', 'acc-ink': '#2a0b07', acc2: '#7fd1c1', inv: '#0b0708', 'inv-ink': '#fbeff0' },
+    c: { bg: '#fbf0ee', glow1: '#ffffff', glow2: '#ffd9d2', card: '#ffffff', card2: '#f6e6e3', ink: '#2a1518', ink2: '#6e5256', acc: '#e4574a', 'acc-ink': '#ffffff', acc2: '#16897a', inv: '#2a1518', 'inv-ink': '#fbf0ee' } },
+  bosque: { n: 'Bosque', o: { bg: '#0e1611', glow1: '#1d3324', glow2: '#142219', card: '#142019', card2: '#1e2e24', ink: '#eaf3ec', ink2: '#a3b9a8', acc: '#7fd18b', 'acc-ink': '#062110', acc2: '#e8c26a', inv: '#050906', 'inv-ink': '#eaf3ec' },
+    c: { bg: '#edf3ee', glow1: '#ffffff', glow2: '#cfe5d3', card: '#ffffff', card2: '#e2ece4', ink: '#132218', ink2: '#4b6152', acc: '#2e7d3d', 'acc-ink': '#ffffff', acc2: '#a97a12', inv: '#132218', 'inv-ink': '#edf3ee' } },
+  lavanda: { n: 'Lavanda', o: { bg: '#141220', glow1: '#2b2547', glow2: '#1c1830', card: '#1b1829', card2: '#272339', ink: '#f1eefb', ink2: '#b1abc9', acc: '#b9a6ff', 'acc-ink': '#160c33', acc2: '#ffb3c7', inv: '#08070d', 'inv-ink': '#f1eefb' },
+    c: { bg: '#f2f0fa', glow1: '#ffffff', glow2: '#ddd6f6', card: '#ffffff', card2: '#e9e5f6', ink: '#1c1830', ink2: '#57516f', acc: '#6a4ce2', 'acc-ink': '#ffffff', acc2: '#c4416b', inv: '#1c1830', 'inv-ink': '#f2f0fa' } },
+  arena: { n: 'Arena', o: { bg: '#1b1813', glow1: '#3a3222', glow2: '#262118', card: '#221e17', card2: '#2f2a20', ink: '#f6f0e3', ink2: '#bdb29a', acc: '#e7c584', 'acc-ink': '#271b05', acc2: '#8fc3d6', inv: '#0b0a07', 'inv-ink': '#f6f0e3' },
+    c: { bg: '#f6f1e7', glow1: '#fffdf7', glow2: '#ece0c6', card: '#fffdf8', card2: '#efe8da', ink: '#2a2418', ink2: '#6a604c', acc: '#9a6a12', 'acc-ink': '#ffffff', acc2: '#2c6f86', inv: '#2a2418', 'inv-ink': '#f6f1e7' } },
+  medianoche: { n: 'Medianoche', o: { bg: '#05070d', glow1: '#101a33', glow2: '#0a1020', card: '#0b1020', card2: '#141b30', ink: '#e8ecff', ink2: '#9aa3c7', acc: '#7aa2ff', 'acc-ink': '#050b24', acc2: '#5ef0c8', inv: '#000000', 'inv-ink': '#e8ecff' },
+    c: { bg: '#eef1fb', glow1: '#ffffff', glow2: '#d3dcf7', card: '#ffffff', card2: '#e4e9f7', ink: '#0d1430', ink2: '#4b5478', acc: '#2f5bd8', 'acc-ink': '#ffffff', acc2: '#0b8f6c', inv: '#0d1430', 'inv-ink': '#eef1fb' } },
+  turquesa: { n: 'Turquesa', o: { bg: '#061716', glow1: '#0f3b39', glow2: '#0a2725', card: '#0b2221', card2: '#14302e', ink: '#e6f7f5', ink2: '#9cc2be', acc: '#3fe0cf', 'acc-ink': '#02211e', acc2: '#ffd166', inv: '#020a09', 'inv-ink': '#e6f7f5' },
+    c: { bg: '#e8f6f4', glow1: '#ffffff', glow2: '#c4ebe6', card: '#ffffff', card2: '#dcefec', ink: '#082624', ink2: '#3e625e', acc: '#0f9e90', 'acc-ink': '#ffffff', acc2: '#b97f00', inv: '#082624', 'inv-ink': '#e8f6f4' } },
   abisal: { n: 'Abisal', o: { bg: '#071c2c', glow1: '#0f4a63', glow2: '#0a3145', card: '#0d2a3d', card2: '#173a50', ink: '#eaf6fb', ink2: '#a5c3d1', acc: '#7fe0d0', 'acc-ink': '#03241f', acc2: '#ffb38a', inv: '#03101a', 'inv-ink': '#eaf6fb' },
     c: { bg: '#d9e8ee', glow1: '#f3fbfd', glow2: '#b6dbe2', card: '#f4fafc', card2: '#e0edf2', ink: '#08293b', ink2: '#436272', acc: '#58cdbb', 'acc-ink': '#03241f', acc2: '#ff9c72', inv: '#08293b', 'inv-ink': '#eaf6fb' } }
 };
@@ -197,7 +231,7 @@ function aplicar() {
   GC[claro ? 'c' : 'o'].forEach((c, i) => st.setProperty('--c' + (i + 1), c));
   st.setProperty('--op', a.modo === 'contraste' ? 100 : a.op); st.setProperty('--blur', a.blur + 'px'); st.setProperty('--r', a.radio + 'px');
   st.setProperty('--fs', a.letra + 'px'); st.setProperty('--font', (FUENTES[a.fuente] || FUENTES.outfit)[1]);
-  R.dataset.estilo = ESTILOS[a.estilo] ? a.estilo : 'esencial'; R.dataset.densidad = a.densidad === 'compacta' ? 'compacta' : 'comoda'; R.classList.toggle('claro', claro); R.classList.toggle('quieto', !!a.quieto);
+  R.dataset.estilo = ESTILOS[a.estilo] ? ESTILOS[a.estilo].b || a.estilo : 'esencial'; R.dataset.variante = a.estilo; R.dataset.densidad = a.densidad === 'compacta' ? 'compacta' : 'comoda'; R.classList.toggle('claro', claro); R.classList.toggle('quieto', !!a.quieto);
   const m = $('meta[name=theme-color]'); if (m) m.content = t.bg;
   const f = $('#fondo'); f.className = a.fondo; f.style.backgroundImage = ''; f.innerHTML = '';
   if (a.fondo === 'foto' && a.foto) f.style.backgroundImage = `url("${a.foto}")`;

@@ -1,11 +1,14 @@
-// Ventana de escritorio de Cardumen (Windows).
+// Ventana de escritorio de Aquapp (antes Cardumen), para Windows.
 const { app, BrowserWindow, shell } = require('electron');
 const path = require('path');
+
+// Los perfiles y datos viven en la carpeta de Cardumen: se conserva para no perderlos con el cambio de nombre.
+app.setPath('userData', path.join(app.getPath('appData'), 'Cardumen'));
 
 function crearVentana() {
   const w = new BrowserWindow({
     width: 1280, height: 860, minWidth: 380, minHeight: 600,
-    title: 'Cardumen', autoHideMenuBar: true, backgroundColor: '#4A554C',
+    title: 'Aquapp', autoHideMenuBar: true, backgroundColor: '#4A554C',
     icon: path.join(__dirname, '..', 'assets', 'icono-windows.png'),
     webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false }
   });
