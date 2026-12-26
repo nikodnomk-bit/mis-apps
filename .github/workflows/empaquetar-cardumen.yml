@@ -38,7 +38,7 @@ jobs:
           npx cap sync android
           node nativo/instalar.js
       - name: Poner el ícono de la app
-        run: npx capacitor-assets generate --android --iconBackgroundColor '#363F39' --iconBackgroundColorDark '#363F39' --splashBackgroundColor '#4A554C' --splashBackgroundColorDark '#4A554C'
+        run: npx capacitor-assets generate --android --iconBackgroundColor '#F4ECD8' --iconBackgroundColorDark '#F4ECD8' --splashBackgroundColor '#F4ECD8' --splashBackgroundColorDark '#14202B'
       # Firma con la llave fija de Aquapp si está en los secretos privados del repositorio
       # (así cada versión se instala encima de la anterior sin borrar datos). Si no está,
       # firma con una llave de un solo uso: para instalar habría que desinstalar la versión anterior.
