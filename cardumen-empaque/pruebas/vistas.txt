@@ -1,1 +1,1 @@
-idioma:en,inicio,ajustes,c/raceway,enfermedades,anatomia/cobia,idioma:ja,inicio,c/estanque,legislacion,idioma:de,inicio
+idioma:en,enfermedades,c/raceway,c/estanque,anatomia/tilapia,idioma:zh,enfermedades,idioma:pt,c/tanque

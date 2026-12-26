@@ -1,0 +1,66 @@
+Largo {0}	Length {0}	Comprimento {0}	Länge {0}	长 {0}	長さ {0}
+Base {0}	Base {0}	Base {0}	Basis {0}	底宽 {0}	底幅 {0}
+Corona {0}	Crest {0}	Coroamento {0}	Krone {0}	顶宽 {0}	天端 {0}
+Borde libre {0}	Freeboard {0}	Borda livre {0}	Freibord {0}	超高 {0}	余裕高 {0}
+Agua {0}	Water {0}	Água {0}	Wasser {0}	水深 {0}	水深 {0}
+Espejo {0}	Top width {0}	Espelho {0}	Spiegelbreite {0}	水面宽 {0}	水面幅 {0}
+Red {0}	Net {0}	Rede {0}	Netz {0}	网 {0}	網 {0}
+Rejilla · {0} barrotes	Screen · {0} bars	Grade · {0} barras	Rechen · {0} Stäbe	格栅 · {0} 根栅条	スクリーン · {0} 本
+Vista en planta · {0} secciones · profundidad {1}	Plan view · {0} sections · depth {1}	Vista em planta · {0} seções · profundidade {1}	Draufsicht · {0} Abschnitte · Tiefe {1}	平面图 · {0} 段 · 水深 {1}	平面図 · {0} 区画 · 水深 {1}
+Vista en planta · {0} sección · profundidad {1}	Plan view · {0} section · depth {1}	Vista em planta · {0} seção · profundidade {1}	Draufsicht · {0} Abschnitt · Tiefe {1}	平面图 · {0} 段 · 水深 {1}	平面図 · {0} 区画 · 水深 {1}
+Gira con un dedo, acerca con dos y toca una parte. Al acercarte aparecen más puntos.	Rotate with one finger, zoom with two and tap a part. More points appear as you zoom in.	Gire com um dedo, aproxime com dois e toque numa parte. Ao aproximar aparecem mais pontos.	Mit einem Finger drehen, mit zwei zoomen und auf ein Teil tippen. Beim Heranzoomen erscheinen mehr Punkte.	单指旋转，双指缩放，点击部位。放大后会出现更多标注点。	1本指で回転、2本指で拡大し、部位をタップします。拡大するとさらに点が表示されます。
+Marca lo que ves y obtén un orden de posibilidades con la muestra que las confirma.	Mark what you see and get a ranked list of possibilities with the sample that confirms each one.	Marque o que você vê e obtenha uma ordem de possibilidades com a amostra que as confirma.	Markiere, was du siehst, und erhalte eine Rangfolge der Möglichkeiten mit der Probe, die sie bestätigt.	勾选你看到的症状，获得可能病因的排序及确诊所需样本。	見られる症状を選ぶと、可能性の高い順と確認に必要な検体が表示されます。
+Signos	Signs	Sinais	Anzeichen	症状	症状
+Limpiar	Clear	Limpar	Leeren	清除	クリア
+Conducta	Behavior	Comportamento	Verhalten	行为	行動
+Piel y aletas	Skin and fins	Pele e nadadeiras	Haut und Flossen	皮肤和鳍	皮膚とひれ
+Cabeza	Head	Cabeça	Kopf	头部	頭部
+Interno	Internal	Interno	Innere Organe	内部	内部
+Mortalidad	Mortality	Mortalidade	Mortalität	死亡	死亡
+Boquea en superficie	Gasping at the surface	Boqueja na superfície	Schnappt an der Oberfläche nach Luft	在水面浮头	水面で鼻上げ
+No come	Not eating	Não come	Frisst nicht	不吃食	摂餌しない
+Letargo	Lethargy	Letargia	Lethargie	嗜睡	無気力
+Nado errático o en espiral	Erratic or spiral swimming	Nado errático ou em espiral	Unkoordiniertes oder spiralförmiges Schwimmen	游动异常或打转	不規則な遊泳・旋回
+Se frota o salta	Flashing or jumping	Se esfrega ou salta	Scheuert sich oder springt	擦身或跳跃	体をこすりつける・跳ねる
+Piel oscura	Dark skin	Pele escura	Dunkle Haut	体色发黑	体色の黒化
+Exceso de moco	Excess mucus	Excesso de muco	Übermäßiger Schleim	黏液过多	粘液過多
+Puntos blancos	White spots	Pontos brancos	Weiße Punkte	白点	白点
+Aspecto de polvo fino	Fine dust appearance	Aspecto de pó fino	Wie feiner Staub	呈细粉状	細かい粉をまぶしたよう
+Penachos algodonosos	Cotton-like tufts	Tufos algodonosos	Watteartige Büschel	棉絮状簇生物	綿状の付着物
+Manchas blanquecinas o grises	Whitish or grey patches	Manchas esbranquiçadas ou cinzentas	Weißliche oder graue Flecken	白色或灰色斑块	白っぽい・灰色の斑
+Úlceras	Ulcers	Úlceras	Geschwüre	溃疡	潰瘍
+Hemorragias en piel o aletas	Haemorrhages on skin or fins	Hemorragias na pele ou nadadeiras	Blutungen an Haut oder Flossen	皮肤或鳍出血	皮膚やひれの出血
+Aletas deshilachadas	Frayed fins	Nadadeiras esfiapadas	Ausgefranste Flossen	鳍条破损	ひれのほつれ
+Nódulos o verrugas en piel	Skin nodules or warts	Nódulos ou verrugas na pele	Knoten oder Warzen auf der Haut	皮肤结节或疣状物	皮膚の結節・いぼ
+Parásitos a simple vista	Parasites visible to the naked eye	Parasitas visíveis a olho nu	Mit bloßem Auge sichtbare Parasiten	肉眼可见寄生虫	肉眼で見える寄生虫
+Burbujas en aletas	Bubbles in fins	Bolhas nas nadadeiras	Bläschen in den Flossen	鳍上有气泡	ひれの気泡
+Ojo saltón	Pop-eye	Olho saltado	Glotzauge	眼球突出	眼球突出
+Ojo opaco	Cloudy eye	Olho opaco	Trübes Auge	眼睛混浊	眼の白濁
+Branquias pálidas	Pale gills	Brânquias pálidas	Blasse Kiemen	鳃发白	鰓の退色
+Branquias o sangre pardas	Brown gills or blood	Brânquias ou sangue pardos	Braune Kiemen oder braunes Blut	鳃或血液呈褐色	鰓や血液の褐色化
+Branquias con zonas muertas	Gills with dead areas	Brânquias com zonas mortas	Kiemen mit abgestorbenen Bereichen	鳃部分坏死	鰓の壊死部分
+Deformidades	Deformities	Deformidades	Missbildungen	畸形	奇形
+Abdomen hinchado	Swollen abdomen	Abdômen inchado	Geschwollener Bauch	腹部膨胀	腹部膨満
+Nódulos blancos internos	Internal white nodules	Nódulos brancos internos	Innere weiße Knötchen	内脏白色结节	内臓の白色結節
+Bazo o riñón agrandado	Enlarged spleen or kidney	Baço ou rim aumentado	Vergrößerte Milz oder Niere	脾或肾肿大	脾臓・腎臓の腫大
+Hígado pálido o con hemorragias	Pale or haemorrhagic liver	Fígado pálido ou com hemorragias	Blasse oder blutige Leber	肝脏苍白或出血	肝臓の退色・出血
+Gusanos internos	Internal worms	Vermes internos	Innere Würmer	体内蠕虫	体内の虫
+Muertes súbitas	Sudden deaths	Mortes súbitas	Plötzliche Todesfälle	突然死亡	突然死
+Goteo diario de muertes	Steady daily deaths	Mortes diárias contínuas	Tägliche Einzelverluste	每日持续零星死亡	毎日の少数死亡
+Manchas blancas en caparazón	White spots on the shell	Manchas brancas na carapaça	Weiße Flecken am Panzer	甲壳白斑	殻の白点
+Cuerpo o cola rojizos	Reddish body or tail	Corpo ou cauda avermelhados	Rötlicher Körper oder Schwanz	体或尾发红	体や尾の赤変
+Caparazón blando	Soft shell	Carapaça mole	Weicher Panzer	软壳	軟甲
+Músculo blanquecino	Whitish muscle	Músculo esbranquiçado	Weißliche Muskulatur	肌肉发白	筋肉の白濁
+Hepatopáncreas pálido o encogido	Pale or shrunken hepatopancreas	Hepatopâncreas pálido ou atrofiado	Blasses oder geschrumpftes Hepatopankreas	肝胰腺苍白或萎缩	中腸腺の退色・萎縮
+Heces blancas flotando	Floating white faeces	Fezes brancas flutuando	Treibender weißer Kot	水面漂浮白便	浮遊する白い糞
+Tallas muy dispares	Very uneven sizes	Tamanhos muito desiguais	Sehr ungleiche Größen	规格差异大	サイズのばらつき
+Manchas negras	Black spots	Manchas pretas	Schwarze Flecken	黑斑	黒斑
+Brillo nocturno	Glowing at night	Brilho noturno	Leuchten bei Nacht	夜间发光	夜間の発光
+La población cae de golpe	The population crashes	A população cai de repente	Die Population bricht ein	种群骤降	個体数の急減
+El cultivo cambia de color	The culture changes color	O cultivo muda de cor	Die Kultur verfärbt sich	培养液变色	培養液の変色
+Grumos o sedimento	Clumps or sediment	Grumos ou sedimento	Klumpen oder Bodensatz	结块或沉淀	塊・沈殿
+Virus	Viruses	Vírus	Viren	病毒	ウイルス
+Bacterias	Bacteria	Bactérias	Bakterien	细菌	細菌
+Hongos y afines	Fungi and similar	Fungos e afins	Pilze und ähnliche	真菌及类似生物	真菌類
+Parásitos	Parasites	Parasitas	Parasiten	寄生虫	寄生虫
+Ambiente	Environment	Ambiente	Umwelt	环境	環境
