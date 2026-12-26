@@ -6,10 +6,17 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: traducir-aquapp
+  cancel-in-progress: true
 jobs:
   traducir:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        idioma: [en, pt, de, zh, ja]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,14 +30,35 @@ jobs:
           mkdir -p /tmp/ex && cd /tmp/ex && npm init -y >/dev/null && npm i acorn acorn-walk >/dev/null
           NODE_PATH=/tmp/ex/node_modules node $GITHUB_WORKSPACE/cardumen-empaque/i18n/extraer.js $GITHUB_WORKSPACE/cardumen /tmp/textos.json
       - name: Traducir
-        env:
-          TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD: '1'
         run: |
           pip install -q argostranslate
-          python cardumen-empaque/i18n/traducir.py /tmp/textos.json cardumen/i18n cardumen-empaque/i18n/cache
+          python cardumen-empaque/i18n/traducir.py /tmp/textos.json /tmp/sal cardumen-empaque/i18n/cache ${{ matrix.idioma }}
+      - name: Preparar resultado
+        if: always()
+        run: |
+          mkdir -p /tmp/res/js /tmp/res/cache
+          cp /tmp/sal/*.js /tmp/res/js/ 2>/dev/null || true
+          cp cardumen-empaque/i18n/cache/${{ matrix.idioma }}.json /tmp/res/cache/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trad-${{ matrix.idioma }}
+          path: /tmp/res
+  guardar:
+    needs: traducir
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: trad-*
+          path: /tmp/todo
       - name: Guardar traducciones
         run: |
+          for d in /tmp/todo/trad-*; do cp $d/js/*.js cardumen/i18n/ 2>/dev/null || true; cp $d/cache/*.json cardumen-empaque/i18n/cache/ 2>/dev/null || true; done
+          ls -la cardumen/i18n cardumen-empaque/i18n/cache
           git config user.name "traductor"; git config user.email "traductor@users.noreply.github.com"
           git add cardumen/i18n cardumen-empaque/i18n/cache
           git commit -qm "Traducciones automáticas de Aquapp" || echo "sin cambios"
-          git pull -q --rebase origin aquapp && git push -q origin HEAD:aquapp
+          for i in 1 2 3; do git pull -q --rebase origin aquapp && git push -q origin HEAD:aquapp && break; sleep 5; done
