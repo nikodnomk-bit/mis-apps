@@ -20,8 +20,8 @@ echo "== Instalando la versión anterior"; adb install viejo/*.apk || { echo "FA
 adb shell dumpsys package $PKG | grep -E "versionCode|versionName" | head -2
 abrir; foto 1-anterior-inicio
 X=$(ui); echo "$X" | grep -o 'text="[^"]*"' | head -40
-P=$(echo "$X" | centro 'text="Nombre"'); echo "campo (rótulo Nombre): $P"
-if [ -n "$P" ]; then adb shell input tap $P; sleep 2; adb shell input text "Prueba"; sleep 1; X2=$(ui); echo "$X2" | grep -o 'text="Prueba"' | head -1; sleep 1; adb shell input keyevent 66; fi
+for k in 1 2 3 4 5 6; do X=$(ui); P=$(echo "$X" | centro 'text="Nombre"'); [ -n "$P" ] && break; sleep 5; done; echo "campo (rótulo Nombre): $P"
+if [ -n "$P" ]; then adb shell input tap $P; sleep 2; adb shell input text "Prueba"; sleep 1; X2=$(ui); echo "$X2" | grep -o 'text="Prueba"' | head -1; sleep 1; adb shell input keyevent 66; sleep 4; X=$(ui); if echo "$X" | grep -q 'text="Crea tu perfil"'; then adb shell input keyevent 4; sleep 2; X=$(ui); B=$(echo "$X" | centro 'text="Crear y entrar"'); echo "botón tras cerrar teclado: $B"; [ -n "$B" ] && adb shell input tap $B; fi; fi
 sleep 6; X=$(ui); if echo "$X" | grep -q 'text="Crea tu perfil"'; then B=$(echo "$X" | centro 'text="Crear y entrar"'); echo "botón: $B"; adb shell input keyevent 4; sleep 1; X=$(ui); B=$(echo "$X" | centro 'text="Crear y entrar"'); [ -n "$B" ] && adb shell input tap $B; sleep 6; fi; foto 2-anterior-con-perfil
 X=$(ui); echo "$X" | grep -o 'text="[^"]*"' | head -30
 if echo "$X" | grep -q 'text="Crea tu perfil"'; then echo "FALLO: no se pudo crear el perfil en la anterior"; exit 1; elif echo "$X" | grep -q "Prueba"; then echo "PERFIL CREADO EN LA ANTERIOR"; else echo "AVISO: no se vio el nombre del perfil en la anterior"; fi
