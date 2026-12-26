@@ -1,1 +1,1 @@
-anatomia/pangasius,anatomia/clarias,anatomia/canal,anatomia/barramundi,anatomia/carpaH,anatomia/cobia,anatomia/tilapia,anatomia/bagre
+c/ariete,c/vaciado,c/carbono,c/retributiva,c/tua,idioma:en,c/ariete,anatomia/clarias
