@@ -95,5 +95,6 @@ function hacerAlga(id) {
 }
 const MICRO3D = { copepodo: hacerCopepodo, artemia: hacerArtemia, rotifero: hacerRotifero };
 const ALGAS3D = ['nanno', 'iso', 'tetra', 'chaeto', 'chlorella', 'espirulina'];
-const hacerModelo = id => id === 'camaron' ? hacerCamaron() : MICRO3D[id] ? MICRO3D[id]() : ALGAS3D.includes(id) ? hacerAlga(id) : hacerPez(id);
+const POST3D = {}; /* retoques de una especie después de armar el modelo común */
+const hacerModelo = id => { const g = id === 'camaron' ? hacerCamaron() : MICRO3D[id] ? MICRO3D[id]() : ALGAS3D.includes(id) ? hacerAlga(id) : hacerPez(id); return POST3D[id] ? POST3D[id](g) : g; };
 const CUADRO = { camaron: [5.6, .15, -.2], copepodo: [5.2, 0, -.1], artemia: [4.9, -.05, 0], rotifero: [4.6, -.3, .1], nanno: [3.7, 0, 0], iso: [4.4, .3, 0], tetra: [4.4, .2, 0], chaeto: [4.9, 0, 0], chlorella: [3.4, 0, 0], espirulina: [4.8, 0, 0], atun: [5.8, -.35, 0], salmon: [5.4, -.24, 0], bagre: [5.9, .02, 0] };

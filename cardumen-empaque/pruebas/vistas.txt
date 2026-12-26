@@ -1,1 +1,1 @@
-anatomia/tilapia,anatomia/trucha,anatomia/salmon,anatomia/cachama,anatomia/bagre,anatomia/carpa,anatomia/pargo,anatomia/atun,anatomia/bocachico,anatomia/yamu,anatomia/pirarucu,anatomia/cobia
+anatomia/pangasius,anatomia/clarias,anatomia/canal,anatomia/barramundi,anatomia/carpaH,anatomia/cobia,anatomia/tilapia,anatomia/bagre

@@ -65,14 +65,20 @@ class Visor {
     const rd = this.rd = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     rd.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); rd.toneMapping = THREE.ACESFilmicToneMapping; rd.toneMappingExposure = 1.02;
     this.es = new THREE.Scene(); this.es.environment = entorno(rd); this.cam = new THREE.PerspectiveCamera(32, 1, .05, 60);
-    const l = new THREE.DirectionalLight('#fff3dd', 2.1); l.position.set(3, 6, 5); this.es.add(l); const b = new THREE.DirectionalLight('#9fd8e8', .9); b.position.set(-4, -2, -5); this.es.add(b);
+    const l = new THREE.DirectionalLight('#fff3dd', 2.1); l.position.set(3, 6, 5); this.es.add(l); const b = new THREE.DirectionalLight('#9fd8e8', .9); b.position.set(-4, -2, -5); this.es.add(b); const rim = this.rim = new THREE.DirectionalLight('#e8f6ff', 1.5); rim.position.set(-1.5, 3.5, -6); this.es.add(rim); this.es.environmentIntensity = 1.12;
     this.orb = { th: .42, ph: 1.4, r: 8, c: V3(0, 0, 0) }; this.met = { th: .42, ph: 1.4, r: 8, c: V3(0, 0, 0) }; this.op = 1; this.sis = null; this.sel = null; this.giro = !o.inter; this.nada = true; this.reloj = 0; this.ult = 0;
     const n = 150, p = new Float32Array(n * 3); sem = 33; for (let i = 0; i < n; i++) { p[i * 3] = (alea() - .5) * 10; p[i * 3 + 1] = (alea() - .5) * 6; p[i * 3 + 2] = (alea() - .5) * 7; } const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(p, 3)); this.part = new THREE.Points(pg, new THREE.PointsMaterial({ color: '#ffffff', size: .022, transparent: true, opacity: .32, depthWrite: false })); this.es.add(this.part);
     this.ro = new ResizeObserver(() => this.medir()); this.ro.observe(caja); this.io = new IntersectionObserver(e => { this.ver = e[0].isIntersecting; if (this.ver) this.pedir(); }); this.io.observe(caja); this.vis = () => !document.hidden && this.pedir(); document.addEventListener('visibilitychange', this.vis);
     if (o.inter) this.control(canvas); this.medir(); this.pedir();
   }
+  sombra() { /* sombra de contacto suave bajo el animal: lo asienta en la escena */
+    if (!this.somb) { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 4, 64, 64, 62); r.addColorStop(0, 'rgba(0,0,0,.55)'); r.addColorStop(.55, 'rgba(0,0,0,.2)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+      this.somb = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, opacity: .8 })); this.somb.rotation.x = -Math.PI / 2; this.somb.renderOrder = -1; this.es.add(this.somb); }
+    this.somb.visible = !this.micro; if (this.micro) return; const b = new THREE.Box3().setFromObject(this.pez), t = b.getSize(V3(0, 0, 0));
+    this.somb.scale.set(t.x * 1.05, Math.max(t.z * 2.2, t.x * .22), 1); this.somb.position.set((b.min.x + b.max.x) / 2, b.min.y - t.y * .18, (b.min.z + b.max.z) / 2);
+  }
   poner(id) {
-    if (this.pez) { this.es.remove(this.pez); this.limpiar(this.pez); } this.id = id; this.pez = hacerModelo(id); this.micro = !MOD[id] && id !== 'camaron'; this.amp = MOD[id] ? .05 : id === 'camaron' ? .012 : id === 'artemia' ? .02 : 0; this.es.add(this.pez); this.sel = null; this.sis = null; this.mat0(); this.encuadrar(true); this.aplicar();
+    if (this.pez) { this.es.remove(this.pez); this.limpiar(this.pez); } this.id = id; this.pez = hacerModelo(id); this.micro = !MOD[id] && id !== 'camaron'; this.amp = MOD[id] ? .05 : id === 'camaron' ? .012 : id === 'artemia' ? .02 : 0; this.es.add(this.pez); this.sombra(); this.sel = null; this.sis = null; this.mat0(); this.encuadrar(true); this.aplicar();
   }
   mat0() { this.pez.children.forEach(m => { const k = m.material; m.userData.op0 = k.opacity; m.userData.tr0 = k.transparent; m.userData.em0 = k.emissive ? k.emissive.clone() : null; m.userData.ei0 = k.emissiveIntensity; if (this.micro && k.envMapIntensity) k.envMapIntensity = .55; }); }
   encuadrar(ya) { const [an, cx, cy] = CUADRO[this.id] || [5.3, -.22, 0], asp = this.cam.aspect || 1, r = lim(an / 2 / Math.tan(16 * Math.PI / 180) / Math.min(asp, 1.75) * (this.o.inter ? 1 / (1 - (this.mar || 0) / (this.w || 999)) * (asp < 1 ? .84 : 1) : .92), 4.2, 24); this.r0 = r; Object.assign(this.met, { r, c: V3(cx, cy, 0), th: .42, ph: 1.36 }); if (ya) { Object.assign(this.orb, { r: this.met.r * 1.25, th: -.5, ph: 1.3, c: this.met.c.clone() }); } this.pedir(); }
