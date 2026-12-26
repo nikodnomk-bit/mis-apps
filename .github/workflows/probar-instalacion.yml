@@ -1,0 +1,50 @@
+name: Probar instalación encima (emulador)
+on:
+  workflow_dispatch:
+    inputs:
+      nuevo_run:
+        description: 'Run de la compilación nueva'
+        required: true
+      viejo_run:
+        description: 'Run de la compilación anterior'
+        required: true
+        default: '51974918185'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  emulador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Aquapp-android
+          path: viejo
+          run-id: ${{ github.event.inputs.viejo_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: Aquapp-android
+          path: nuevo
+          run-id: ${{ github.event.inputs.nuevo_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Ver APK
+        run: ls -la viejo nuevo
+      - name: Activar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash cardumen-empaque/pruebas/emulador.sh
+      - name: Publicar capturas
+        if: always()
+        run: |
+          cd capturas && git init -q && git checkout -q -b capturas-emulador && git add . && git -c user.name=capturas -c user.email=capturas@users.noreply.github.com commit -qm "Emulador $GITHUB_SHA" && git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" capturas-emulador

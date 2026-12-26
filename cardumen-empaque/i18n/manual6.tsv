@@ -1,0 +1,108 @@
+Golpe de ariete	Water hammer	Golpe de aríete	Druckstoß	水锤	ウォーターハンマー
+Sobrepresión al cerrar una válvula o parar la bomba	Pressure surge when a valve closes or the pump stops	Sobrepressão ao fechar uma válvula ou parar a bomba	Druckanstieg beim Schließen eines Ventils oder Pumpenstopp	关阀或停泵时的压力冲击	バルブを閉じたりポンプが止まったときの圧力上昇
+Material de la tubería	Pipe material	Material da tubulação	Rohrmaterial	管材	管の材質
+Espesor de la pared	Wall thickness	Espessura da parede	Wandstärke	管壁厚度	管厚
+Longitud de la tubería	Pipe length	Comprimento da tubulação	Rohrlänge	管道长度	管路長
+Tiempo de cierre de la válvula	Valve closing time	Tempo de fechamento da válvula	Schließzeit des Ventils	阀门关闭时间	バルブ閉鎖時間
+Presión de trabajo	Working pressure	Pressão de trabalho	Betriebsdruck	工作压力	使用圧力
+Presión que resiste la tubería	Pipe pressure rating	Pressão que a tubulação suporta	Nenndruck des Rohrs	管道承压能力	管の耐圧
+Presión máxima	Maximum pressure	Pressão máxima	Maximaler Druck	最大压力	最大圧力
+Sobrepresión	Pressure surge	Sobrepressão	Druckanstieg	压力升高	圧力上昇
+Uso de la presión nominal	Share of pressure rating used	Uso da pressão nominal	Ausnutzung des Nenndrucks	额定压力使用率	耐圧に対する割合
+Velocidad de la onda	Wave speed	Velocidade da onda	Wellengeschwindigkeit	波速	圧力波の速度
+Tiempo crítico 2L/c	Critical time 2L/c	Tempo crítico 2L/c	Kritische Zeit 2L/c	临界时间 2L/c	臨界時間 2L/c
+Velocidad del agua	Water velocity	Velocidade da água	Fließgeschwindigkeit	水流速度	流速
+Sobrepresión con cierre brusco	Surge with sudden closure	Sobrepressão com fechamento brusco	Druckanstieg bei schlagartigem Schließen	急闭时的压力升高	急閉時の圧力上昇
+Presión en la tubería	Pressure in the pipe	Pressão na tubulação	Druck in der Leitung	管内压力	管内圧力
+Trabajo	Working	Trabalho	Betrieb	工作	使用時
+Máxima	Maximum	Máxima	Maximal	最大	最大
+Nominal	Rated	Nominal	Nenn	额定	定格
+Acero	Steel	Aço	Stahl	钢	鋼
+Hierro fundido gris	Grey cast iron	Ferro fundido cinzento	Grauguss	灰铸铁	ねずみ鋳鉄
+Concreto reforzado	Reinforced concrete	Concreto armado	Stahlbeton	钢筋混凝土	鉄筋コンクリート
+Polietileno PE 3408	Polyethylene PE 3408	Polietileno PE 3408	Polyethylen PE 3408	聚乙烯 PE 3408	ポリエチレン PE 3408
+Polietileno PE 4710 (módulo dinámico)	Polyethylene PE 4710 (dynamic modulus)	Polietileno PE 4710 (módulo dinâmico)	Polyethylen PE 4710 (dynamischer Modul)	聚乙烯 PE 4710（动态模量）	ポリエチレン PE 4710（動的弾性率）
+Vaciado y llenado del estanque	Pond draining and filling	Esvaziamento e enchimento do viveiro	Ablassen und Befüllen des Teichs	池塘排水与注水	池の排水と注水
+Tiempo por el tubo de desagüe y por la entrada	Time through the drain pipe and the inlet	Tempo pelo tubo de drenagem e pela entrada	Zeit über das Ablassrohr und den Zulauf	经排水管和进水口所需时间	排水管と給水口での所要時間
+Área del espejo de agua	Water surface area	Área do espelho d'água	Wasserfläche	水面面积	水面面積
+Profundidad que quieres dejar	Depth you want to leave	Profundidade que quer deixar	Gewünschte Resttiefe	要保留的水深	残したい水深
+Diámetro del tubo de desagüe	Drain pipe diameter	Diâmetro do tubo de drenagem	Durchmesser des Ablassrohrs	排水管直径	排水管の内径
+Coeficiente de descarga	Discharge coefficient	Coeficiente de descarga	Abflussbeiwert	流量系数	流量係数
+Caudal de llenado	Filling flow	Vazão de enchimento	Befüllungsmenge	注水流量	注水量
+Tiempo de vaciado	Draining time	Tempo de esvaziamento	Ablasszeit	排水时间	排水時間
+Tiempo de llenado	Filling time	Tempo de enchimento	Befüllzeit	注水时间	注水時間
+Volumen que sale	Volume drained	Volume que sai	Abgelassenes Volumen	排出水量	排水量
+Caudal al empezar a vaciar	Flow when draining starts	Vazão ao começar a esvaziar	Abfluss zu Beginn	开始排水时流量	排水開始時の流量
+Caudal medio de vaciado	Average draining flow	Vazão média de esvaziamento	Mittlerer Abfluss	平均排水流量	平均排水量
+Volumen lleno	Full volume	Volume cheio	Volumen bei voller Füllung	满水体积	満水時の容積
+Vaciar	Drain	Esvaziar	Ablassen	排水	排水
+Llenar	Fill	Encher	Befüllen	注水	注水
+Huella de carbono	Carbon footprint	Pegada de carbono	CO₂-Fußabdruck	碳足迹	カーボンフットプリント
+Emisiones del cultivo hasta la puerta de la finca	Farm emissions up to the farm gate	Emissões do cultivo até a porteira	Emissionen bis zum Hoftor	至养殖场门口的排放	養殖場出荷までの排出量
+Grupo de especies	Species group	Grupo de espécies	Artengruppe	物种类别	魚種グループ
+Producción del ciclo	Cycle production	Produção do ciclo	Produktion pro Zyklus	本周期产量	1サイクルの生産量
+FCA de tu cultivo	Your farm's FCR	FCA do seu cultivo	FCR deines Betriebs	你的饲料系数	あなたの飼料要求率
+FCA de referencia del grupo	Reference FCR for the group	FCA de referência do grupo	Referenz-FCR der Gruppe	该类别的参考饲料系数	グループの基準飼料要求率
+Electricidad usada en el ciclo	Electricity used in the cycle	Eletricidade usada no ciclo	Stromverbrauch im Zyklus	本周期用电量	サイクルの電力使用量
+Factor de emisión de la red	Grid emission factor	Fator de emissão da rede	Emissionsfaktor des Stromnetzes	电网排放因子	電力網の排出係数
+Emisiones por kilo	Emissions per kilo	Emissões por quilo	Emissionen pro Kilo	每公斤排放	1kgあたりの排出量
+Emisiones del ciclo	Cycle emissions	Emissões do ciclo	Emissionen pro Zyklus	本周期排放	サイクルの排出量
+Promedio mundial del grupo	Global average for the group	Média mundial do grupo	Weltweiter Durchschnitt der Gruppe	该类别全球平均值	グループの世界平均
+Promedio del grupo	Group average	Média do grupo	Gruppendurchschnitt	类别平均值	グループ平均
+Parte del alimento	Share from feed	Parte do alimento	Anteil des Futters	饲料占比	飼料の割合
+Parte de tu electricidad	Share from your electricity	Parte da sua eletricidade	Anteil deines Stroms	你的用电占比	電力の割合
+kg CO₂e por kg de pez	kg CO₂e per kg of fish	kg CO₂e por kg de peixe	kg CO₂e pro kg Fisch	每公斤鱼的 kg CO₂e	魚1kgあたりの kg CO₂e
+Tilapias	Tilapias	Tilápias	Tilapien	罗非鱼类	ティラピア類
+Bagres y pangasius	Catfish and pangasius	Bagres e pangásius	Welse und Pangasius	鲶鱼和巴沙鱼	ナマズ類とパンガシウス
+Ciprínidos (carpas)	Cyprinids (carps)	Ciprinídeos (carpas)	Karpfenfische	鲤科鱼类	コイ科魚類
+Salmónidos (trucha y salmón)	Salmonids (trout and salmon)	Salmonídeos (truta e salmão)	Salmoniden (Forelle und Lachs)	鲑科鱼类（鳟鱼和鲑鱼）	サケ科魚類（マス・サケ）
+Camarones y langostinos	Shrimp and prawns	Camarões e lagostins	Garnelen	对虾和虾类	エビ類
+Peces marinos	Marine fish	Peixes marinhos	Meeresfische	海水鱼	海水魚
+Tasa retributiva	Discharge fee	Taxa de efluentes	Abwasserabgabe	排污费	排水課徴金
+Lo que cobra la autoridad ambiental por el vertimiento (Colombia)	What the environmental authority charges for discharges (Colombia)	O que a autoridade ambiental cobra pelo lançamento (Colômbia)	Was die Umweltbehörde für Einleitungen berechnet (Kolumbien)	环境主管部门收取的排污费用（哥伦比亚）	環境当局が排水に課す料金（コロンビア）
+Caudal vertido	Discharge flow	Vazão lançada	Einleitungsmenge	排放流量	排水量
+Horas de vertimiento al día	Discharge hours per day	Horas de lançamento por dia	Einleitungsstunden pro Tag	每日排放小时数	1日の排水時間
+Días del periodo	Days in the period	Dias do período	Tage im Zeitraum	计费天数	期間の日数
+DBO₅ del vertimiento	Effluent BOD₅	DBO₅ do efluente	BSB₅ des Abwassers	排水 BOD₅	排水の BOD₅
+SST del vertimiento	Effluent TSS	SST do efluente	AFS des Abwassers	排水总悬浮固体	排水の SS
+El agua se capta del mismo cuerpo al que se vierte	Water is taken from the same water body it is discharged to	A água é captada do mesmo corpo em que se lança	Wasser wird demselben Gewässer entnommen, in das eingeleitet wird	取水与排水为同一水体	取水と排水が同じ水域
+DBO₅ del agua captada	Intake water BOD₅	DBO₅ da água captada	BSB₅ des Entnahmewassers	取水 BOD₅	取水の BOD₅
+SST del agua captada	Intake water TSS	SST da água captada	AFS des Entnahmewassers	取水总悬浮固体	取水の SS
+Tarifa mínima DBO₅	Minimum rate for BOD₅	Tarifa mínima DBO₅	Mindestsatz BSB₅	BOD₅ 最低费率	BOD₅ の最低料率
+Tarifa mínima SST	Minimum rate for TSS	Tarifa mínima SST	Mindestsatz AFS	悬浮固体最低费率	SS の最低料率
+Factor regional	Regional factor	Fator regional	Regionalfaktor	区域系数	地域係数
+Monto del periodo	Amount for the period	Valor do período	Betrag für den Zeitraum	本期金额	期間の金額
+Por DBO₅	For BOD₅	Por DBO₅	Für BSB₅	BOD₅ 部分	BOD₅ 分
+Por SST	For TSS	Por SST	Für AFS	悬浮固体部分	SS 分
+Carga neta de DBO₅	Net BOD₅ load	Carga líquida de DBO₅	Netto-BSB₅-Fracht	BOD₅ 净负荷	BOD₅ 正味負荷
+Carga neta de SST	Net TSS load	Carga líquida de SST	Netto-AFS-Fracht	悬浮固体净负荷	SS 正味負荷
+Tarifa aplicada a la DBO₅	Rate applied to BOD₅	Tarifa aplicada à DBO₅	Angewandter Satz für BSB₅	BOD₅ 适用费率	BOD₅ の適用料率
+Monto por parámetro	Amount by parameter	Valor por parâmetro	Betrag je Parameter	按参数的金额	項目別の金額
+Tasa por uso del agua	Water use fee	Taxa pelo uso da água	Wassernutzungsgebühr	用水费	水利用料
+Cobro por el agua concesionada (Colombia)	Fee for licensed water (Colombia)	Cobrança pela água outorgada (Colômbia)	Gebühr für konzessioniertes Wasser (Kolumbien)	特许用水费用（哥伦比亚）	許可水量に対する料金（コロンビア）
+Caudal captado o concesionado	Abstracted or licensed flow	Vazão captada ou outorgada	Entnommene oder konzessionierte Menge	取水或许可流量	取水量または許可水量
+Tarifa de la tasa (TUA)	Fee rate (TUA)	Tarifa da taxa (TUA)	Gebührensatz (TUA)	费率（TUA）	料率（TUA）
+Factor de costo de oportunidad	Opportunity cost factor	Fator de custo de oportunidade	Opportunitätskostenfaktor	机会成本系数	機会費用係数
+Valor a pagar	Amount to pay	Valor a pagar	Zu zahlender Betrag	应付金额	支払額
+Volumen del periodo	Volume for the period	Volume do período	Volumen im Zeitraum	本期水量	期間の水量
+Valor por día	Amount per day	Valor por dia	Betrag pro Tag	每日金额	1日あたりの金額
+Valor por metro cúbico	Amount per cubic metre	Valor por metro cúbico	Betrag pro Kubikmeter	每立方米金额	1立方メートルあたりの金額
+Sí	Yes	Sim	Ja	是	はい
+Pangasius	Pangasius	Pangásius	Pangasius	巴沙鱼	パンガシウス
+Bagre africano	African catfish	Bagre-africano	Afrikanischer Raubwels	非洲鲶	アフリカナマズ
+Bagre de canal	Channel catfish	Bagre-do-canal	Getüpfelter Gabelwels	斑点叉尾鮰	チャネルキャットフィッシュ
+Barramundi	Barramundi	Barramundi	Barramundi	尖吻鲈	バラマンディ
+Carpa herbívora	Grass carp	Carpa-capim	Graskarpfen	草鱼	ソウギョ
+Endocrino	Endocrine	Endócrino	Hormonsystem	内分泌	内分泌
+Tiroides	Thyroid	Tireoide	Schilddrüse	甲状腺	甲状腺
+Corpúsculos de Stannius	Corpuscles of Stannius	Corpúsculos de Stannius	Stanniussche Körperchen	斯坦尼斯小体	スタニウス小体
+Glándula ultimobranquial	Ultimobranchial gland	Glândula ultimobranquial	Ultimobranchialdrüse	后鳃体	鰓後腺
+Urófisis	Urophysis	Urófise	Urophyse	尾垂体	尾部下垂体
+Órgano pineal	Pineal organ	Órgão pineal	Pinealorgan	松果体	松果体
+Órgano arborescente	Arborescent organ	Órgão arborescente	Baumförmiges Atmungsorgan	树状呼吸器官	樹状器官
+Barbillones nasales	Nasal barbels	Barbilhões nasais	Nasenbarteln	鼻须	鼻ひげ
+Mercado	Market	Mercado	Markt	市场	市場
+Conversión	Conversion	Conversão	Futterverwertung	饲料转化	飼料転換
+Escamas	Scales	Escamas	Schuppen	鳞片	鱗
+Enfermedad	Disease	Doença	Krankheit	疾病	病気
+Ficha por confirmar en una fuente abierta: tómala como orientación y consulta a un profesional.	This sheet is not yet confirmed in an open source: use it as guidance and consult a professional.	Ficha ainda não confirmada em fonte aberta: use-a como orientação e consulte um profissional.	Dieses Datenblatt ist noch nicht in einer offenen Quelle bestätigt: nutze es zur Orientierung und frage eine Fachperson.	本资料尚未在公开来源中确认：仅供参考，请咨询专业人士。	この資料は公開情報源でまだ確認されていません。目安として使い、専門家に相談してください。
