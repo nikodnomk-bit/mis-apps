@@ -11,6 +11,24 @@ const Q = {
     const w = Math.exp(11.8571 - 3840.70 / K - 216961 / K ** 2), th = 0.000975 - 1.426e-5 * T + 6.436e-8 * T * T;
     return C * P * ((1 - w / P) * (1 - th * P)) / ((1 - w) * (1 - th));
   },
+  /* Corrección salina del pKa del amonio (Khoo et al. 1977; procedimiento FDEP): I = fuerza iónica molal */
+  ionS: S => 19.9273 * S / (1000 - 1.005109 * S),
+  pKaS: (T, S) => Q.pKa(T) + (0.1552 - 0.0003142 * T) * Q.ionS(S),
+  fNH3s: (T, pH, S) => 1 / (1 + 10 ** (Q.pKaS(T, S) - pH)),
+  /* Corrección por presión común a Benson-Krause y Garcia-Gordon; P en atm */
+  corrP(C, T, P) { const K = T + 273.15, w = Math.exp(11.8571 - 3840.70 / K - 216961 / K ** 2), th = 0.000975 - 1.426e-5 * T + 6.436e-8 * T * T; return C * P * ((1 - w / P) * (1 - th * P)) / ((1 - w) * (1 - th)); },
+  /* Garcia y Gordon (1992), ajuste combinado de Benson-Krause en ml/L; 1 ml de O2 = 1,42905 mg */
+  odSatGG(T, S = 0, P = 1) {
+    const Ts = Math.log((298.15 - T) / (273.15 + T)), A = [2.00907, 3.22014, 4.0501, 4.94457, -0.256847, 3.88767], B = [-6.24523e-3, -7.37614e-3, -1.0341e-2, -8.17083e-3];
+    const ln = A[0] + A[1] * Ts + A[2] * Ts ** 2 + A[3] * Ts ** 3 + A[4] * Ts ** 4 + A[5] * Ts ** 5 + S * (B[0] + B[1] * Ts + B[2] * Ts ** 2 + B[3] * Ts ** 3) - 4.88682e-7 * S * S;
+    return Q.corrP(Math.exp(ln) * 1.42905, T, P);
+  },
+  odSatP(T, S, P) { const K = T + 273.15; return Q.corrP(Math.exp(-139.34411 + 1.575701e5 / K - 6.642308e7 / K ** 2 + 1.2438e10 / K ** 3 - 8.621949e11 / K ** 4 - S * (0.017674 - 10.754 / K + 2140.7 / K ** 2)), T, P); },
+  /* Factores de fricción explícitos */
+  fSJ: (Re, rr) => Re < 2300 ? 64 / Re : 0.25 / Math.log10(rr / 3.7 + 5.74 / Re ** 0.9) ** 2,           // Swamee y Jain (1976)
+  fHa: (Re, rr) => Re < 2300 ? 64 / Re : 1 / (-1.8 * Math.log10((rr / 3.7) ** 1.11 + 6.9 / Re)) ** 2,  // Haaland (1983)
+  /* Hazen-Williams en SI: V = 0,849·C·R^0,63·S^0,54 → pendiente de energía */
+  sHW: (V, D, C) => (V / (0.849 * C * (D / 4) ** 0.63)) ** (1 / 0.54),
   co2: (alc, pH, T) => { const K = T + 273.15, pK1 = 3404.71 / K + 0.032786 * K - 14.8435; return alc / 50 * 44.01 * 10 ** (pK1 - pH); }, // mg/L; alc mg/L CaCO3
   nu: T => 1.79e-6 / (1 + 0.03368 * T + 0.000221 * T * T),                        // m²/s viscosidad cinemática
   /* --- población y crecimiento --- */
@@ -81,6 +99,31 @@ const Q = {
     const es = Math.sqrt((1 / sw + (mu - xm) ** 2 / Sxx) / (b * b)), L = p => 10 ** ((Q.inv(p) - a) / b);
     return { ok: true, a, b, p0, q, sk, cl50: 10 ** mu, lo: 10 ** (mu - 1.96 * es), hi: 10 ** (mu + 1.96 * es), L, chi, gl };
   },
+  /* Logit por máxima verosimilitud (IRLS), con la misma corrección de Abbott */
+  logit(d) {
+    const ctl = d.filter(x => x.c === 0), p0 = ctl.length ? ctl.reduce((s, x) => s + x.m, 0) / ctl.reduce((s, x) => s + x.n, 0) : 0;
+    const q = d.filter(x => x.c > 0).map(x => ({ x: Math.log10(x.c), c: x.c, n: x.n, p: lim((x.m / x.n - p0) / (1 - p0), 0, 1) }));
+    if (q.length < 3 || !q.some(v => v.p > 0 && v.p < 1)) return { ok: false, p0, q };
+    const lg = p => Math.log(p / (1 - p)); let { a, b } = Q.regr(q.map(v => v.x), q.map(v => lg(lim(v.p, .01, .99)))); let sw, sx, sxx;
+    for (let it = 0; it < 200; it++) {
+      sw = sx = sxx = 0; let sy = 0, sxy = 0;
+      q.forEach(v => { const e = lim(a + b * v.x, -30, 30), P = lim(1 / (1 + Math.exp(-e)), 1e-9, 1 - 1e-9), w = v.n * P * (1 - P), y = e + (v.p - P) / (P * (1 - P)); sw += w; sx += w * v.x; sxx += w * v.x * v.x; sy += w * y; sxy += w * v.x * y; });
+      const dn = sw * sxx - sx * sx, nb = (sw * sxy - sx * sy) / dn, na = (sy - nb * sx) / sw, dl = Math.abs(nb - b) + Math.abs(na - a); a = na; b = nb; if (dl < 1e-10) break;
+    }
+    if (!(b > 0)) return { ok: false, p0, q };
+    const mu = -a / b, xm = sx / sw, Sxx = sxx - sx * sx / sw, es = Math.sqrt((1 / sw + (mu - xm) ** 2 / Sxx) / (b * b)), L = p => 10 ** ((Math.log(p / (1 - p)) - a) / b);
+    const chi = q.reduce((s, v) => { const P = lim(1 / (1 + Math.exp(-(a + b * v.x))), 1e-9, 1 - 1e-9); return s + v.n * (v.p - P) ** 2 / (P * (1 - P)); }, 0);
+    return { ok: true, a, b, p0, q, cl50: 10 ** mu, lo: 10 ** (mu - 1.96 * es), hi: 10 ** (mu + 1.96 * es), L, chi, gl: q.length - 2, F: x => 1 / (1 + Math.exp(-(a + b * x))) };
+  },
+  /* Distribución del rango estudentizado (Tukey) por integración numérica */
+  pRango(w, k) { if (w <= 0) return 0; const f = z => Math.exp(-z * z / 2) / 2.5066282746 * (Q.Phi(z) - Q.Phi(z - w)) ** (k - 1); let s = 0; const a = -8, b = 8, n = 400, h = (b - a) / n; for (let i = 0; i <= n; i++) s += (i === 0 || i === n ? 1 : i % 2 ? 4 : 2) * f(a + i * h); return Math.min(1, k * s * h / 3); },
+  pTukey(q, k, v) {
+    if (q <= 0) return 0; if (v > 5000) return Q.pRango(q, k);
+    const lc = Math.log(v) * v / 2 - Q.lnG(v / 2) - (v / 2 - 1) * Math.LN2, g = s => Math.exp(lc + (v - 1) * Math.log(s) - v * s * s / 2);
+    const hi = 1 + 8 / Math.sqrt(v), lo = Math.max(1e-6, 1 - 8 / Math.sqrt(v)), n = 300, h = (hi - lo) / n; let s = 0;
+    for (let i = 0; i <= n; i++) { const x = lo + i * h; s += (i === 0 || i === n ? 1 : i % 2 ? 4 : 2) * g(x) * Q.pRango(q * x, k); } return Math.min(1, s * h / 3);
+  },
+  qTukey(p, k, v) { let a = 0, b = 50; for (let i = 0; i < 50; i++) { const m = (a + b) / 2; Q.pTukey(m, k, v) < p ? a = m : b = m; } return (a + b) / 2; },
   inv(p) { let a = -8, b = 8; for (let i = 0; i < 70; i++) { const m = (a + b) / 2; Q.Phi(m) < p ? a = m : b = m; } return (a + b) / 2; },
   karber(q) {                                                                     // Spearman-Karber con respuesta monótona
     const v = [...q].sort((a, b) => a.x - b.x); if (v.length < 2) return null; const p = v.map(x => x.p);
