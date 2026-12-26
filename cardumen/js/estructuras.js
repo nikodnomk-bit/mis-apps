@@ -134,7 +134,7 @@ const E3 = {
   },
   desarenador(d, M) {
     const G = new THREE.Group(), t = Math.max(.12, d.B * .06), Le = d.L * .2, hp = d.h + .3;
-    G.add(Object.assign(caja3(d.L, d.h, d.B, M.agua), { position: new THREE.Vector3(0, d.h / 2, 0) }));
+    { const a = caja3(d.L, d.h, d.B, M.agua); a.position.y = d.h / 2; G.add(a); }
     [[d.L + 2 * t, hp, t, 0, hp / 2, d.B / 2 + t / 2], [d.L + 2 * t, hp, t, 0, hp / 2, -d.B / 2 - t / 2], [t, hp, d.B, d.L / 2 + t / 2, hp / 2, 0], [d.L + 2 * t, t, d.B + 2 * t, 0, -t / 2, 0]].forEach(([a, b, c, x, y, z]) => { const m = caja3(a, b, c, M.conc); m.position.set(x, y, z); G.add(m); });
     const lodo = caja3(d.L, .15, d.B, M.lodo); lodo.position.y = .075; G.add(lodo);
     const tr = tronco(d.B, d.h, d.B * .35, d.h * .5, Le, M.conc); tr.rotation.z = Math.PI / 2; tr.position.set(-d.L / 2, d.h / 2, 0); G.add(tr);

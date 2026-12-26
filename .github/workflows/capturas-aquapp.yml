@@ -9,6 +9,8 @@ on:
         description: 'Vistas separadas por coma'
         required: false
         default: ''
+permissions:
+  contents: write
 jobs:
   capturas:
     runs-on: ubuntu-latest
@@ -28,7 +30,7 @@ jobs:
           sleep 2; mkdir -p /tmp/cap/capturas
           cp cardumen-empaque/pruebas/capturas.mjs /tmp/cap/ && cd /tmp/cap && node capturas.mjs && mv capturas $GITHUB_WORKSPACE/
         working-directory: .
-      - uses: actions/upload-artifact@v4
-        with:
-          name: capturas
-          path: capturas/
+      - name: Publicar capturas en la rama capturas-aquapp
+        run: |
+          cd capturas && git init -q && git checkout -q -b capturas-aquapp && git add . && git -c user.name=capturas -c user.email=capturas@users.noreply.github.com commit -qm "Capturas $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" capturas-aquapp
