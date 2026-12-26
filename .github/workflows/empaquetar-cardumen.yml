@@ -39,11 +39,38 @@ jobs:
           node nativo/instalar.js
       - name: Poner el ícono de la app
         run: npx capacitor-assets generate --android --iconBackgroundColor '#363F39' --iconBackgroundColorDark '#363F39' --splashBackgroundColor '#4A554C' --splashBackgroundColorDark '#4A554C'
-      - name: Compilar APK
+      # Firma con la llave fija de Aquapp si está en los secretos privados del repositorio
+      # (así cada versión se instala encima de la anterior sin borrar datos). Si no está,
+      # firma con una llave de un solo uso: para instalar habría que desinstalar la versión anterior.
+      - name: Compilar APK firmada
         working-directory: cardumen-empaque/android
-        run: ./gradlew assembleDebug --no-daemon
-      - name: Renombrar APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Aquapp.apk
+        env:
+          KS_B64: ${{ secrets.AQUAPP_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.AQUAPP_KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.AQUAPP_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.AQUAPP_KEY_PASS }}
+        run: |
+          KS="$RUNNER_TEMP/aquapp.jks"
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$KS"
+            echo "Firmando con la llave fija de Aquapp"
+          else
+            echo "::warning::No hay llave fija en los secretos: se firma con una llave de un solo uso"
+            KS_PASS=temporal123; KEY_PASS=temporal123; KEY_ALIAS=temporal
+            keytool -genkeypair -keystore "$KS" -storetype PKCS12 -alias temporal -keyalg RSA -keysize 2048 -validity 30 \
+              -dname "CN=Prueba" -storepass "$KS_PASS" -keypass "$KEY_PASS" >/dev/null
+          fi
+          ./gradlew assembleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file="$KS" \
+            -Pandroid.injected.signing.store.password="$KS_PASS" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$KEY_PASS"
+          rm -f "$KS"
+      - name: Renombrar APK y mostrar su firma
+        run: |
+          APK=$(ls android/app/build/outputs/apk/release/*.apk | grep -v unsigned | head -1)
+          cp "$APK" Aquapp.apk
+          "$ANDROID_HOME"/build-tools/$(ls "$ANDROID_HOME"/build-tools | sort -V | tail -1)/apksigner verify --print-certs Aquapp.apk | grep -i "SHA-256"
       - uses: actions/upload-artifact@v4
         with:
           name: Aquapp-android

@@ -168,8 +168,16 @@ const Ses = {
   },
   salir() { this.guardar(); Alm.del('activa'); this.u = null; this.d = D0(); aplicar(); },
   borrar() { const id = this.u.id; Alm.set('usuarios', this.usuarios().filter(u => u.id !== id)); Alm.del('datos:' + id); Alm.del('activa'); this.u = null; this.d = D0(); aplicar(); },
-  /* Reabre la última sesión solo si el perfil no tiene contraseña */
-  reanudar() { const id = Alm.get('activa', null), u = this.usuarios().find(x => x.id === id); if (u && (!u.h || sessionStorage.getItem('cdm:s') === u.id)) { this.cargar(u); return true; } return false; }
+  /* Reabre la última sesión: sin contraseña siempre; con contraseña si el perfil la deja abierta (por defecto sí).
+     Si además pidió huella al abrir, devuelve 'huella' para que la portada la pida antes de entrar. */
+  reanudar() {
+    const id = Alm.get('activa', null), u = this.usuarios().find(x => x.id === id); if (!u) return false; let s = null; try { s = sessionStorage.getItem('cdm:s'); } catch (e) { }
+    if (!u.h || s === u.id) { this.cargar(u); return true; }
+    if (u.keep === false) return false;
+    if (u.bio && u.abreHuella && Huella.nat()) return 'huella';
+    this.cargar(u); return true;
+  },
+  mantener(si, huella) { const us = this.usuarios(), u = us.find(x => x.id === this.u.id); if (si != null) u.keep = !!si; if (huella != null) u.abreHuella = !!huella; Alm.set('usuarios', us); this.u = u; },
 };
 
 /* ---------- huella (solo en la app de Android) ---------- */
