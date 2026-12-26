@@ -8,8 +8,10 @@ const errores = []; p.on('pageerror', e => errores.push(e.message)); p.on('conso
 await p.goto(base); await p.waitForTimeout(800);
 await p.evaluate(async () => { await Ses.crear('Prueba', ''); pintar(); });
 for (const v of vistas) {
+  if (v.startsWith('idioma:')) { await p.evaluate(l => Tr.poner(l), v.slice(7)); await p.waitForTimeout(2500); continue; }
+  const pre = await p.evaluate(() => Tr.l === 'es' ? '' : Tr.l + '-');
   await p.evaluate(h => { location.hash = '#/' + h; }, v); await p.waitForTimeout(900);
-  const n = v.replace(/\//g, '_');
+  const n = pre + v.replace(/\//g, '_');
   const m = await p.$('.modelo');
   if (m) {
     await m.scrollIntoViewIfNeeded(); await p.waitForTimeout(300); await m.screenshot({ path: `capturas/${n}-2d.png` });

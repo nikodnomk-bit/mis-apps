@@ -1,1 +1,1 @@
-anatomia/bocachico,anatomia/yamu,anatomia/pirarucu,anatomia/cobia,anatomia/tilapia,ajustes
+idioma:en,inicio,ajustes,c/raceway,enfermedades,anatomia/cobia,idioma:ja,inicio,c/estanque,legislacion,idioma:de,inicio
