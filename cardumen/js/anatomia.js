@@ -307,7 +307,8 @@ const MICRO = {
   nanno: ['Nannochloropsis', 'Nannochloropsis oculata', 'alga'], iso: ['Tisochrysis (T-Iso)', 'Tisochrysis lutea', 'alga'], tetra: ['Tetraselmis', 'Tetraselmis suecica', 'alga'], chaeto: ['Chaetoceros', 'Chaetoceros calcitrans', 'alga'], chlorella: ['Chlorella', 'Chlorella vulgaris', 'alga'], espirulina: ['Espirulina', 'Limnospira (Arthrospira) platensis', 'alga']
 };
 const GRUPOS = [['pez', 'Peces', ['tilapia', 'trucha', 'salmon', 'cachama', 'bagre', 'carpa', 'pargo', 'atun']], ['cru', 'Crustáceos', ['camaron']], ['zoo', 'Zooplancton', ['rotifero', 'copepodo', 'artemia']], ['alga', 'Microalgas', ['nanno', 'iso', 'tetra', 'chaeto', 'chlorella', 'espirulina']]];
-const modNom = id => ESP[id] ? ESP[id].n : MICRO[id][0], modCien = id => ESP[id] ? ESP[id].s : MICRO[id][1];
+const ATL = {};
+const modNom = id => ESP[id] ? ESP[id].n : ATL[id] ? ATL[id].n : MICRO[id][0], modCien = id => ESP[id] ? ESP[id].s : ATL[id] ? ATL[id].s : MICRO[id][1];
 
 /* Ficha: resumen, pares [rótulo, dato], refs, enfermedades (claves de ENF) */
 const FICHA = {

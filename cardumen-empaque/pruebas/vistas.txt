@@ -1,1 +1,1 @@
-anatomia/tilapia,anatomia/trucha,anatomia/cachama,anatomia/bagre,anatomia/camaron,c/jaula
+anatomia/bocachico,anatomia/yamu,anatomia/pirarucu,anatomia/cobia,anatomia/tilapia,ajustes

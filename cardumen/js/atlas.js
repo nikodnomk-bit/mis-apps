@@ -4,7 +4,7 @@ const sistemaDe = k => (PARTE[k] ? PARTE[k][2] : ORG[k] && ORG[k][1]);
 const VFis = {
   visor: null, e: { op: 100, sis: '', k: null, nom: false }, pt: [],
   html(sp) {
-    sp = this.sp = (ESP[sp] || MICRO[sp]) ? sp : (ESP[Ses.d.aj.modelo] || MICRO[Ses.d.aj.modelo]) ? Ses.d.aj.modelo : Ses.d.aj.especie || 'tilapia'; const g = GRUPOS.find(x => x[2].includes(sp));
+    sp = this.sp = (ESP[sp] || ATL[sp] || MICRO[sp]) ? sp : (ESP[Ses.d.aj.modelo] || ATL[Ses.d.aj.modelo] || MICRO[Ses.d.aj.modelo]) ? Ses.d.aj.modelo : Ses.d.aj.especie || 'tilapia'; const g = GRUPOS.find(x => x[2].includes(sp));
     return `<section class="cab"><div><h1>Atlas 3D</h1><p>Gira con un dedo, acerca con dos y toca una parte. Al acercarte aparecen más puntos.</p></div></section>
     <div class="pila" style="gap:10px"><div class="seg" role="group" aria-label="Grupo">${GRUPOS.map(x => `<button data-gr="${x[0]}" aria-pressed="${x === g}">${x[1]}</button>`).join('')}</div><div class="chips" role="group" aria-label="Organismo" id="orgs"></div></div>
     <section class="dos d3"><div class="pila">
