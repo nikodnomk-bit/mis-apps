@@ -148,7 +148,7 @@ const E3 = {
     const fondo = new THREE.Mesh(new THREE.CircleGeometry(R, 32), M.red); fondo.rotation.x = Math.PI / 2; fondo.position.y = -d.h; G.add(fondo);
     const sup = new THREE.Mesh(new THREE.CircleGeometry(R * 3.2, 64), M3('#2e8fb3', { r: .1, op: .35, ds: true })); sup.rotation.x = -Math.PI / 2; sup.userData.nofit = 1; G.add(sup);
     const an = d.an * Math.PI / 180, prof = d.h * 1.6, Lh = prof / Math.tan(an);
-    for (let i = 0; i < d.nl; i++) { const t = i / d.nl * Math.PI * 2 + .3, p0 = new THREE.Vector3(Math.cos(t) * R, 0, Math.sin(t) * R), p1 = new THREE.Vector3(Math.cos(t) * (R + Lh), -prof, Math.sin(t) * (R + Lh)); const g = new THREE.BufferGeometry().setFromPoints([p0, p1]); G.add(new THREE.Line(g, new THREE.LineBasicMaterial({ color: '#222' }))); const an2 = caja3(.6, .4, .6, M.metal); an2.position.copy(p1); G.add(an2); }
+    for (let i = 0; i < d.nl; i++) { const t = i / d.nl * Math.PI * 2 + .3, p0 = new THREE.Vector3(Math.cos(t) * R, 0, Math.sin(t) * R), p1 = new THREE.Vector3(Math.cos(t) * (R + Lh), -prof, Math.sin(t) * (R + Lh)); const g = new THREE.BufferGeometry().setFromPoints([p0, p1]); const ln = new THREE.Line(g, new THREE.LineBasicMaterial({ color: '#222' })); ln.userData.nofit = 1; G.add(ln); const an2 = caja3(.6, .4, .6, M.metal); an2.position.copy(p1); an2.userData.nofit = 1; G.add(an2); }
     return G;
   },
   vertedero(d, M) {

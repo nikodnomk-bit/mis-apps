@@ -23,6 +23,8 @@ jobs:
           mkdir -p /tmp/ex && cd /tmp/ex && npm init -y >/dev/null && npm i acorn acorn-walk >/dev/null
           NODE_PATH=/tmp/ex/node_modules node $GITHUB_WORKSPACE/cardumen-empaque/i18n/extraer.js $GITHUB_WORKSPACE/cardumen /tmp/textos.json
       - name: Traducir
+        env:
+          TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD: '1'
         run: |
           pip install -q argostranslate
           python cardumen-empaque/i18n/traducir.py /tmp/textos.json cardumen/i18n cardumen-empaque/i18n/cache
