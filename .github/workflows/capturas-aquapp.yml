@@ -1,0 +1,32 @@
+name: Capturas de Aquapp
+on:
+  workflow_dispatch:
+    inputs:
+      vistas:
+        description: 'Vistas separadas por coma'
+        required: false
+        default: ''
+jobs:
+  capturas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Preparar navegador
+        run: |
+          mkdir -p /tmp/cap && cd /tmp/cap && npm init -y >/dev/null && npm i playwright@1.49.1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Tomar capturas
+        env:
+          VISTAS: ${{ github.event.inputs.vistas }}
+        run: |
+          cd cardumen && python3 -m http.server 8080 >/dev/null 2>&1 &
+          sleep 2; mkdir -p /tmp/cap/capturas
+          cp cardumen-empaque/pruebas/capturas.mjs /tmp/cap/ && cd /tmp/cap && node capturas.mjs && mv capturas $GITHUB_WORKSPACE/
+        working-directory: .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capturas
+          path: capturas/

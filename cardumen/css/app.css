@@ -397,3 +397,6 @@ html.claro .guia .paso h3 .ic{color:var(--ink)}
 .mu-terminal{background:#05070d;color:#7aa2ff;border-radius:0}.mu-terminal b{font-family:ui-monospace,Consolas,monospace;font-weight:400}.mu-terminal i{background:#5ef0c8;height:2px}
 .mu-calido{background:radial-gradient(circle at 70% 20%,#4a2a10,#120e0b);color:#fbf4ec}.mu-calido b{font-family:Georgia,Cambria,serif;font-weight:400}.mu-calido i{background:#ffb454}
 .mu-sereno{background:#edf3ee;color:#132218;border-radius:16px}.mu-sereno i{background:#2e7d3d;height:5px;border-radius:5px}
+
+/* modelos de estructuras */
+.modelo .m2 svg{width:100%;height:auto;max-height:340px}.modelo .m3 canvas{display:block;width:100%;height:min(62vh,360px);touch-action:none;border-radius:14px;background:linear-gradient(var(--card),color-mix(in srgb,var(--c1) 10%,var(--card)));cursor:grab}
