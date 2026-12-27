@@ -219,7 +219,11 @@ final class Avisos {
 
     /** Programa todo de nuevo con los datos que mandó la app. */
     static void programar(Context c) {
-        prefs(c).edit().putLong("ultima", System.currentTimeMillis()).commit();
+        // Se conserva la última revisión para no saltarse un aviso que tocaba mientras el celular estaba apagado
+        // o la hora cambió hacia adelante. Si el reloj se atrasó, se empieza desde ahora.
+        SharedPreferences p = prefs(c);
+        long ahora = System.currentTimeMillis(), u = p.getLong("ultima", -1);
+        if (u < 0 || u > ahora + 60_000) p.edit().putLong("ultima", ahora).commit();
         revisar(c);
     }
 
