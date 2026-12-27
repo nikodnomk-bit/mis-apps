@@ -33,7 +33,7 @@ adb shell am force-stop $PKG; sleep 2
 echo "== Instalando encima la versión nueva"; adb install -r nuevo/*.apk && echo "INSTALÓ ENCIMA SIN DESINSTALAR" || { echo "FALLO: no instala encima"; exit 1; }
 adb shell dumpsys package $PKG | grep -E "versionCode|versionName" | head -2
 abrir; sleep 5; foto 3-nueva-al-abrir
-X=$(ui); echo "$X" | grep -o 'text="[^"]*"' | head -40
+for k in 1 2 3 4; do X=$(ui); echo "$X" | grep -q 'Prueba\|Crea tu perfil' && break; sleep 5; done; echo "$X" | grep -o 'text="[^"]*"' | head -40
 if echo "$X" | grep -q 'text="Crea tu perfil"'; then echo "RESULTADO: LA APP PIDE CREAR PERFIL: SE PERDIERON LOS DATOS"; elif echo "$X" | grep -q "Prueba"; then echo "RESULTADO: EL PERFIL Y LA SESIÓN SIGUEN DESPUÉS DE ACTUALIZAR"; else echo "RESULTADO: NO SE VIO EL PERFIL TRAS ACTUALIZAR"; fi
 
 # ---------- Widget y notificaciones ----------
@@ -42,15 +42,15 @@ read SW SH < <(adb shell wm size | tail -1 | sed 's/.*: //; s/x/ /' | tr -d "\r"
 casa() { adb shell input keyevent 3; sleep 2; }
 ve() { casa; echo "-- abrir en $1"; adb shell am start -W -n "$ACT" --es aquapp_ruta "$1" >/dev/null 2>&1; sleep 7; }
 teclado() { adb shell dumpsys input_method | grep -q "mInputShown=true" && { adb shell input keyevent 4; sleep 1; }; true; }
-toca() { for k in $(seq 1 ${VECES:-30}); do X=$(ui); P=$(echo "$X" | LIM=$((SH*86/100)) centro "$1"); if [ -n "$P" ]; then echo "toco $1 en $P"; adb shell input tap $P; return 0; fi; adb shell input swipe $((SW/2)) $((SH*7/10)) $((SW/2)) $((SH*35/100)) 400; sleep 2; done; echo "NO ENCONTRÉ $1"; return 1; }
+toca() { for k in $(seq 1 ${VECES:-30}); do X=$(ui); P=$(echo "$X" | LIM=$((SH*86/100)) centro "$1"); if [ -n "$P" ]; then echo "toco $1 en $P"; adb shell input tap $P; return 0; fi; adb shell input swipe $((SW/2)) $((SH*50/100)) $((SW/2)) $((SH*22/100)) 400; sleep 2; done; echo "NO ENCONTRÉ $1"; return 1; }
 escribe() { toca "$1" && sleep 1 && adb shell input text "$2" && sleep 1; }
 echo "== Crear un lote con un registro de oxígeno bajo"
 ve datos; foto 4-mis-datos
 toca 'text="Nuevo lote"'; sleep 3; escribe 'text="Nombre"' 'Estanque%s3'; adb shell input keyevent 66; sleep 5; foto 5-lote
 toca 'text="Registrar día"'; sleep 3
 escribe 'text="Temperatura"' 28; teclado; escribe 'text="Oxígeno"' 2.5; teclado; foto 5b-registro-lleno
-ui | grep -o 'text="[^"]*"' | grep -v 'text=""' | head -30
-toca 'text="Guardar'; sleep 5
+adb shell input keyevent 66; sleep 4; X=$(ui)
+if echo "$X" | grep -q 'text="Fecha"'; then echo "la hoja sigue abierta: busco Guardar"; toca 'text="Guardar'; sleep 5; else echo "registro enviado con Enter"; fi
 foto 6-lote-con-registro; ui | grep -o 'text="[^"]*"' | head -30
 echo "== Visitar una herramienta para que el widget la muestre como última sección"
 ve c/racion; foto 7-racion
