@@ -87,8 +87,8 @@ else:
 print(int(time.mktime(t.timetuple())*1000))")
 echo "adelanto el reloj a $(TZ=${TZ0:-UTC} date -d @$((DEST/1000)))"; adb shell cmd alarm set-time $DEST; sleep 30
 adb shell dumpsys notification --noredact | grep -E "pkg=co.cardumen.app" | grep -o "id=[0-9]*" | sort -u
-if ! adb shell dumpsys notification --noredact | grep -q "co.cardumen.app id=91"; then echo "sin aviso tras cambiar la hora: lo fuerzo con root"; adb root; sleep 4; adb shell am broadcast -n $PKG/.AvisoReceiver -a co.cardumen.app.AVISO; sleep 8; fi
+if ! adb shell dumpsys notification --noredact | grep -qE "pkg=co.cardumen.app user=UserHandle\{0\} id=91"; then echo "sin aviso tras cambiar la hora: lo fuerzo con root"; adb root; sleep 4; adb shell am broadcast -n $PKG/.AvisoReceiver -a co.cardumen.app.AVISO; sleep 8; fi
 adb shell cmd statusbar expand-notifications; sleep 3; foto 13-aviso-programado
-adb shell dumpsys notification --noredact | grep -A20 "co.cardumen.app id=91" | grep -E "android.title=|android.text=|android.bigText=" | head -6
-adb shell dumpsys notification --noredact | grep -q "co.cardumen.app id=91" && echo "RESULTADO: AVISO PROGRAMADO DISPARADO" || echo "AVISO: no se vio el aviso programado"
+adb shell dumpsys notification --noredact | grep -A20 -E "pkg=co.cardumen.app user=UserHandle\{0\} id=91" | grep -E "android.title=|android.text=|android.bigText=" | head -6
+adb shell dumpsys notification --noredact | grep -qE "pkg=co.cardumen.app user=UserHandle\{0\} id=91" && echo "RESULTADO: AVISO PROGRAMADO DISPARADO" || echo "AVISO: no se vio el aviso programado"
 adb shell cmd statusbar collapse
