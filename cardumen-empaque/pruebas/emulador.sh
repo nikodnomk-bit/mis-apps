@@ -72,20 +72,17 @@ ve ajustes; toca 'text="Enviar una de prueba"'; sleep 3; foto 11-permiso
 sin '(?i)text="(allow|permitir)"' || true; sleep 5
 adb shell cmd statusbar expand-notifications; sleep 3; foto 12-notificacion-prueba; adb shell cmd statusbar collapse; sleep 1
 adb shell dumpsys notification --noredact | grep -A12 "pkg=co.cardumen.app" | grep -E "android.title|android.text|channel" | head -12
-echo "== Aviso programado: volver a medir el agua"
+echo "== Aviso programado: recordatorio del registro diario (18:00 por defecto)"
 adb shell dumpsys alarm | grep -B2 -A4 "co.cardumen.app" | head -16
 TZ0=$(adb shell getprop persist.sys.timezone | tr -d "\r"); echo "zona del emulador: $TZ0"
 DEST=$(TZ=${TZ0:-UTC} python3 -c "
 import time,datetime as d
-t=d.datetime.now()+d.timedelta(hours=2)
-if t.hour>=21 or t.hour<6:
-  if t.hour>=21: t=t+d.timedelta(days=1)
-  t=t.replace(hour=6,minute=30,second=0)
-t=t+d.timedelta(minutes=5)
+n=d.datetime.now(); t=n.replace(hour=18,minute=3,second=0,microsecond=0)
+if t<=n: t=t+d.timedelta(days=1)
 print(int(time.mktime(t.timetuple())*1000))")
-echo "adelanto el reloj a $DEST"; adb shell cmd alarm set-time $DEST; sleep 20
-adb shell dumpsys notification --noredact | grep -A12 "pkg=co.cardumen.app" | grep -E "android.title|android.text" | head -12
-if ! adb shell dumpsys notification --noredact | grep -q "Vuelve a medir"; then echo "sin aviso tras cambiar la hora: lo fuerzo con root"; adb root; sleep 4; adb shell am broadcast -n $PKG/.AvisoReceiver -a co.cardumen.app.AVISO; sleep 8; fi
+echo "adelanto el reloj a las 18:03 ($DEST)"; adb shell cmd alarm set-time $DEST; sleep 25
+adb shell dumpsys notification --noredact | grep -A14 "pkg=co.cardumen.app" | grep -E "id=|android.title|android.text" | head -12
+if ! adb shell dumpsys notification --noredact | grep -q "id=91001"; then echo "sin aviso tras cambiar la hora: lo fuerzo con root"; adb root; sleep 4; adb shell am broadcast -n $PKG/.AvisoReceiver -a co.cardumen.app.AVISO; sleep 8; fi
 adb shell cmd statusbar expand-notifications; sleep 3; foto 13-aviso-programado
-adb shell dumpsys notification --noredact | grep -q "Vuelve a medir" && echo "RESULTADO: AVISO PROGRAMADO DISPARADO" || echo "AVISO: no se vio el aviso programado"
+adb shell dumpsys notification --noredact | grep -q "id=91001" && echo "RESULTADO: AVISO PROGRAMADO DISPARADO" || echo "AVISO: no se vio el aviso programado"
 adb shell cmd statusbar collapse
