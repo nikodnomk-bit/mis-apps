@@ -14,7 +14,7 @@
       <TextView android:id="@+id/wg_cont_t" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:textColor="#E8F1F4" android:maxLines="2" android:ellipsize="end" android:fontFamily="sans-serif-medium" />
       <TextView android:id="@+id/wg_cont_s" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#B8C7CD" android:maxLines="2" android:ellipsize="end" />
     </LinearLayout>
-    <View android:id="@+id/wg_sep" android:layout_width="match_parent" android:layout_height="8dp" />
+    <FrameLayout android:id="@+id/wg_sep" android:layout_width="match_parent" android:layout_height="8dp" />
     <LinearLayout android:id="@+id/wg_lote" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="10dp" android:background="@drawable/wg_tarjeta">
       <TextView android:id="@+id/wg_lote_t" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#B8C7CD" android:maxLines="1" android:ellipsize="end" />
       <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="horizontal">

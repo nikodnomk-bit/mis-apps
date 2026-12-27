@@ -48,7 +48,7 @@ echo "== Crear un lote con un registro de oxígeno bajo"
 ve datos; foto 4-mis-datos
 toca 'text="Nuevo lote"'; sleep 3; escribe 'text="Nombre"' 'Estanque%s3'; adb shell input keyevent 66; sleep 5; foto 5-lote
 toca 'text="Registrar día"'; sleep 3
-escribe 'text="Temperatura"' 28; teclado; escribe 'text="Oxígeno"' 2.5; teclado; escribe 'text="Peso promedio"' 80; teclado; foto 5b-registro-lleno
+escribe 'text="Temperatura"' 28; teclado; escribe 'text="Oxígeno"' 2.5; teclado; foto 5b-registro-lleno
 ui | grep -o 'text="[^"]*"' | grep -v 'text=""' | head -30
 toca 'text="Guardar'; sleep 5
 foto 6-lote-con-registro; ui | grep -o 'text="[^"]*"' | head -30
@@ -61,6 +61,7 @@ sin() { for k in 1 2 3 4 5; do X=$(ui); P=$(echo "$X" | centro "$1"); [ -n "$P" 
 sin '(?i)text="(add|añadir|agregar)[^"]*"' || true; sleep 4
 casa; sleep 4; foto 9-widget-en-inicio
 adb shell dumpsys appwidget | grep -A4 "co.cardumen.app" | head -20
+adb logcat -d | grep -iE "RemoteViews|AppWidget|InflateException|cardumen" | grep -iE "error|exception|fail|can't|class" | tail -15
 X=$(ui); echo "$X" | grep -o 'text="[^"]*"' | head -40
 adb shell uiautomator dump /sdcard/u2.xml >/dev/null 2>&1; adb pull /sdcard/u2.xml capturas/inicio.xml >/dev/null 2>&1
 if echo "$X" | grep -q 'Seguir donde ibas'; then echo "RESULTADO: WIDGET PUESTO Y CON DATOS"; else echo "AVISO: no se vio el texto del widget"; fi
