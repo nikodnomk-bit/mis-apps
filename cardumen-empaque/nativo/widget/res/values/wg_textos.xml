@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wg_nombre">Aquapp</string>
+    <string name="wg_descripcion">Tu última sección, tu lote y una recomendación</string>
+    <string name="wg_seguir">Seguir donde ibas</string>
+    <string name="wg_protegido">Perfil protegido. Abre Aquapp para ver tus datos.</string>
+    <string name="wg_registrar">Registrar hoy</string>
+    <string name="wg_vacio">Abre Aquapp para preparar el widget.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wg_nombre">Aquapp</string>
+    <string name="wg_descripcion">Your last section, your batch and a recommendation</string>
+    <string name="wg_seguir">Pick up where you left off</string>
+    <string name="wg_protegido">Protected profile. Open Aquapp to see your data.</string>
+    <string name="wg_registrar">Log today</string>
+    <string name="wg_vacio">Open Aquapp to set up the widget.</string>
+</resources>

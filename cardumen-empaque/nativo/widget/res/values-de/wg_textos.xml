@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wg_nombre">Aquapp</string>
+    <string name="wg_descripcion">Dein letzter Bereich, deine Charge und eine Empfehlung</string>
+    <string name="wg_seguir">Weitermachen, wo du warst</string>
+    <string name="wg_protegido">Geschütztes Profil. Öffne Aquapp, um deine Daten zu sehen.</string>
+    <string name="wg_registrar">Heute erfassen</string>
+    <string name="wg_vacio">Öffne Aquapp, um das Widget einzurichten.</string>
+</resources>

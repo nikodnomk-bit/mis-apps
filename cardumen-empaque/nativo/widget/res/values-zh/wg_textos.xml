@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wg_nombre">Aquapp</string>
+    <string name="wg_descripcion">上次查看的部分、你的批次和一条建议</string>
+    <string name="wg_seguir">从上次离开处继续</string>
+    <string name="wg_protegido">受保护的档案。打开 Aquapp 查看你的数据。</string>
+    <string name="wg_registrar">今天记录</string>
+    <string name="wg_vacio">打开 Aquapp 以设置小组件。</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wg_nombre">Aquapp</string>
+    <string name="wg_descripcion">前回のセクション、ロット、おすすめ</string>
+    <string name="wg_seguir">前回の続きから</string>
+    <string name="wg_protegido">保護されたプロフィールです。データを見るには Aquapp を開いてください。</string>
+    <string name="wg_registrar">今日を記録</string>
+    <string name="wg_vacio">ウィジェットを準備するには Aquapp を開いてください。</string>
+</resources>
