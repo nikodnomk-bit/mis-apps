@@ -16,9 +16,9 @@ for m in re.finditer(r'<node [^>]*>', x):
     b=re.search(r'bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"', n)
     if b:
       a=list(map(int,b.groups()))
-      if a[2]-a[0]<2 or a[3]-a[1]<2 or a[1]<40: continue
+      if a[2]-a[0]<2 or a[3]-a[1]<2 or a[1]<40 or (a[1]+a[3])//2>int(sys.argv[2] if len(sys.argv)>2 else 99999): continue
       print((a[0]+a[2])//2, (a[1]+a[3])//2); break
-" "$1"; }
+" "$1" "${LIM:-99999}"; }
 abrir() { ACT=$(adb shell cmd package resolve-activity --brief $PKG | tail -1 | tr -d "\r"); echo "abriendo $ACT"; adb shell am start -W -n "$ACT" >/dev/null 2>&1; sleep 25; }
 echo "== Instalando la versión anterior"; adb install viejo/*.apk || { echo "FALLO al instalar la anterior"; exit 1; }
 adb shell dumpsys package $PKG | grep -E "versionCode|versionName" | head -2
@@ -41,30 +41,34 @@ ACT=$(adb shell cmd package resolve-activity --brief $PKG | tail -1 | tr -d "\r"
 read SW SH < <(adb shell wm size | tail -1 | sed 's/.*: //; s/x/ /' | tr -d "\r"); echo "pantalla $SW x $SH"
 casa() { adb shell input keyevent 3; sleep 2; }
 ve() { casa; echo "-- abrir en $1"; adb shell am start -W -n "$ACT" --es aquapp_ruta "$1" >/dev/null 2>&1; sleep 7; }
-toca() { for k in 1 2 3 4 5 6 7 8; do X=$(ui); P=$(echo "$X" | centro "$1"); if [ -n "$P" ]; then echo "toco $1 en $P"; adb shell input tap $P; return 0; fi; adb shell input swipe $((SW/2)) $((SH*7/10)) $((SW/2)) $((SH*35/100)) 400; sleep 2; done; echo "NO ENCONTRÉ $1"; return 1; }
+teclado() { adb shell dumpsys input_method | grep -q "mInputShown=true" && { adb shell input keyevent 4; sleep 1; }; true; }
+toca() { for k in $(seq 1 ${VECES:-30}); do X=$(ui); P=$(echo "$X" | LIM=$((SH*86/100)) centro "$1"); if [ -n "$P" ]; then echo "toco $1 en $P"; adb shell input tap $P; return 0; fi; adb shell input swipe $((SW/2)) $((SH*7/10)) $((SW/2)) $((SH*35/100)) 400; sleep 2; done; echo "NO ENCONTRÉ $1"; return 1; }
 escribe() { toca "$1" && sleep 1 && adb shell input text "$2" && sleep 1; }
 echo "== Crear un lote con un registro de oxígeno bajo"
 ve datos; foto 4-mis-datos
 toca 'text="Nuevo lote"'; sleep 3; escribe 'text="Nombre"' 'Estanque%s3'; adb shell input keyevent 66; sleep 5; foto 5-lote
 toca 'text="Registrar día"'; sleep 3
-escribe 'text="Temperatura"' 28; escribe 'text="Oxígeno"' 2.5; escribe 'text="Peso promedio"' 80; adb shell input keyevent 66; sleep 5
-X=$(ui); if echo "$X" | grep -q 'text="Registrar día"' && echo "$X" | grep -q 'text="Guardar'; then adb shell input keyevent 4; sleep 1; toca 'text="Guardar'; sleep 4; fi
+escribe 'text="Temperatura"' 28; teclado; escribe 'text="Oxígeno"' 2.5; teclado; escribe 'text="Peso promedio"' 80; teclado; foto 5b-registro-lleno
+ui | grep -o 'text="[^"]*"' | grep -v 'text=""' | head -30
+toca 'text="Guardar'; sleep 5
 foto 6-lote-con-registro; ui | grep -o 'text="[^"]*"' | head -30
 echo "== Visitar una herramienta para que el widget la muestre como última sección"
 ve c/racion; foto 7-racion
 echo "== Poner el widget desde Ajustes"
 ve ajustes; toca 'text="Poner el widget en la pantalla de inicio"'; sleep 4; foto 8-pedir-widget
 X=$(ui); echo "$X" | grep -o 'text="[^"]*"' | head -20
-toca '(?i)text="(add|añadir|agregar)[^"]*"' || true; sleep 4
+sin() { for k in 1 2 3 4 5; do X=$(ui); P=$(echo "$X" | centro "$1"); [ -n "$P" ] && { echo "toco $1 en $P"; adb shell input tap $P; return 0; }; sleep 2; done; echo "NO ENCONTRÉ $1"; return 1; }
+sin '(?i)text="(add|añadir|agregar)[^"]*"' || true; sleep 4
 casa; sleep 4; foto 9-widget-en-inicio
 adb shell dumpsys appwidget | grep -A4 "co.cardumen.app" | head -20
 X=$(ui); echo "$X" | grep -o 'text="[^"]*"' | head -40
+adb shell uiautomator dump /sdcard/u2.xml >/dev/null 2>&1; adb pull /sdcard/u2.xml capturas/inicio.xml >/dev/null 2>&1
 if echo "$X" | grep -q 'Seguir donde ibas'; then echo "RESULTADO: WIDGET PUESTO Y CON DATOS"; else echo "AVISO: no se vio el texto del widget"; fi
 echo "== Tocar la sección del widget"
 P=$(echo "$X" | centro 'text="Ración diaria"'); if [ -n "$P" ]; then adb shell input tap $P; sleep 7; foto 10-desde-widget; ui | grep -o 'text="[^"]*"' | head -8; fi
 echo "== Notificación de prueba desde Ajustes"
 ve ajustes; toca 'text="Enviar una de prueba"'; sleep 3; foto 11-permiso
-toca '(?i)text="(allow|permitir)"' || true; sleep 5
+sin '(?i)text="(allow|permitir)"' || true; sleep 5
 adb shell cmd statusbar expand-notifications; sleep 3; foto 12-notificacion-prueba; adb shell cmd statusbar collapse; sleep 1
 adb shell dumpsys notification --noredact | grep -A12 "pkg=co.cardumen.app" | grep -E "android.title|android.text|channel" | head -12
 echo "== Aviso programado: volver a medir el agua"
