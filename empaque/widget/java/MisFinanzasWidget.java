@@ -5,6 +5,8 @@ import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Paint;
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
@@ -77,6 +79,14 @@ public class MisFinanzasWidget extends AppWidgetProvider {
         return b;
     }
 
+    /** Ancho en dp de un texto a cierto tamaño en dp. */
+    private static float ancho(CharSequence t, float tam, String fuente) {
+        Paint q = new Paint(Paint.ANTI_ALIAS_FLAG);
+        if (fuente != null) q.setTypeface(Typeface.create(fuente, Typeface.NORMAL));
+        q.setTextSize(tam * 10);
+        return q.measureText(t.toString()) / 10;
+    }
+
     private static int si(boolean ver) {
         return ver ? View.VISIBLE : View.GONE;
     }
@@ -141,6 +151,8 @@ public class MisFinanzasWidget extends AppWidgetProvider {
             // En 3x3 (o más bajo) se compacta: sin las filas que menos se miran.
             Bundle op = m.getAppWidgetOptions(id);
             int alto = op == null ? 0 : op.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
+            int anchoW = op == null ? 0 : op.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0);
+            float util = (anchoW > 0 ? anchoW : 260) - 24; // sin los márgenes
             boolean mes = "mes".equals(z.cal), semana = "semana".equals(z.cal);
             // Sin el mes completo queda sitio para todas las filas aunque el widget sea bajo.
             boolean compacto = alto == 0 || alto < (mes ? 330 : 250);
@@ -156,7 +168,7 @@ public class MisFinanzasWidget extends AppWidgetProvider {
                 v.setTextColor(t, p.ink);
             for (int t : new int[] {R.id.wg_marca, R.id.wg_t_hoy, R.id.wg_t_acum, R.id.wg_t_gen, R.id.wg_extra, R.id.wg_aviso, R.id.wg_estado,
                     R.id.wg_precios})
-                v.setTextColor(t, p.mut);
+                v.setTextColor(t, z.opacidad < 60 ? p.ink : p.mut); // casi sin fondo, el gris se pierde
             for (int t : new int[] {R.id.wg_hoy_i, R.id.wg_acum_i, R.id.wg_gen_i, R.id.wg_b_ingreso}) v.setTextColor(t, p.in);
             for (int t : new int[] {R.id.wg_hoy_e, R.id.wg_acum_e, R.id.wg_gen_e, R.id.wg_b_egreso}) v.setTextColor(t, p.out);
             v.setTextColor(R.id.wg_b_deuda, p.gold);
@@ -173,12 +185,18 @@ public class MisFinanzasWidget extends AppWidgetProvider {
             v.setTextViewText(R.id.wg_marca, con(Idioma.t("◆  Qullqi") + (ver && z.ve("act") ? " · " + k.hora : ""), z.fuente));
             v.setTextViewText(R.id.wg_t_hoy, con(Idioma.t("Este día"), z.fuente));
             v.setTextViewText(R.id.wg_t_bal, con(Idioma.t("Balance del mes"), z.fuente));
-            v.setTextViewText(R.id.wg_t_gen, con(Idioma.t("Total registrado"), z.fuente));
             v.setTextViewText(R.id.wg_t_gbal, con(Idioma.t("Balance general"), z.fuente));
             boolean icono = "icono".equals(z.botones);
             v.setViewVisibility(R.id.wg_botones, si(!"no".equals(z.botones)));
-            v.setTextViewText(R.id.wg_b_ingreso, con(icono ? "+" : Idioma.t("+ Ingreso"), z.fuente));
-            v.setTextViewText(R.id.wg_b_egreso, con(icono ? "−" : Idioma.t("− Egreso"), z.fuente));
+            String[] bt = {icono ? "+" : Idioma.t("+ Ingreso"), icono ? "−" : Idioma.t("− Egreso"), Idioma.t("Deuda"), Idioma.t("Inversión")};
+            v.setTextViewText(R.id.wg_b_ingreso, con(bt[0], z.fuente));
+            v.setTextViewText(R.id.wg_b_egreso, con(bt[1], z.fuente));
+            // Los cuatro botones con la misma letra: la mayor con la que cabe el texto más largo (micrófono 34, separaciones 24, margen interno 6).
+            float largo = 1;
+            for (String t : bt) largo = Math.max(largo, ancho(t, 1, z.fuente));
+            float letraBoton = icono ? 18 : Math.max(7, Math.min(13 * Math.max(1, z.letra), ((util - 58) / 4 - 7) / largo));
+            for (int t : new int[] {R.id.wg_b_ingreso, R.id.wg_b_egreso, R.id.wg_b_deuda, R.id.wg_b_inv})
+                v.setTextViewTextSize(t, TypedValue.COMPLEX_UNIT_DIP, letraBoton);
             v.setTextViewText(R.id.wg_b_deuda, con(Idioma.t("Deuda"), z.fuente));
             v.setTextViewText(R.id.wg_b_inv, con(Idioma.t("Inversión"), z.fuente));
             v.setViewVisibility(R.id.wg_b_deuda, si(!icono));
@@ -190,9 +208,6 @@ public class MisFinanzasWidget extends AppWidgetProvider {
             v.setContentDescription(R.id.wg_i_deuda, Idioma.t("Deuda"));
             v.setContentDescription(R.id.wg_i_inv, Idioma.t("Inversión"));
             v.setContentDescription(R.id.wg_b_voz, Idioma.t("Dictar por voz"));
-            v.setViewVisibility(R.id.wg_calendario, si(mes));
-            v.setViewVisibility(R.id.wg_semana, si(semana));
-            v.setViewVisibility(R.id.wg_hueco, si(!mes));
             v.setTextViewText(R.id.wg_mes, con(ver ? k.mes : Cuentas.mesActual(), z.fuenteTitulo));
             v.setViewVisibility(R.id.wg_cifras, si(ver));
             v.setViewVisibility(R.id.wg_aviso, si(!ver));
@@ -206,7 +221,6 @@ public class MisFinanzasWidget extends AppWidgetProvider {
                 v.setTextViewText(R.id.wg_t_acum, con(k.acumulado, z.fuente));
                 v.setTextViewText(R.id.wg_acum_i, con(k.acumIng, z.fuente));
                 v.setTextViewText(R.id.wg_acum_e, con(k.acumEgr, z.fuente));
-                v.setViewVisibility(R.id.wg_fila_acum, si(acum));
                 v.setTextViewText(R.id.wg_balance, con(k.balance, z.fuente));
                 v.setTextColor(R.id.wg_balance, k.negativo ? p.out : p.in);
                 v.setViewVisibility(R.id.wg_fila_bal, si(bal));
@@ -218,12 +232,26 @@ public class MisFinanzasWidget extends AppWidgetProvider {
                 v.setViewVisibility(R.id.wg_fila_gen, si(gen && !compacto));
                 v.setViewVisibility(R.id.wg_fila_gbal, si(gen));
                 if (gen) {
+                    String rotulo = Idioma.t("Total registrado");
+                    if (ancho(rotulo + k.genIng + k.genEgr, 12 * sp, z.fuente) + 16 > util) rotulo = Idioma.t("Total");
+                    v.setTextViewText(R.id.wg_t_gen, con(rotulo, z.fuente));
                     v.setTextViewText(R.id.wg_gen_i, con(k.genIng, z.fuente));
                     v.setTextViewText(R.id.wg_gen_e, con(k.genEgr, z.fuente));
                     v.setTextViewText(R.id.wg_gbal, con(k.general, z.fuente));
                     v.setTextColor(R.id.wg_gbal, k.genNegativo ? p.out : p.in);
                 }
                 CharSequence m3 = movimientos(k, p, false);
+                int lineas = !movs ? 0 : compacto ? 1 : Math.min(3, m3.toString().split("\n").length);
+                filas = 38 + lineas * 16 + (precios ? 16 : 0) + (acum ? 18 : 0) + (bal ? 19 : 0) + (gen ? compacto ? 19 : 37 : 0) + (dinv ? 17 : 0);
+                // Si el mes no cabe legible, se esconden primero las filas que menos importan.
+                if (mes && alto > 0) {
+                    float falta = (MIN_SEMANA * semanasDelMes(hoy) - libre(alto, z, filas, sp)) / sp;
+                    if (falta > 0 && dinv) { dinv = false; filas -= 17; falta -= 17; }
+                    if (falta > 0 && precios) { precios = false; filas -= 16; falta -= 16; }
+                    if (falta > 0 && movs) { movs = false; filas -= lineas * 16; falta -= lineas * 16; }
+                    if (falta > 0 && acum && bal) { acum = false; filas -= 18; }
+                }
+                v.setViewVisibility(R.id.wg_fila_acum, si(acum));
                 v.setTextViewText(R.id.wg_movs, con(movimientos(k, p, true), z.fuente));
                 v.setTextViewText(R.id.wg_movs3, con(m3, z.fuente));
                 v.setViewVisibility(R.id.wg_movs, si(movs && compacto));
@@ -232,8 +260,6 @@ public class MisFinanzasWidget extends AppWidgetProvider {
                 v.setViewVisibility(R.id.wg_precios, si(precios));
                 v.setTextViewText(R.id.wg_extra, con(Idioma.t("Deuda") + " " + k.deuda + "  ·  " + Idioma.t("Inversiones") + " " + k.inversiones, z.fuente));
                 v.setViewVisibility(R.id.wg_extra, si(dinv));
-                int lineas = !movs ? 0 : compacto ? 1 : Math.min(3, m3.toString().split("\n").length);
-                filas = 20 + 18 + lineas * 16 + (precios ? 16 : 0) + (acum ? 18 : 0) + (bal ? 19 : 0) + (gen ? compacto ? 19 : 37 : 0) + (dinv ? 17 : 0);
             } else {
                 v.setTextViewText(R.id.wg_aviso, con(cfg.length() == 0
                         ? Idioma.t("Abre Qullqi una vez para enlazar el widget.")
@@ -249,8 +275,12 @@ public class MisFinanzasWidget extends AppWidgetProvider {
             v.setTextViewText(R.id.wg_estado, con(estado, z.fuente));
             v.setViewVisibility(R.id.wg_estado, si(!estado.isEmpty()));
             if (!estado.isEmpty()) filas += 17;
-            // Alto que le queda a cada semana: cabecera y letras de los días (41 sp), márgenes (41 dp) y botones (42 dp).
-            float libre = alto - 41 - ("no".equals(z.botones) ? 0 : 42) - (41 + filas) * sp;
+            float libre = libre(alto, z, filas, sp);
+            // Widget tan bajo que ni así cabe el mes: se muestra solo la semana, legible.
+            if (mes && alto > 0 && libre / semanasDelMes(hoy) < 12) { mes = false; semana = true; }
+            v.setViewVisibility(R.id.wg_calendario, si(mes));
+            v.setViewVisibility(R.id.wg_semana, si(semana));
+            v.setViewVisibility(R.id.wg_hueco, si(!mes));
             if (mes || semana) dibujarMes(c, v, p, hoy, k, densidad, semana, libre, z);
 
             Intent abrir = new Intent(c, MainActivity.class);
@@ -270,6 +300,20 @@ public class MisFinanzasWidget extends AppWidgetProvider {
                     PendingIntent.getActivity(c, 5, voz, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
             m.updateAppWidget(id, v);
         }
+    }
+
+    /** Alto mínimo en dp de cada semana del mes para que los números se lean. */
+    private static final float MIN_SEMANA = 15;
+
+    /** Alto en dp que queda para las semanas: se restan cabecera y letras de los días (41 sp), márgenes (41 dp) y botones (42 dp). */
+    private static float libre(int alto, Diseno z, float filas, float sp) {
+        return alto - 41 - ("no".equals(z.botones) ? 0 : 42) - (41 + filas) * sp;
+    }
+
+    private static int semanasDelMes(Calendar hoy) {
+        Calendar uno = (Calendar) hoy.clone();
+        uno.set(Calendar.DAY_OF_MONTH, 1);
+        return (uno.get(Calendar.DAY_OF_WEEK) - 1 + uno.getActualMaximum(Calendar.DAY_OF_MONTH) + 6) / 7;
     }
 
     /** Pone cada día en su celda, con su toque, y oculta las semanas que el mes no usa. Con soloSemana, la del día elegido. */

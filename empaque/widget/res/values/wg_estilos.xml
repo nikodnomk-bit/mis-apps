@@ -9,11 +9,7 @@
         <item name="android:maxLines">1</item>
         <item name="android:paddingLeft">3dp</item>
         <item name="android:paddingRight">3dp</item>
-        <item name="android:textSize">12sp</item>
-        <item name="android:autoSizeTextType">uniform</item>
-        <item name="android:autoSizeMinTextSize">7dp</item>
-        <item name="android:autoSizeMaxTextSize">13dp</item>
-        <item name="android:autoSizeStepGranularity">0.5dp</item>
+        <item name="android:textSize">11dp</item>
     </style>
 
     <style name="WgAnotar" parent="Theme.AppCompat.DayNight.Dialog">

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Abre la app, crea movimientos de varios meses, pone el widget y toma capturas con varios diseños.
 P=co.misfinanzas.app; T=$RUNNER_TEMP; mkdir -p capturas
-adb wait-for-device; adb shell settings put system font_scale "$1"; adb install -r $T/app.apk
+adb wait-for-device; adb shell settings put global hide_error_dialogs 1; sleep 20; adb shell settings put system font_scale "$1"; adb install -r $T/app.apk
 adb shell dumpsys package $P | grep -E "versionCode|versionName" | head -2
 adb shell pm grant $P android.permission.POST_NOTIFICATIONS || true
 adb logcat -c
