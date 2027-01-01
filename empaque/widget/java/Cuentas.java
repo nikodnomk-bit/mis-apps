@@ -23,7 +23,9 @@ final class Cuentas {
     private static final List<String> SIN_DECIMALES = Arrays.asList("COP", "CLP", "PYG", "CRC");
 
     String mes, dia, acumulado, hoyIng, hoyEgr, acumIng, acumEgr, balance, deuda, inversiones, actualizado, precios;
-    boolean negativo;
+    /** Balance general: todo lo registrado en la app. Queda en null si la app aún no lo ha mandado. */
+    String general, genIng, genEgr, hora;
+    boolean negativo, genNegativo;
     int anotaciones;
     Calendar hoy;
     /** Día del mes que se muestra abajo: el que se tocó en el calendario, o hoy. */
@@ -132,6 +134,8 @@ final class Cuentas {
             monedaInv.put(id, x.optString("cur", k.vista));
             nombreInv.put(id, x.optString("name"));
         }
+        JSONArray gen = base.optJSONArray("gen");
+        double gi = gen == null ? 0 : gen.optDouble(0, 0), gg = gen == null ? 0 : gen.optDouble(1, 0);
         double deudaNueva = 0, invNueva = 0;
 
         for (int i = 0; pendientes != null && i < pendientes.length(); i++) {
@@ -143,6 +147,9 @@ final class Cuentas {
             switch (tipo) {
                 case "tx": {
                     String f = p.optString("date");
+                    // El general suma lo anotado de cualquier fecha; el resto del widget, solo lo de este mes.
+                    if ("ingreso".equals(p.optString("type"))) gi += k.conv(a, p.optString("cur"));
+                    else gg += k.conv(a, p.optString("cur"));
                     if (!f.startsWith(esteMes) || f.length() < 10) break;
                     int dia;
                     try {
@@ -204,12 +211,21 @@ final class Cuentas {
         k.acumEgr = "−" + k.fmt(ag);
         k.negativo = ai - ag < 0;
         k.balance = k.fmt(ai - ag);
+        if (gen != null) {
+            k.genIng = "+" + k.fmt(gi);
+            k.genEgr = "−" + k.fmt(gg);
+            k.general = k.fmt(gi - gg);
+            k.genNegativo = gi - gg < 0;
+        }
         k.deuda = k.fmt(totalDeuda);
         k.inversiones = k.fmt(totalInv);
         Calendar at = Calendar.getInstance();
         at.setTime(new Date(base.optLong("at", System.currentTimeMillis())));
         k.actualizado = Idioma.fechaCorta(at.get(Calendar.DAY_OF_MONTH), at.get(Calendar.MONTH)) + ", "
                 + String.format(Locale.US, "%02d:%02d", at.get(Calendar.HOUR_OF_DAY), at.get(Calendar.MINUTE));
+        boolean esHoy = at.get(Calendar.YEAR) == hoy.get(Calendar.YEAR) && at.get(Calendar.DAY_OF_YEAR) == hoy.get(Calendar.DAY_OF_YEAR);
+        k.hora = esHoy ? String.format(Locale.US, "%02d:%02d", at.get(Calendar.HOUR_OF_DAY), at.get(Calendar.MINUTE))
+                : Idioma.fechaCorta(at.get(Calendar.DAY_OF_MONTH), at.get(Calendar.MONTH));
         return k;
     }
 

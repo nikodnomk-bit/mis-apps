@@ -36,6 +36,8 @@ final class Idioma {
         p("Este día", "This day", "Este dia");
         p("Balance", "Balance", "Saldo");
         p("Balance del mes", "Month's balance", "Saldo do mês");
+        p("Balance general", "Overall balance", "Saldo geral");
+        p("Total registrado", "Total recorded", "Total registrado");
         p("Deuda", "Debt", "Dívida");
         p("Inversiones", "Investments", "Investimentos");
         p("Actualizado", "Updated", "Atualizado");

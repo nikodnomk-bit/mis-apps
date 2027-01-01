@@ -97,3 +97,12 @@ if (!a.includes('WidgetPlugin')) {
   fs.writeFileSync(ma, a);
 }
 console.log('Widget, Excel, voz y avisos agregados al proyecto Android');
+
+// Versión de la APK: el código sube con cada compilación, para que cada versión se instale encima de la anterior.
+const raizE = path.join(__dirname, '..'), bg = path.join(raizE, 'android', 'app', 'build.gradle');
+const info = JSON.parse(fs.readFileSync(path.join(raizE, 'package.json'), 'utf8')), cod = 100 + (+process.env.GITHUB_RUN_NUMBER || 0);
+let g = fs.readFileSync(bg, 'utf8');
+if (!/versionCode\s+\d+/.test(g)) throw new Error('No encontré versionCode en build.gradle');
+g = g.replace(/versionCode\s+\d+/, 'versionCode ' + cod).replace(/versionName\s+"[^"]*"/, `versionName "${info.version}"`);
+fs.writeFileSync(bg, g);
+console.log('Versión', info.version, 'código', cod);

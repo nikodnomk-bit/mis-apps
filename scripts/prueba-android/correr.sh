@@ -1,22 +1,34 @@
 #!/bin/bash
-# Instala la APK, la abre, crea datos, la reabre y guarda el registro de errores.
-set -x
-P=co.misfinanzas.app; T=$RUNNER_TEMP
-adb wait-for-device; adb install -r $T/app.apk
+# Abre la app, crea movimientos de varios meses, pone el widget y toma capturas con varios diseños.
+P=co.misfinanzas.app; T=$RUNNER_TEMP; mkdir -p capturas
+adb wait-for-device; adb shell settings put system font_scale "$1"; adb install -r $T/app.apk
+adb shell dumpsys package $P | grep -E "versionCode|versionName" | head -2
 adb shell pm grant $P android.permission.POST_NOTIFICATIONS || true
 adb logcat -c
-viva(){ sleep "$1"; if adb shell pidof $P >/dev/null; then echo "VIVA tras $1 s"; else echo "SE CERRÓ (no hay proceso)"; fi; }
-abrir(){ adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; }
-cdp(){ PID=$(adb shell pidof $P | tr -d '\r'); adb forward --remove-all; adb forward tcp:9222 localabstract:webview_devtools_remote_$PID && timeout 120 node scripts/prueba-android/cdp.mjs "$1" || echo "CDP falló"; }
-echo "=== 1. Primera apertura"; abrir; viva 12; cdp crear; viva 8
-echo "=== 2. Revisión de precios en segundo plano"; adb shell cmd jobscheduler run -f $P 4300; viva 15
-echo "=== 3. Cerrar y volver a abrir (sesión abierta)"; adb shell am force-stop $P; abrir; viva 15; cdp ver; viva 5
-adb shell dumpsys jobscheduler | grep -A3 "co.misfinanzas.app/.PreciosJob" | head -8
-echo "=== 4. Otra vez"; adb shell am force-stop $P; abrir; viva 15
-echo "=== 5. Forzar dos cierres y ver el modo seguro"; adb shell am crash $P; sleep 4; abrir; sleep 8; adb shell am crash $P; sleep 4; abrir; viva 12; cdp seguro; adb shell ls /sdcard/Download/
-adb logcat -d > $T/logcat-completo.txt
-adb logcat -d -b crash > $T/logcat-crash.txt
-grep -E "FATAL|AndroidRuntime|Capacitor|chromium|Console|misfinanzas|Process: co" $T/logcat-completo.txt | tail -300 > $T/logcat-filtro.txt
-echo "=== CRASH ==="; cat $T/logcat-crash.txt | head -80
-echo "=== FILTRO ==="; grep -E "FATAL|AndroidRuntime|E Capacitor|Exception" $T/logcat-filtro.txt | head -60
+foto(){ adb exec-out screencap -p > "capturas/$1.png"; }
+abrir(){ adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep "${1:-3}"; }
+js(){ PID=$(adb shell pidof $P | tr -d '\r'); adb forward --remove-all; adb forward tcp:9222 localabstract:webview_devtools_remote_$PID >/dev/null && timeout 90 node scripts/prueba-android/cdp.mjs "$1" || echo "CDP falló"; }
+ui(){ adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml; }
+toca(){ for k in 1 2 3 4 5 6; do XY=$(ui | python3 -c "
+import re,sys
+for m in re.finditer(r'<node [^>]*>', sys.stdin.read()):
+  if re.search(sys.argv[1], m.group(0)):
+    a=list(map(int,re.search(r'bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"',m.group(0)).groups())); print((a[0]+a[2])//2,(a[1]+a[3])//2); break" "$1"); [ -n "$XY" ] && { adb shell input tap $XY; echo "toqué $1"; return 0; }; sleep 2; done; echo "NO ENCONTRÉ $1"; return 1; }
+abrir 12; js crear; sleep 2; foto 01-resumen
+js general; sleep 1; foto 02-balance-general
+js ajustes; sleep 1; foto 03-ajustes; js ajustes2; sleep 1; foto 04-ajustes-forma; js ajustes3; sleep 1; foto 05-ajustes-widget; js ajustes4; sleep 1; foto 06-ajustes-widget2
+js poner; sleep 3; foto 07-pedir; toca '(?i)text="(add|add to home screen|add automatically|agregar|añadir)[^"]*"'; sleep 4
+w(){ abrir 2; js "$1"; sleep 2; adb shell input keyevent 3; sleep 3; foto "$2"; }
+w w1 10-widget-normal
+ui | grep -o 'text="[^"]*"' | grep -v 'text=""' | head -40
+w w2 11-widget-rosa-redondo-iconos
+w w3 12-widget-semana-oscuro
+w w4 13-widget-sin-calendario-transparente
+w w5 14-widget-grande-recto
+w w6 15-widget-oculto
+w w1 16-widget-otra-vez
+adb shell dumpsys appwidget | grep -B2 -A12 "misfinanzas" | grep -iE "options|min|max|provider" | head -8
+abrir 2; js disenos; sleep 1; foto 20-app-otro-diseno; js volver
+js ver
+adb logcat -d > $T/l.txt; echo "=== ERRORES ==="; grep -E "FATAL|AndroidRuntime|RemoteViews|InflateException|InflateError" $T/l.txt | head -40; echo "viva: $(adb shell pidof $P)"
 exit 0

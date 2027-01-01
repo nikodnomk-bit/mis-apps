@@ -5,11 +5,17 @@ on:
     paths: [".github/workflows/probar-android.yml", "scripts/prueba-android/**"]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   probar:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nombre: chico, celdas: "3x3", letra: "1.0" }
+          - { nombre: alto, celdas: "4x5", letra: "1.15" }
     defaults:
       run:
         working-directory: empaque
@@ -25,10 +31,12 @@ jobs:
       - run: npm install --no-audit --no-fund
         env:
           ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
-      - name: Proyecto Android (con depuración del WebView solo para la prueba)
+      # Solo para la prueba: depuración del WebView, tamaño inicial del widget y una función para ponerlo sin arrastrarlo.
+      - name: Proyecto Android para la prueba
         run: |
           node -e "const f='capacitor.config.json',c=JSON.parse(require('fs').readFileSync(f));c.android.webContentsDebuggingEnabled=true;require('fs').writeFileSync(f,JSON.stringify(c,null,2))"
           node copiar.js && npx cap add android && npx cap sync android && node widget/instalar.js
+          node ../scripts/prueba-android/preparar.cjs ${{ matrix.celdas }}
       - name: Compilar release firmada con llave de prueba
         working-directory: empaque/android
         run: |
@@ -46,11 +54,12 @@ jobs:
           api-level: 34
           arch: x86_64
           target: google_apis
+          profile: pixel_6
           disable-animations: true
           working-directory: .
-          script: bash scripts/prueba-android/correr.sh
-      - uses: actions/upload-artifact@v4
+          script: bash scripts/prueba-android/correr.sh ${{ matrix.letra }}
+      - name: Publicar capturas
         if: always()
-        with:
-          name: prueba-android-log
-          path: ${{ runner.temp }}/logcat*.txt
+        working-directory: .
+        run: |
+          cd capturas && git init -q && git checkout -q -b capturas-qullqi-${{ matrix.nombre }} && git add . && git -c user.name=capturas -c user.email=capturas@users.noreply.github.com commit -qm "Qullqi $GITHUB_SHA" && git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" capturas-qullqi-${{ matrix.nombre }}

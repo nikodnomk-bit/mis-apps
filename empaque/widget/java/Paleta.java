@@ -25,10 +25,32 @@ final class Paleta {
         this.domingo = mezcla(this.out, this.mut, 0.8f);
     }
 
+    /** Diseño elegido en Ajustes > Widget: colores que manda la app para claro y oscuro. Si no llegaron, los de siempre. */
+    static Paleta deCfg(Context c, org.json.JSONObject cfg) {
+        org.json.JSONObject w = cfg.optJSONObject("w");
+        String modo = w == null ? cfg.optString("mode", "auto") : w.optString("mode", "auto");
+        org.json.JSONObject cols = w == null ? null : w.optJSONObject("cols");
+        boolean noche = esNoche(c, modo);
+        org.json.JSONArray a = cols == null ? null : cols.optJSONArray(noche ? "d" : "l");
+        if (a != null && a.length() >= 10) {
+            try {
+                return new Paleta(noche, a.getString(1), a.getString(2), a.getString(3), a.getString(4), a.getString(5),
+                        a.getString(6), a.getString(7), a.getString(8), a.getString(9));
+            } catch (org.json.JSONException | RuntimeException e) {
+                // Un color dañado no debe dejar el widget en blanco.
+            }
+        }
+        return de(c, cfg.optString("pal", "niebla"), modo);
+    }
+
+    private static boolean esNoche(Context c, String modo) {
+        return "oscuro".equals(modo) || (!"claro".equals(modo)
+                && (c.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES);
+    }
+
     /** pal: niebla, bosque, burdeos u onix. modo: auto, claro u oscuro. */
     static Paleta de(Context c, String pal, String modo) {
-        boolean noche = "oscuro".equals(modo) || (!"claro".equals(modo)
-                && (c.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES);
+        boolean noche = esNoche(c, modo);
         switch (pal == null ? "" : pal) {
             case "bosque":
                 return noche
