@@ -129,6 +129,7 @@ public class AquappWidget extends AppWidgetProvider {
         int acento = color(tema.optString("acc"), 0xFF4FC3D9);
         double a = d.optDouble("alpha", 0.94);
         if (Double.isNaN(a)) a = 0.94;
+        if (a < 0.6) suave = tinta; // casi sin fondo, el gris se pierde
         int opacidad = (int) Math.round(255 * Math.max(0.35, Math.min(1.0, a)));
         JSONObject l = d.optJSONObject("l");
         if (l == null) l = new JSONObject();
