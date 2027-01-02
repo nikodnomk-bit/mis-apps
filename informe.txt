@@ -1,0 +1,224 @@
+FALLA      Hatchery International · https://www.hatcheryinternational.com/feed/ · URLError: <urlopen error timed out>
+FALLA      VE · Cocuyo Chequea · https://efectococuyo.com/category/cocuyo-chequea/feed/ · HTTPError: HTTP Error 403: Forbidden
+FALLA      VE · Efecto Cocuyo · https://efectococuyo.com/feed/ · HTTPError: HTTP Error 403: Forbidden
+OK     2  AR · Clarín · https://www.clarin.com/rss/lo-ultimo/
+OK     2  PT · Diário de Notícias · https://www.dn.pt/feed
+OK     4  AR · Página 12 · https://www.pagina12.com.ar/arc/outboundfeeds/rss/portada
+OK     4  BO · eju! · https://eju.tv/feed/
+OK     5  PE · Wayka · https://wayka.pe/feed/
+OK     7  BR · Estadão · https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/ultimas/?outputType=xml
+OK     8  UY · Montevideo Portal · https://www.montevideo.com.uy/anxml.aspx?59
+OK     8  VE · Runrunes · https://runrun.es/feed/
+OK    10  AQUA · https://www.aqua.cl/feed/
+OK    10  Aquaculture Magazine · https://aquaculturemag.com/feed/
+OK    10  BO · Chequea Bolivia · https://chequeabolivia.bo/rss.xml
+OK    10  BO · La Razón · https://www.la-razon.com/feed/
+OK    10  BR · Agência Brasil · https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml
+OK    10  BR · Agência Pública · https://apublica.org/feed/
+OK    10  BR · Lupa · https://lupa.uol.com.br/rss
+OK    10  BR · Poder360 · https://www.poder360.com.br/feed/
+OK    10  CA · Financial Post · https://financialpost.com/feed
+OK    10  CA · Global News · https://globalnews.ca/feed/
+OK    10  CA · National Post · https://nationalpost.com/feed
+OK    10  CL · The Clinic · https://www.theclinic.cl/feed/
+OK    10  CO · El Tiempo · https://www.eltiempo.com/rss/colombia.xml
+OK    10  CO · El Tiempo · https://www.eltiempo.com/rss/cultura.xml
+OK    10  CO · El Tiempo · https://www.eltiempo.com/rss/economia.xml
+OK    10  CO · El Tiempo · https://www.eltiempo.com/rss/politica.xml
+OK    10  CO · El Tiempo · https://www.eltiempo.com/rss/salud.xml
+OK    10  CO · El Tiempo · https://www.eltiempo.com/rss/tecnosfera.xml
+OK    10  CO · El Tiempo · https://www.eltiempo.com/rss/vida.xml
+OK    10  CO · La Silla Vacía · https://www.lasillavacia.com/feed/
+OK    10  CO · Portafolio · https://www.portafolio.co/rss/economia.xml
+OK    10  COLFUTURO · https://www.colfuturo.org/rss.xml
+OK    10  CR · Semanario Universidad · https://semanariouniversidad.com/feed/
+OK    10  CR · The Tico Times · https://ticotimes.net/feed
+OK    10  EC · GK · https://gk.city/feed/
+OK    10  EC · Plan V · https://www.planv.com.ec/feed
+OK    10  ES · Europa Press · https://www.europapress.es/rss/rss.aspx
+OK    10  El Tiempo · https://www.eltiempo.com/rss/mundo.xml
+OK    10  Estudar Fora · https://www.estudarfora.org.br/feed/
+OK    10  GB · Full Fact · https://fullfact.org/feed/all/
+OK    10  GB · Sky News · https://feeds.skynews.com/feeds/rss/uk.xml
+OK    10  GT · La Hora · https://lahora.gt/feed/
+OK    10  Global Seafood Alliance · https://www.globalseafood.org/advocate/feed/
+OK    10  Global Voices · https://es.globalvoices.org/feed/
+OK    10  NASA · https://www.nasa.gov/feed/
+OK    10  NPR · https://feeds.npr.org/1004/rss.xml
+OK    10  Opportunity Desk · https://opportunitydesk.org/feed/
+OK    10  PA · El Capital Financiero · https://elcapitalfinanciero.com/feed/
+OK    10  PA · Panamá América · https://www.panamaamerica.com.pa/rss.xml
+OK    10  PT · Público · https://feeds.feedburner.com/PublicoRSS
+OK    10  PY · ADN Digital · https://www.adndigital.com.py/feed/
+OK    10  PY · Independiente · https://independiente.com.py/feed/
+OK    10  PY · MarketData · https://marketdata.com.py/feed/
+OK    10  Panorama Acuícola · https://panoramaacuicola.com/feed/
+OK    10  The Verge · https://www.theverge.com/rss/index.xml
+OK    10  US · FactCheck.org · https://www.factcheck.org/feed/
+OK    10  US · NPR · https://feeds.npr.org/1001/rss.xml
+OK    10  Undercurrent News · https://www.undercurrentnews.com/feed/
+OK    10  VE · Crónica Uno · https://cronica.uno/feed/
+OK    10  VE · El Pitazo · https://elpitazo.net/feed/
+OK    10  WWWhatsnew · https://wwwhatsnew.com/feed/
+OK    10  scholars4dev · https://www.scholars4dev.com/feed/
+OK    11  CA · The Narwhal · https://thenarwhal.ca/feed/
+OK    12  CR · El Observador CR · https://observador.cr/feed/
+OK    14  DO · N Digital · https://n.com.do/feed/
+OK    15  BR · UOL · https://rss.uol.com.br/feed/noticias.xml
+OK    15  CL · Cooperativa · https://www.cooperativa.cl/noticias/site/tax/port/all/rss_3___1.xml
+OK    15  CO · Mutante · https://www.mutante.org/feed/
+OK    15  DW Español · https://rss.dw.com/xml/rss-sp-all
+OK    15  Hipertextual · https://hipertextual.com/feed
+OK    15  US · Lead Stories · https://leadstories.com/atom.xml
+OK    15  US · The New York Times · https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml
+OK    15  YouTube @CdeCiencia (14 cortos)
+OK    15  YouTube @CrashCourse (0 cortos)
+OK    15  YouTube @CuriosaMente (8 cortos)
+OK    15  YouTube @DateUnVoltio (0 cortos)
+OK    15  YouTube @ElTiempo (7 cortos)
+OK    15  YouTube @France24_es (1 cortos)
+OK    15  YouTube @NASA (2 cortos)
+OK    15  YouTube @NatGeo (7 cortos)
+OK    15  YouTube @QuantumFracture (9 cortos)
+OK    15  YouTube @SciShow (4 cortos)
+OK    15  YouTube @TEDEd (0 cortos)
+OK    15  YouTube @bbcmundo (12 cortos)
+OK    15  YouTube @cnnee (12 cortos)
+OK    15  YouTube @dwespanol (8 cortos)
+OK    15  YouTube @elespectador (2 cortos)
+OK    15  YouTube @kurzgesagt (9 cortos)
+OK    15  YouTube @smithsonianchannel (14 cortos)
+OK    15  YouTube @veritasium (10 cortos)
+OK    16  CL · CIPER · https://www.ciperchile.cl/feed/
+OK    16  Genbeta · https://www.genbeta.com/feedburner.xml
+OK    18  CO · Agronegocios · https://www.agronegocios.co/rss
+OK    19  CA · CBC · https://www.cbc.ca/webfeed/rss/rss-topstories
+OK    20  AR · Ámbito · https://www.ambito.com/rss/pages/home.xml
+OK    20  Ars Technica · https://feeds.arstechnica.com/arstechnica/index
+OK    20  BO · Opinión · https://www.opinion.com.bo/rss/
+OK    20  BR · Estadão Verifica · https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/estadao-verifica/?body=%7B%22layout%22:%22google-news%22%7D
+OK    20  BR · Metrópoles · https://www.metropoles.com/feed
+OK    20  CO · El Espectador · https://www.elespectador.com/arc/outboundfeeds/discover/?outputType=xml
+OK    20  DO · elDinero · https://eldinero.com.do/feed/
+OK    20  EC · El Comercio · https://www.elcomercio.com/feed/
+OK    20  GT · Emisoras Unidas · https://emisorasunidas.com/feed/
+OK    20  Motorpasión · https://www.motorpasion.com/feedburner.xml
+OK    20  PT · Jornal de Negócios · https://www.jornaldenegocios.pt/rss
+OK    20  US · PBS NewsHour · https://www.pbs.org/newshour/feeds/rss/headlines
+OK    20  US · PolitiFact · https://www.politifact.com/rss/factchecks/
+OK    20  US · ProPublica · https://www.propublica.org/feeds/propublica/main
+OK    20  US · Snopes · https://www.snopes.com/feed/
+OK    20  US · The Washington Post · https://feeds.washingtonpost.com/rss/national
+OK    20  UY · El Observador · https://www.elobservador.com.uy/rss/pages/home.xml
+OK    21  BBC News · https://feeds.bbci.co.uk/news/technology/rss.xml
+OK    21  CR · Delfino · https://delfino.cr/feed
+OK    22  PT · ECO · https://eco.sapo.pt/feed/
+OK    22  RFI · https://www.rfi.fr/br/rss
+OK    22  RFI · https://www.rfi.fr/es/rss
+OK    23  ES · El Mundo · https://e00-elmundo.uecdn.es/elmundo/rss/portada.xml
+OK    24  France 24 · https://www.france24.com/es/rss
+OK    25  Al Jazeera · https://www.aljazeera.com/xml/rss/all.xml
+OK    25  BBC News · https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml
+OK    25  CO · El Colombiano · https://www.elcolombiano.com/rss/colombia.xml
+OK    25  ES · ABC · https://www.abc.es/rss/2.0/portada/
+OK    25  US · ABC News · https://abcnews.go.com/abcnews/topstories
+OK    26  AR · El Cronista · https://www.cronista.com/files/rss/news.xml
+OK    27  El País · https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/ciencia/portada
+OK    27  GB · BBC News · https://feeds.bbci.co.uk/news/uk/rss.xml
+OK    30  BBC News Brasil · https://feeds.bbci.co.uk/portuguese/rss.xml
+OK    30  CL · Radio Universidad de Chile · https://radio.uchile.cl/feed/
+OK    30  ES · EFE Verifica · https://verifica.efe.com/feed/
+OK    30  Mongabay · https://es.mongabay.com/feed/
+OK    30  Noticias ONU · https://news.un.org/feed/subscribe/es/news/all/rss.xml
+OK    30  Phys.org · https://phys.org/rss-feed/
+OK    30  US · CBS News · https://www.cbsnews.com/latest/rss/main
+OK    30  Xataka · https://www.xataka.com/feedburner.xml
+OK    32  Mongabay · https://news.mongabay.com/feed/
+OK    34  BBC Mundo · https://feeds.bbci.co.uk/mundo/rss.xml
+OK    37  MX · Expansión · https://expansion.mx/rss
+OK    40  El País · https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/cultura/portada
+OK    41  BBC News · https://feeds.bbci.co.uk/news/world/rss.xml
+OK    42  BBC News · https://feeds.bbci.co.uk/news/science_and_environment/rss.xml
+OK    42  CO · Vanguardia · https://www.vanguardia.com/arc/outboundfeeds/rss/
+OK    42  DO · Diario Libre · https://www.diariolibre.com/rss/portada.xml
+OK    45  The Guardian · https://www.theguardian.com/world/rss
+OK    49  MX · El Informador · https://www.informador.mx/rss/mexico.xml
+OK    50  AR · Chequeado · https://chequeado.com/feed/
+OK    50  AR · Perfil · https://www.perfil.com/feed
+OK    50  ES · Maldito Bulo · https://maldita.es/malditobulo/feed/
+OK    50  PT · RTP · https://www.rtp.pt/noticias/rss
+OK    50  The Conversation · https://theconversation.com/es/articles.atom
+OK    51  BBC News · https://feeds.bbci.co.uk/news/business/rss.xml
+OK    51  PT · Observador · https://observador.pt/feed/
+OK    56  Deutsche Welle · https://rss.dw.com/xml/rss-br-all
+OK    58  CO · Semana · https://www.semana.com/arc/outboundfeeds/rss/?outputType=xml
+OK    59  CO · Infobae · https://www.infobae.com/arc/outboundfeeds/rss/category/colombia/
+OK    59  CR · La Nación · https://www.nacion.com/arc/outboundfeeds/rss/?outputType=xml
+OK    59  GT · Prensa Libre · https://www.prensalibre.com/feed/
+OK    59  PE · El Comercio · https://elcomercio.pe/arcio/rss/
+OK    60  AR · Infobae · https://www.infobae.com/arc/outboundfeeds/rss/category/politica/?outputType=xml
+OK    60  AR · La Nación · https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml
+OK    60  AR · TN · https://tn.com.ar/rss.xml
+OK    60  BR · CNN Brasil · https://www.cnnbrasil.com.br/feed/
+OK    60  BR · Folha de S.Paulo · https://feeds.folha.uol.com.br/emcimadahora/rss091.xml
+OK    60  BR · g1 · https://g1.globo.com/rss/g1/
+OK    60  CA · The Globe and Mail · https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/canada/
+OK    60  CL · La Tercera · https://www.latercera.com/arc/outboundfeeds/rss/?outputType=xml
+OK    60  CO · Caracol Radio · https://caracol.com.co/arc/outboundfeeds/rss/?outputType=xml
+OK    60  CO · El Heraldo · https://www.elheraldo.co/arc/outboundfeeds/rss/
+OK    60  CO · La República · https://www.larepublica.co/rss/
+OK    60  EC · El Universo · https://www.eluniverso.com/arc/outboundfeeds/rss/?outputType=xml
+OK    60  ES · 20minutos · https://www.20minutos.es/rss/
+OK    60  ES · El País · https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada
+OK    60  ES · Expansión · https://www.expansion.com/rss/portada.xml
+OK    60  ES · La Vanguardia · https://www.lavanguardia.com/rss/home.xml
+OK    60  ES · elDiario.es · https://www.eldiario.es/rss/
+OK    60  El País · https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/america/portada
+OK    60  GB · The Guardian · https://www.theguardian.com/uk/rss
+OK    60  GB · The Standard · https://www.standard.co.uk/rss
+OK    60  Google Noticias · https://news.google.com/rss/search?q=acuicultura+OR+piscicultura+OR+acu%C3%ADcola&hl=es-419&gl=CO&ceid=CO:es-419
+OK    60  Google Noticias · https://news.google.com/rss/search?q=aquaculture&hl=en-US&gl=US&ceid=US:en
+OK    60  Google Noticias · https://news.google.com/rss/search?q=becas+maestr%C3%ADa+OR+becas+posgrado+OR+convocatoria+becas&hl=es-419&gl=CO&ceid=CO:es-419
+OK    60  Google Noticias · https://news.google.com/rss/search?q=bolsas+de+mestrado+OR+bolsas+de+estudo+exterior&hl=pt-BR&gl=BR&ceid=BR:pt-419
+OK    60  Google Noticias · https://news.google.com/rss/search?q=scholarship+master%27s+OR+%22fully+funded%22+scholarship&hl=en-US&gl=US&ceid=US:en
+OK    60  MX · El Economista · https://www.eleconomista.com.mx/rss/ultimas-noticias
+OK    60  MX · El Financiero · https://www.elfinanciero.com.mx/arc/outboundfeeds/rss/?outputType=xml
+OK    60  MX · El Universal · https://www.eluniversal.com.mx/arc/outboundfeeds/rss/?outputType=xml
+OK    60  MX · La Jornada · https://www.jornada.com.mx/rss/edicion.xml
+OK    60  MX · Verificado MX · https://verificado.com.mx/feed/
+OK    60  OMS · https://www.who.int/rss-feeds/news-english.xml
+OK    60  PA · TVN · https://www.tvn-2.com/rss/
+OK    60  PE · Gestión · https://gestion.pe/arcio/rss/
+OK    60  PE · Infobae · https://www.infobae.com/arc/outboundfeeds/rss/category/peru/
+OK    60  PE · La República · https://larepublica.pe/rss/sociedad.xml
+OK    60  PE · RPP · https://rpp.pe/rss
+OK    60  PY · ABC Color · https://www.abc.com.py/arc/outboundfeeds/rss/?outputType=xml
+OK    60  ScienceDaily · https://www.sciencedaily.com/rss/all.xml
+OK    60  US · Los Angeles Times · https://www.latimes.com/index.rss
+OK    60  US · The Hill · https://thehill.com/feed/
+OK    60  UY · Brecha · https://brecha.com.uy/feed/
+OK    60  UY · la diaria · https://ladiaria.com.uy/feeds/articulos/
+OK    60  VE · El Nacional · https://www.elnacional.com/feed/
+
+CO: 700 noticias · nacional 413, economia 89, mundo 47, deportes 41, tecnologia 30, cultura 29, ciencia 28, motor 11, acuicultura 5, salud 4, ambiente 3
+MX: 700 noticias · nacional 195, tecnologia 142, ciencia 118, mundo 89, economia 74, cultura 32, acuicultura 28, deportes 19, salud 2, motor 1
+AR: 700 noticias · nacional 221, mundo 116, economia 102, tecnologia 87, deportes 66, ciencia 53, cultura 47, acuicultura 4, salud 2, motor 2
+CL: 700 noticias · nacional 410, ciencia 135, tecnologia 68, mundo 47, acuicultura 21, economia 10, ambiente 6, salud 3
+PE: 700 noticias · nacional 338, economia 159, mundo 60, deportes 47, tecnologia 43, ciencia 24, cultura 23, acuicultura 4, salud 2
+EC: 700 noticias · nacional 409, mundo 107, deportes 62, cultura 44, economia 44, acuicultura 25, tecnologia 4, ciencia 3, salud 2
+VE: 700 noticias · nacional 291, ciencia 178, tecnologia 97, salud 67, acuicultura 46, mundo 14, economia 4, cultura 2, deportes 1
+UY: 700 noticias · nacional 526, acuicultura 85, economia 28, mundo 20, deportes 17, ciencia 13, cultura 8, salud 2, ambiente 1
+BO: 700 noticias · nacional 526, acuicultura 83, economia 70, mundo 10, deportes 8, cultura 3
+PY: 700 noticias · mundo 267, nacional 218, deportes 102, economia 71, ambiente 12, cultura 10, acuicultura 9, ciencia 8, tecnologia 3
+CR: 700 noticias · nacional 491, mundo 90, acuicultura 81, economia 38
+PA: 687 noticias · nacional 527, acuicultura 94, economia 38, mundo 25, cultura 3
+GT: 700 noticias · nacional 384, acuicultura 89, mundo 80, economia 62, deportes 56, ciencia 28, tecnologia 1
+DO: 700 noticias · nacional 403, economia 146, acuicultura 59, mundo 37, cultura 21, deportes 19, ambiente 9, salud 5, tecnologia 1
+ES: 700 noticias · nacional 261, ciencia 99, mundo 87, economia 79, tecnologia 65, cultura 55, deportes 41, salud 7, motor 5, acuicultura 1
+US: 700 noticias · nacional 409, economia 119, tecnologia 76, salud 50, ciencia 22, mundo 15, acuicultura 5, deportes 2, cultura 1, ambiente 1
+BR: 700 noticias · nacional 524, mundo 67, economia 41, deportes 22, tecnologia 19, ciencia 13, cultura 6, salud 5, ambiente 3
+PT: 700 noticias · nacional 341, salud 131, economia 88, tecnologia 55, mundo 40, ciencia 33, acuicultura 7, cultura 5
+GB: 700 noticias · nacional 332, economia 131, tecnologia 94, deportes 55, salud 33, mundo 22, ciencia 16, ambiente 8, acuicultura 5, cultura 4
+CA: 700 noticias · nacional 206, tecnologia 154, salud 116, economia 103, ciencia 99, mundo 12, acuicultura 5, cultura 3, deportes 2
+
+Internacional: 1300 noticias y 746 videos (292 cortos). Comprobaciones: 207.
