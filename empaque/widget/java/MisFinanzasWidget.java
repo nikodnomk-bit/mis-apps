@@ -34,7 +34,7 @@ public class MisFinanzasWidget extends AppWidgetProvider {
     /** Textos que cambian de tamaño en Ajustes, con su tamaño normal en sp. */
     private static final int[][] TAMANOS = {{R.id.wg_mes, 19}, {R.id.wg_marca, 11}, {R.id.wg_dia, 15}, {R.id.wg_dia_bal, 13}, {R.id.wg_t_hoy, 12},
             {R.id.wg_hoy_i, 12}, {R.id.wg_hoy_e, 12}, {R.id.wg_movs, 12}, {R.id.wg_movs3, 12}, {R.id.wg_precios, 11}, {R.id.wg_t_acum, 12},
-            {R.id.wg_acum_i, 12}, {R.id.wg_acum_e, 12}, {R.id.wg_t_bal, 13}, {R.id.wg_balance, 13}, {R.id.wg_t_gen, 12}, {R.id.wg_gen_i, 12},
+            {R.id.wg_acum_i, 12}, {R.id.wg_acum_e, 12}, {R.id.wg_t_bal, 13}, {R.id.wg_balance, 13}, {R.id.wg_t_pre, 13}, {R.id.wg_pre, 13}, {R.id.wg_meta, 11}, {R.id.wg_t_gen, 12}, {R.id.wg_gen_i, 12},
             {R.id.wg_gen_e, 12}, {R.id.wg_t_gbal, 13}, {R.id.wg_gbal, 13}, {R.id.wg_extra, 11}, {R.id.wg_aviso, 13}, {R.id.wg_estado, 11}};
 
     /** Diseño elegido en Ajustes > Widget. Sin él (app aún sin abrir tras actualizar) se usa el de siempre. */
@@ -164,9 +164,9 @@ public class MisFinanzasWidget extends AppWidgetProvider {
             v.setInt(R.id.wg_fondo, "setImageAlpha", Math.round(z.opacidad * 2.55f));
             v.setInt(R.id.wg_linea, "setBackgroundColor", p.line);
             for (int[] t : TAMANOS) v.setTextViewTextSize(t[0], TypedValue.COMPLEX_UNIT_SP, t[1] * z.letra);
-            for (int t : new int[] {R.id.wg_mes, R.id.wg_dia, R.id.wg_t_bal, R.id.wg_t_gbal, R.id.wg_b_inv, R.id.wg_movs, R.id.wg_movs3})
+            for (int t : new int[] {R.id.wg_mes, R.id.wg_dia, R.id.wg_t_bal, R.id.wg_t_pre, R.id.wg_t_gbal, R.id.wg_b_inv, R.id.wg_movs, R.id.wg_movs3})
                 v.setTextColor(t, p.ink);
-            for (int t : new int[] {R.id.wg_marca, R.id.wg_t_hoy, R.id.wg_t_acum, R.id.wg_t_gen, R.id.wg_extra, R.id.wg_aviso, R.id.wg_estado,
+            for (int t : new int[] {R.id.wg_marca, R.id.wg_t_hoy, R.id.wg_t_acum, R.id.wg_t_gen, R.id.wg_extra, R.id.wg_meta, R.id.wg_aviso, R.id.wg_estado,
                     R.id.wg_precios})
                 v.setTextColor(t, z.opacidad < 60 ? p.ink : p.mut); // casi sin fondo, el gris se pierde
             for (int t : new int[] {R.id.wg_hoy_i, R.id.wg_acum_i, R.id.wg_gen_i, R.id.wg_b_ingreso}) v.setTextColor(t, p.in);
@@ -240,17 +240,34 @@ public class MisFinanzasWidget extends AppWidgetProvider {
                     v.setTextViewText(R.id.wg_gbal, con(k.general, z.fuente));
                     v.setTextColor(R.id.wg_gbal, k.genNegativo ? p.out : p.in);
                 }
+                boolean pre = k.presupuesto != null && z.ve("pre"), meta = false;
+                if (pre) {
+                    String r = Idioma.t(k.preNegativo ? "Esta semana te pasaste por" : "Esta semana te quedan");
+                    if (ancho(r + k.presupuesto, 13.5f * sp, z.fuente) + 10 > util) r = Idioma.t(k.preNegativo ? "Semana: te pasaste" : "Semana: te quedan");
+                    v.setTextViewText(R.id.wg_t_pre, con(r, z.fuente));
+                    v.setTextViewText(R.id.wg_pre, con(k.presupuesto, z.fuente));
+                    v.setTextColor(R.id.wg_pre, k.preNegativo ? p.out : p.in);
+                }
+                if (!compacto) {
+                    String t = pre ? Idioma.t("Del mes quedan") + " " + k.preMes : "";
+                    if (k.meta != null && z.ve("meta")) t += (t.isEmpty() ? "" : "  ·  ") + k.meta;
+                    meta = !t.isEmpty();
+                    v.setTextViewText(R.id.wg_meta, con(t, z.fuente));
+                }
+                v.setViewVisibility(R.id.wg_fila_pre, si(pre));
                 CharSequence m3 = movimientos(k, p, false);
                 int lineas = !movs ? 0 : compacto ? 1 : Math.min(3, m3.toString().split("\n").length);
-                filas = 38 + lineas * 16 + (precios ? 16 : 0) + (acum ? 18 : 0) + (bal ? 19 : 0) + (gen ? compacto ? 19 : 37 : 0) + (dinv ? 17 : 0);
+                filas = 38 + lineas * 16 + (precios ? 16 : 0) + (acum ? 18 : 0) + (bal ? 19 : 0) + (gen ? compacto ? 19 : 37 : 0) + (dinv ? 17 : 0) + (pre ? 20 : 0) + (meta ? 17 : 0);
                 // Si el mes no cabe legible, se esconden primero las filas que menos importan.
                 if (mes && alto > 0) {
                     float falta = (MIN_SEMANA * semanasDelMes(hoy) - libre(alto, z, filas, sp)) / sp;
                     if (falta > 0 && dinv) { dinv = false; filas -= 17; falta -= 17; }
+                    if (falta > 0 && meta) { meta = false; filas -= 17; falta -= 17; }
                     if (falta > 0 && precios) { precios = false; filas -= 16; falta -= 16; }
                     if (falta > 0 && movs) { movs = false; filas -= lineas * 16; falta -= lineas * 16; }
                     if (falta > 0 && acum && bal) { acum = false; filas -= 18; }
                 }
+                v.setViewVisibility(R.id.wg_meta, si(meta));
                 v.setViewVisibility(R.id.wg_fila_acum, si(acum));
                 v.setTextViewText(R.id.wg_movs, con(movimientos(k, p, true), z.fuente));
                 v.setTextViewText(R.id.wg_movs3, con(m3, z.fuente));

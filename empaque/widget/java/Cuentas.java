@@ -25,7 +25,9 @@ final class Cuentas {
     String mes, dia, acumulado, hoyIng, hoyEgr, acumIng, acumEgr, balance, deuda, inversiones, actualizado, precios;
     /** Balance general: todo lo registrado en la app. Queda en null si la app aún no lo ha mandado. */
     String general, genIng, genEgr, hora;
-    boolean negativo, genNegativo;
+    /** Lo que queda del presupuesto esta semana y en el mes, y la meta de ahorro más cercana. Null si no hay. */
+    String presupuesto, preMes, meta;
+    boolean negativo, genNegativo, preNegativo;
     int anotaciones;
     Calendar hoy;
     /** Día del mes que se muestra abajo: el que se tocó en el calendario, o hoy. */
@@ -217,6 +219,9 @@ final class Cuentas {
             k.general = k.fmt(gi - gg);
             k.genNegativo = gi - gg < 0;
         }
+        k.calcularPresupuesto(mismoMes ? base.optJSONObject("pre") : null);
+        JSONArray mt = base.optJSONArray("meta");
+        if (mt != null && mt.length() == 2) k.meta = Idioma.t("Meta") + " " + mt.optString(0) + " · " + mt.optInt(1) + " %";
         k.deuda = k.fmt(totalDeuda);
         k.inversiones = k.fmt(totalInv);
         Calendar at = Calendar.getInstance();
@@ -227,6 +232,30 @@ final class Cuentas {
         k.hora = esHoy ? String.format(Locale.US, "%02d:%02d", at.get(Calendar.HOUR_OF_DAY), at.get(Calendar.MINUTE))
                 : Idioma.fechaCorta(at.get(Calendar.DAY_OF_MONTH), at.get(Calendar.MONTH));
         return k;
+    }
+
+    /**
+     * Lo que queda por gastar esta semana, con la misma cuenta de la app: al presupuesto se le restan los gastos fijos del mes,
+     * y lo que queda sin gastar antes de esta semana se reparte por igual entre los días que faltan.
+     */
+    private void calcularPresupuesto(JSONObject p) {
+        if (p == null) return;
+        int n = hoy.getActualMaximum(Calendar.DAY_OF_MONTH), d = hoy.get(Calendar.DAY_OF_MONTH), s = hoy.get(Calendar.DAY_OF_WEEK) - 1;
+        int a = Math.max(1, d - s), b = Math.min(n, d + 6 - s);
+        JSONObject fd = p.optJSONObject("fd");
+        double antes = 0, semana = 0, total = 0;
+        for (Map.Entry<Integer, double[]> e : dias.entrySet()) {
+            int x = e.getKey();
+            total += e.getValue()[1];
+            double v = e.getValue()[1] - (fd == null ? 0 : fd.optDouble(String.valueOf(x), 0));
+            if (x < a) antes += v;
+            else if (x <= b) semana += v;
+        }
+        double cupo = Math.max(0, (p.optDouble("b", 0) - p.optDouble("f", 0) - antes) / (n - a + 1) * (b - a + 1)), resta = cupo - semana;
+        preNegativo = resta < 0;
+        presupuesto = fmt(Math.abs(resta));
+        double mes = p.optDouble("b", 0) - total - p.optDouble("falta", 0);
+        preMes = (mes < 0 ? "−" : "") + fmt(Math.abs(mes));
     }
 
     static String mayuscula(String s) {

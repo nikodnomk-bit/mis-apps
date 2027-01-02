@@ -654,6 +654,30 @@
             android:textSize="11sp"
             android:textColor="@color/wg_suave" />
         <LinearLayout
+            android:id="@+id/wg_fila_pre"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/wg_t_pre"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                    android:maxLines="1"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/wg_tinta" />
+            <TextView
+                android:id="@+id/wg_pre"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/wg_ingreso" />
+        </LinearLayout>
+        <LinearLayout
             android:id="@+id/wg_fila_acum"
            
             android:layout_width="match_parent"
@@ -765,6 +789,15 @@
                 android:textSize="13sp"
                 android:textColor="@color/wg_ingreso" />
         </LinearLayout>
+            <TextView
+                android:id="@+id/wg_meta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:textSize="11sp"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:textColor="@color/wg_suave" />
             <TextView
                 android:id="@+id/wg_extra"
                 android:layout_width="match_parent"

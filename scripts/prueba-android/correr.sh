@@ -16,6 +16,7 @@ for m in re.finditer(r'<node [^>]*>', sys.stdin.read()):
     a=list(map(int,re.search(r'bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"',m.group(0)).groups())); print((a[0]+a[2])//2,(a[1]+a[3])//2); break" "$1"); [ -n "$XY" ] && { adb shell input tap $XY; echo "toqué $1"; return 0; }; sleep 2; done; echo "NO ENCONTRÉ $1"; return 1; }
 abrir 12; js crear; sleep 2; foto 01-resumen
 js general; sleep 1; foto 02-balance-general
+js nuevo; sleep 1; foto 02b-presupuesto; js metas; sleep 1; foto 02c-metas; js registro; sleep 1; foto 02d-registro; js registro2; sleep 1; foto 02e-lista; js fijos; sleep 1; foto 02f-fijos; js plan; sleep 1; foto 02g-plan; js real; sleep 1; foto 02h-real
 js ajustes; sleep 1; foto 03-ajustes; js ajustes2; sleep 1; foto 04-ajustes-forma; js ajustes3; sleep 1; foto 05-ajustes-widget; js ajustes4; sleep 1; foto 06-ajustes-widget2
 js poner; sleep 3; foto 07-pedir; toca '(?i)text="(add|add to home screen|add automatically|agregar|añadir)[^"]*"'; sleep 4
 w(){ abrir 2; js "$1"; sleep 2; adb shell input keyevent 3; sleep 3; foto "$2"; }

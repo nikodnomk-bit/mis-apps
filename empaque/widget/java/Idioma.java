@@ -37,6 +37,12 @@ final class Idioma {
         p("Balance", "Balance", "Saldo");
         p("Balance del mes", "Month's balance", "Saldo do mês");
         p("Balance general", "Overall balance", "Saldo geral");
+        p("Esta semana te quedan", "Left to spend this week", "Nesta semana restam");
+        p("Esta semana te pasaste por", "Over this week by", "Nesta semana passou em");
+        p("Semana: te quedan", "Week: left", "Semana: restam");
+        p("Semana: te pasaste", "Week: over", "Semana: passou");
+        p("Del mes quedan", "Left this month", "Do mês restam");
+        p("Meta", "Goal", "Meta");
         p("Total registrado", "Total recorded", "Total registrado");
         p("Deuda", "Debt", "Dívida");
         p("Inversiones", "Investments", "Investimentos");
