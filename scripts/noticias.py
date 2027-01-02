@@ -356,21 +356,25 @@ def portada(notas, grupos, tope=18):
     usado, cand = set(), []
     for g in grupos:
         medios = {notas[i]["f"] for i in g}
-        cand.append((g[0], len(medios), max(notas[i]["d"] for i in g)))
+        cand.append((g, len(medios), max(notas[i]["d"] for i in g)))
         usado.update(g)
     for i, n in enumerate(notas[:400]):
         if i not in usado:
-            cand.append((i, 1, n["d"]))
+            cand.append(([i], 1, n["d"]))
     puntos = []
-    for i, m, d in cand:
-        n, h = notas[i], (AHORA - (fecha(d) or AHORA)).total_seconds() / 3600
+    for g, m, d in cand:
+        n, h = notas[g[0]], (AHORA - (fecha(d) or AHORA)).total_seconds() / 3600
         if h > 30 or n["tema"] in ("deportes", "becas", "acuicultura", "motor") or LIGERO.search(n["t"]):
             continue
-        puntos.append((2 * math.log2(m) + PESO.get(n["tema"], .2) - h / 12 + (.5 if n["reg"] == "nacional" else 0), i, m))
+        puntos.append((2 * math.log2(m) + PESO.get(n["tema"], .2) - h / 12 + (.5 if n["reg"] == "nacional" else 0), m, g))
     salida, cuenta, medios, tits = [], {}, {}, []
-    for _, i, m in sorted(puntos, reverse=True):
+    for _, m, g in sorted(puntos, reverse=True):
+        # Si un medio ya puso dos notas, el hecho lo cuenta otro de los que lo publicaron.
+        i = next((i for i in g if medios.get(notas[i]["f"], 0) < 2 and not LIGERO.search(notas[i]["t"])), None)
+        if i is None:
+            continue
         n, w = notas[i], set(palabras(notas[i]["t"]))
-        if cuenta.get((n["tema"], n["lang"]), 0) >= 5 or medios.get(n["f"], 0) >= 3 or any(len(w & x) >= 3 for x in tits):
+        if cuenta.get((n["tema"], n["lang"]), 0) >= 5 or any(len(w & x) >= 3 for x in tits):
             continue
         cuenta[n["tema"], n["lang"]] = cuenta.get((n["tema"], n["lang"]), 0) + 1
         medios[n["f"]] = medios.get(n["f"], 0) + 1
@@ -457,6 +461,8 @@ def main():
             vistos.add(k)
             verif.append(n)
     verif = verif[:300]
+    guardar(os.path.join(salida, "portada", "verif.json"), {"actualizado": actualizado,
+            "noticias": [{k: n[k] for k in ("t", "u", "i", "f", "tema", "lang", "d") if k in n} for n in verif[:60]]})
 
     # Reels: última semana, más los 3 videos más recientes de cada canal
     por_id, reels, cuenta = set(), [], {}

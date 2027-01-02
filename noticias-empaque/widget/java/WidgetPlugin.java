@@ -10,6 +10,7 @@ import android.os.Build;
 /**
  * Puente entre la app (index.html) y Android:
  *  - sync: las noticias más relevantes del día para el widget.
+ *  - hablar / callar: lee en voz alta lo esencial con la voz del teléfono.
  *  - avisos: resumen diario, recordatorios y alertas por palabras.
  *  - estado / permiso / probar: permiso de notificaciones y una notificación de prueba.
  */
@@ -20,7 +21,33 @@ public class WidgetPlugin extends Plugin {
     public void sync(PluginCall call) {
         MisNoticiasWidget.guardar(getContext(), call.getString("datos", ""));
         MisNoticiasWidget.refrescar(getContext());
+        PortadaJob.programar(getContext());
         call.resolve();
+        // La foto de la noticia principal se baja aparte para no demorar la app.
+        new Thread(() -> {
+            try {
+                PortadaJob.foto(getContext(), MisNoticiasWidget.datos(getContext()));
+                MisNoticiasWidget.refrescar(getContext());
+            } catch (Exception ignored) {
+            }
+        }).start();
+    }
+
+    @PluginMethod
+    public void hablar(PluginCall call) {
+        Voz.hablar(getContext(), call);
+    }
+
+    @PluginMethod
+    public void callar(PluginCall call) {
+        Voz.callar();
+        call.resolve();
+    }
+
+    @Override
+    protected void handleOnDestroy() {
+        Voz.callar();
+        super.handleOnDestroy();
     }
 
     @PluginMethod

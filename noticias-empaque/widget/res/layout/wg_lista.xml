@@ -44,7 +44,27 @@
                 android:maxLines="1"
                 android:textColor="#8D94A5"
                 android:textSize="11sp" />
+            <ImageView
+                android:id="@+id/wg_act"
+                android:layout_width="30dp"
+                android:layout_height="26dp"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="-6dp"
+                android:contentDescription="@string/wg_actualizar"
+                android:padding="5dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/wg_actualizar" />
         </LinearLayout>
+
+        <ImageView
+            android:id="@+id/wg_foto"
+            android:layout_width="match_parent"
+            android:layout_height="94dp"
+            android:layout_marginBottom="10dp"
+            android:adjustViewBounds="false"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY"
+            android:visibility="gone" />
 
         <TextView
             android:id="@+id/wg_vacio"

@@ -132,7 +132,7 @@ final class Avisos {
         programarAlarma(c, prox == Long.MAX_VALUE ? -1 : prox);
     }
 
-    /** El resumen diario muestra las noticias más relevantes que la app guardó la última vez que se abrió. */
+    /** El resumen diario muestra lo esencial, que PortadaJob mantiene al día aunque no se abra la app. */
     private static void resumen(Context c) {
         JSONObject w = MisNoticiasWidget.datos(c);
         JSONArray it = w.optJSONArray("items");
@@ -174,6 +174,7 @@ final class Avisos {
         revisar(c);
         JSONArray al = datos(c).optJSONArray("al");
         AlertasJob.programar(c, al != null && al.length() > 0);
+        PortadaJob.programar(c);
     }
 
     // ---------------- Notificaciones ----------------

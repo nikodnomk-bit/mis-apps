@@ -38,6 +38,14 @@ enApp('.AvisoReceiver', `
 </receiver>`);
 enApp('.AlertasJob', `
 <service android:name=".AlertasJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />`);
+enApp('.PortadaJob', `
+<service android:name=".PortadaJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />`);
+// Android 11 o superior: hay que declarar que se usa la voz instalada en el teléfono.
+if (!m.includes('TTS_SERVICE')) m = m.replace('<application', `<queries>
+        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
+    </queries>
+
+    <application`);
 for (const p of ['android.permission.POST_NOTIFICATIONS', 'android.permission.RECEIVE_BOOT_COMPLETED']) {
   if (!m.includes(p)) m = m.replace('<application', `<uses-permission android:name="${p}" />\n\n    <application`);
 }
@@ -64,3 +72,11 @@ if (!a.includes('WidgetPlugin')) {
   fs.writeFileSync(ma, a);
 }
 console.log('Widget, avisos e ícono agregados al proyecto Android');
+
+// Versión de la APK: el código sube con cada compilación para que cada APK se instale encima de la anterior.
+const raizN = path.join(__dirname, '..'), bg = path.join(raizN, 'android', 'app', 'build.gradle');
+const info = JSON.parse(fs.readFileSync(path.join(raizN, 'package.json'), 'utf8')), cod = 100 + (+process.env.GITHUB_RUN_NUMBER || 0);
+let g = fs.readFileSync(bg, 'utf8');
+if (!/versionCode\s+\d+/.test(g)) throw new Error('No encontré versionCode en build.gradle');
+fs.writeFileSync(bg, g.replace(/versionCode\s+\d+/, 'versionCode ' + cod).replace(/versionName\s+"[^"]*"/, `versionName "${info.version}"`));
+console.log('Versión', info.version, 'código', cod);

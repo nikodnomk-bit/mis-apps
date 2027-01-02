@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="wg_nombre">Nuntius</string>
-    <string name="wg_descripcion">Las noticias más relevantes del día</string>
+    <string name="wg_descripcion">Lo esencial del día, actualizado cada hora</string>
     <string name="wg_vacio">Abre Nuntius para cargar las noticias del día.</string>
     <string name="wg_siguiente">Siguiente noticia</string>
+    <string name="wg_actualizar">Actualizar</string>
 </resources>
