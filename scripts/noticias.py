@@ -139,9 +139,40 @@ def tema_por_url(url, defecto):
     return defecto
 
 
+DECL = ('xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/" '
+        'xmlns:dc="http://purl.org/dc/elements/1.1/"')
+
+
+def abrir_xml(crudo):
+    """Abre el RSS. Si viene mal formado, rescata nota por nota en vez de perder la fuente completa."""
+    crudo = crudo.strip()
+    try:
+        return ET.fromstring(crudo)
+    except ET.ParseError as e:
+        original = e
+    m = re.match(rb"<\?xml[^>]*encoding=[\"']([\w-]+)", crudo)
+    try:
+        txt = crudo.decode(m.group(1).decode() if m else "utf-8", "replace")
+    except LookupError:
+        txt = crudo.decode("utf-8", "replace")
+    txt = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", txt)
+    raiz = ET.Element("rss")
+    for trozo in re.findall(r"<item[\s>].*?</item>", txt, re.S)[:MAX_POR_FUENTE]:
+        trozo = re.sub(r"<(/?)(?!/?(?:media|content|dc):)[A-Za-z][\w.-]*:([\w.-]+)", r"<\1\2", trozo)   # otros prefijos
+        trozo = re.sub(r"&(?!#?\w+;)", "&amp;", trozo)
+        trozo = re.sub(r"&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[\da-fA-F]+);)(\w+);", lambda x: html.unescape(x.group(0)), trozo)
+        try:
+            raiz.append(ET.fromstring("<x " + DECL + ">" + trozo + "</x>")[0])
+        except ET.ParseError:
+            continue
+    if not len(raiz):
+        raise original
+    return raiz
+
+
 def leer_rss(f, region, pais=None):
     """Devuelve la lista de noticias de una fuente RSS o Atom."""
-    raiz = ET.fromstring(bajar(f["url"]))
+    raiz = abrir_xml(bajar(f["url"]))
     items = raiz.findall(".//item") or raiz.findall(".//atom:entry", NS)
     salida = []
     for it in items[:MAX_POR_FUENTE]:
