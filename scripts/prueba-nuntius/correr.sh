@@ -6,7 +6,7 @@ adb shell pm grant $P android.permission.POST_NOTIFICATIONS || true
 adb logcat -c
 foto(){ adb exec-out screencap -p > "capturas/$1.png"; }
 abrir(){ for k in 1 2 3 4 5 6; do adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep "${1:-3}"; adb shell dumpsys activity activities | grep -E "topResumedActivity|ResumedActivity" | grep -q $P && return; sleep 4; done; echo "no abrió"; }
-js(){ PID=$(adb shell pidof $P | tr -d '\r'); adb forward --remove-all; adb forward tcp:9222 localabstract:webview_devtools_remote_$PID >/dev/null && timeout 90 node scripts/prueba-nuntius/cdp.mjs "$1" || echo "CDP falló"; }
+js(){ adb shell pidof $P >/dev/null || { echo 'estaba cerrada: la abro otra vez'; abrir 8; }; PID=$(adb shell pidof $P | tr -d '\r'); adb forward --remove-all; adb forward tcp:9222 localabstract:webview_devtools_remote_$PID >/dev/null && timeout 90 node scripts/prueba-nuntius/cdp.mjs "$1" || echo "CDP falló"; }
 ui(){ adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml; }
 toca(){ for k in 1 2 3 4 5 6; do XY=$(ui | python3 -c "
 import re,sys
