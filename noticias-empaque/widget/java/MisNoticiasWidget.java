@@ -263,7 +263,7 @@ public class MisNoticiasWidget extends AppWidgetProvider {
             float e = Math.max((float) w / b.getWidth(), (float) h / b.getHeight());
             android.graphics.Matrix m = new android.graphics.Matrix();
             m.setScale(e, e);
-            m.postTranslate((w - b.getWidth() * e) / 2, (h - b.getHeight() * e) * 0.35f);
+            m.postTranslate((w - b.getWidth() * e) / 2, (h - b.getHeight() * e) * 0.14f);
             android.graphics.BitmapShader s = new android.graphics.BitmapShader(b, android.graphics.Shader.TileMode.CLAMP, android.graphics.Shader.TileMode.CLAMP);
             s.setLocalMatrix(m);
             android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG | android.graphics.Paint.FILTER_BITMAP_FLAG);

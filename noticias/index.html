@@ -867,7 +867,7 @@ function armarGrupos(){GR=new Map();if(!FEED)return;const por=new Map(FEED.notic
  G.forEach(us=>{const L=us.map(u=>por.get(u)).filter(Boolean);if(new Set(L.map(n=>n.f)).size>1)L.forEach(n=>GR.set(n.u,L))})}
 const medios=n=>{const g=GR.get(n.u);return g?new Set(g.map(x=>x.f)).size:1};
 function muda(n){if(!S.mute.length)return false;const x=' '+normT(n.t).replace(/[^a-z0-9ñ]+/g,' ')+' ';return S.mute.some(m=>x.includes(' '+normT(m).replace(/[^a-z0-9ñ]+/g,' ').trim()))}
-const verifs=()=>((MUNDO&&MUNDO.verificacion)||[]).filter(n=>S.nlangs.includes(n.lang)&&okUrl(n.u)&&!S.offSrc.includes(n.f)&&!muda(n));
+const verifs=()=>((MUNDO&&MUNDO.verificacion)||[]).filter(n=>S.nlangs.includes(n.lang)&&okUrl(n.u)&&!S.offSrc.includes(n.f)&&!muda(n)).sort((a,b)=>(b.lang===S.lang)-(a.lang===S.lang));
 const raices=x=>new Set(normT(x).split(/[^a-z0-9ñ]+/).filter(w=>w.length>3&&!STOPW.has(w)).map(w=>w.slice(0,7)));
 // Peso de cada palabra según lo rara que es, para no unir notas solo porque nombran el mismo país.
 let RARO=null;
