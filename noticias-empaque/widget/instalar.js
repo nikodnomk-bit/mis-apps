@@ -46,7 +46,8 @@ if (!m.includes('TTS_SERVICE')) m = m.replace('<application', `<queries>
     </queries>
 
     <application`);
-for (const p of ['android.permission.POST_NOTIFICATIONS', 'android.permission.RECEIVE_BOOT_COMPLETED']) {
+// ACCESS_NETWORK_STATE: los trabajos que piden internet lo necesitan; sin él, Android los rechaza.
+for (const p of ['android.permission.POST_NOTIFICATIONS', 'android.permission.RECEIVE_BOOT_COMPLETED', 'android.permission.ACCESS_NETWORK_STATE']) {
   if (!m.includes(p)) m = m.replace('<application', `<uses-permission android:name="${p}" />\n\n    <application`);
 }
 fs.writeFileSync(mf, m);

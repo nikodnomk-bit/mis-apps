@@ -46,7 +46,10 @@ public class AlertasJob extends JobService {
         try {
             js.schedule(b.build());
         } catch (Exception e) {
-            js.schedule(b.setPersisted(false).build());
+            try {
+                js.schedule(b.setPersisted(false).build());
+            } catch (Exception ignored) {
+            }
         }
     }
 
