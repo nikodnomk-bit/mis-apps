@@ -1,0 +1,14 @@
+name: Sonda de fuentes (temporal)
+on:
+  push:
+    branches: [noticias-v4]
+    paths: ["scripts/sonda/**", ".github/workflows/sonda.yml"]
+permissions:
+  contents: read
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/sonda/probar.py
