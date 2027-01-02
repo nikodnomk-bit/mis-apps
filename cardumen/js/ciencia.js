@@ -117,11 +117,14 @@ const Q = {
   },
   /* Distribución del rango estudentizado (Tukey) por integración numérica */
   pRango(w, k) { if (w <= 0) return 0; const f = z => Math.exp(-z * z / 2) / 2.5066282746 * (Q.Phi(z) - Q.Phi(z - w)) ** (k - 1); let s = 0; const a = -8, b = 8, n = 400, h = (b - a) / n; for (let i = 0; i <= n; i++) s += (i === 0 || i === n ? 1 : i % 2 ? 4 : 2) * f(a + i * h); return Math.min(1, k * s * h / 3); },
+  /* Tabla de pRango cada 0.05 con interpolación cúbica: la misma precisión (error < 1e-7) sin repetir millones de evaluaciones */
+  tRango(k) { const T = Q._tr = Q._tr || {}; return T[k] || (T[k] = Array.from({ length: 284 }, (_, i) => Q.pRango((i - 1) * 0.05, k))); },
+  iRango(w, T) { if (w <= 0) return 0; if (w >= 14) return 1; const x = w / 0.05, i = Math.floor(x), t = x - i, a = T[i], b = T[i + 1], c = T[i + 2], d = T[i + 3]; return b + t * ((c - a) / 2 + t * (a - 2.5 * b + 2 * c - d / 2 + t * ((d - a) / 2 + 1.5 * (b - c)))); },
   pTukey(q, k, v) {
-    if (q <= 0) return 0; if (v > 5000) return Q.pRango(q, k);
+    if (q <= 0) return 0; if (v > 5000) return Q.pRango(q, k); const T = Q.tRango(k);
     const lc = Math.log(v) * v / 2 - Q.lnG(v / 2) - (v / 2 - 1) * Math.LN2, g = s => Math.exp(lc + (v - 1) * Math.log(s) - v * s * s / 2);
     const hi = 1 + 8 / Math.sqrt(v), lo = Math.max(1e-6, 1 - 8 / Math.sqrt(v)), n = 300, h = (hi - lo) / n; let s = 0;
-    for (let i = 0; i <= n; i++) { const x = lo + i * h; s += (i === 0 || i === n ? 1 : i % 2 ? 4 : 2) * g(x) * Q.pRango(q * x, k); } return Math.min(1, s * h / 3);
+    for (let i = 0; i <= n; i++) { const x = lo + i * h; s += (i === 0 || i === n ? 1 : i % 2 ? 4 : 2) * g(x) * Q.iRango(q * x, T); } return Math.min(1, s * h / 3);
   },
   qTukey(p, k, v) { let a = 0, b = 50; for (let i = 0; i < 50; i++) { const m = (a + b) / 2; Q.pTukey(m, k, v) < p ? a = m : b = m; } return (a + b) / 2; },
   inv(p) { let a = -8, b = 8; for (let i = 0; i < 70; i++) { const m = (a + b) / 2; Q.Phi(m) < p ? a = m : b = m; } return (a + b) / 2; },

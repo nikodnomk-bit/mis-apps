@@ -1,0 +1,67 @@
+{0} · sembrado el {1} · cosechado el {2}	{0} · stocked on {1} · harvested on {2}	{0} · povoado em {1} · colhido em {2}	{0} · besetzt am {1} · geerntet am {2}	{0} · 投苗于 {1} · 收获于 {2}	{0} · {1} に放養 · {2} に収穫
+{0} · sembrado el {1}	{0} · stocked on {1}	{0} · povoado em {1}	{0} · besetzt am {1}	{0} · 投苗于 {1}	{0} · {1} に放養
+Agregar gasto	Add expense	Adicionar gasto	Ausgabe hinzufügen	添加支出	支出を追加
+Costo total	Total cost	Custo total	Gesamtkosten	总成本	総コスト
+Otros gastos	Other expenses	Outros gastos	Sonstige Ausgaben	其他支出	その他の支出
+Ventas	Sales	Vendas	Verkäufe	销售额	売上
+El costo por kg cuenta lo vivo y lo cosechado. Es también el precio mínimo de venta para no perder.	Cost per kg counts both live and harvested fish. It is also the minimum sale price to break even.	O custo por kg conta o que está vivo e o que foi colhido. É também o preço mínimo de venda para não perder.	Die Kosten pro kg zählen Lebendbestand und Ernte. Sie sind auch der Mindestverkaufspreis, um keinen Verlust zu machen.	每公斤成本包括存塘和已收获的部分，也是不亏本的最低售价。	1 kg あたりのコストは生存分と収穫分を含みます。損をしない最低販売価格でもあります。
+Agregar	Add	Adicionar	Hinzufügen	添加	追加
+La fecha es el fin del retiro: antes de ese día no coseches para consumo.	The date is the end of withdrawal: do not harvest for food before that day.	A data é o fim da carência: antes desse dia não colha para consumo.	Das Datum ist das Ende der Wartezeit: Vorher nicht für den Verzehr ernten.	该日期为休药期结束日：此前请勿收获供食用。	日付は休薬期間の終了日です。それまでは食用に収穫しないでください。
+Cosechas	Harvests	Colheitas	Ernten	收获记录	収穫
+Exportar CSV	Export CSV	Exportar CSV	CSV exportieren	导出 CSV	CSV を書き出す
+Precios (opcional)	Prices (optional)	Preços (opcional)	Preise (optional)	价格（可选）	価格（任意）
+Con los precios calculo el costo por kg y el margen. Un precio nuevo del alimento vale para los registros que hagas desde ahora.	With prices I work out cost per kg and margin. A new feed price applies to the records you make from now on.	Com os preços calculo o custo por kg e a margem. Um preço novo da ração vale para os registros feitos a partir de agora.	Mit den Preisen berechne ich Kosten pro kg und Marge. Ein neuer Futterpreis gilt für Einträge ab jetzt.	填写价格后会计算每公斤成本和利润。新的饲料价格只适用于今后的记录。	価格から 1 kg あたりのコストと利益を計算します。新しい飼料価格は今後の記録に適用されます。
+Editar registro	Edit record	Editar registro	Eintrag bearbeiten	编辑记录	記録を編集
+Peso total	Total weight	Peso total	Gesamtgewicht	总重量	総重量
+Con esta cosecha termina el lote	This harvest ends the batch	Esta colheita encerra o lote	Mit dieser Ernte endet die Charge	此次收获后结束该批次	この収穫でロットを終了
+Para una cosecha parcial, cambia los animales y el peso, y apaga la opción.	For a partial harvest, change the number of animals and the weight, and turn the option off.	Para uma colheita parcial, mude os animais e o peso e desligue a opção.	Für eine Teilernte Anzahl und Gewicht ändern und die Option ausschalten.	如为部分收获，请修改数量和重量并关闭此选项。	部分収穫の場合は、尾数と重量を変えてこの項目をオフにします。
+Guardar cosecha	Save harvest	Salvar colheita	Ernte speichern	保存收获	収穫を保存
+Cosechar	Harvest	Colher	Ernten	收获	収穫する
+Concepto	Item	Item	Posten	项目	項目
+Gasto	Expense	Gasto	Ausgabe	支出	支出
+Energía	Energy	Energia	Energie	能源	電力・燃料
+Mano de obra	Labor	Mão de obra	Arbeitskosten	人工	人件費
+Oxígeno o aireación	Oxygen or aeration	Oxigênio ou aeração	Sauerstoff oder Belüftung	增氧	酸素・曝気
+Insumos del agua	Water inputs	Insumos da água	Wasserbehandlungsmittel	水质投入品	水質資材
+Medicamentos	Medicines	Medicamentos	Medikamente	药品	医薬品
+Transporte	Transport	Transporte	Transport	运输	輸送
+Arriendo	Rent	Aluguel	Pacht	租金	賃料
+El alimento y la semilla se suman solos con los precios del lote.	Feed and seed are added automatically using the batch prices.	Ração e alevinos são somados automaticamente com os preços do lote.	Futter und Besatz werden mit den Preisen der Charge automatisch addiert.	饲料和苗种会按该批次价格自动计入。	飼料と種苗はロットの価格で自動的に加算されます。
+Tratamientos	Treatments	Tratamentos	Behandlungen	用药记录	治療
+Tratamiento	Treatment	Tratamento	Behandlung	用药	治療
+Agregar tratamiento	Add treatment	Adicionar tratamento	Behandlung hinzufügen	添加用药	治療を追加
+Producto y dosis	Product and dose	Produto e dose	Produkt und Dosis	药品和剂量	製品と用量
+Motivo	Reason	Motivo	Grund	原因	理由
+Último día de tratamiento	Last day of treatment	Último dia de tratamento	Letzter Behandlungstag	最后用药日	治療の最終日
+Tiempo de retiro	Withdrawal period	Período de carência	Wartezeit	休药期	休薬期間
+Fin del retiro	End of withdrawal	Fim da carência	Ende der Wartezeit	休药期结束	休薬期間の終了
+grados-día	degree-days	graus-dia	Gradtage	度日	度日
+Copia el tiempo de retiro de la etiqueta o de la fórmula de tu veterinario. En grados-día lo divido por la temperatura media de las últimas dos semanas.	Copy the withdrawal period from the label or your vet's prescription. Degree-days are divided by the mean temperature of the last two weeks.	Copie o período de carência do rótulo ou da receita do seu veterinário. Em graus-dia, divido pela temperatura média das últimas duas semanas.	Übernimm die Wartezeit vom Etikett oder aus dem Rezept deines Tierarztes. Gradtage teile ich durch die mittlere Temperatur der letzten zwei Wochen.	请按标签或兽医处方填写休药期。度日会除以最近两周的平均温度。	休薬期間はラベルか獣医師の処方から写してください。度日は直近 2 週間の平均水温で割ります。
+Cosecha estimada	Estimated harvest	Colheita estimada	Geschätzte Ernte	预计收获	収穫予測
+Faltan	Remaining	Faltam	Verbleiben	还需	残り
+Alimento por dar	Feed still needed	Ração a fornecer	Noch nötiges Futter	还需饲料	必要な残り飼料
+TGC de referencia de la especie	Reference TGC of the species	TGC de referência da espécie	Referenz-TGC der Art	该品种参考 TGC	種の参考 TGC
+TGC de este lote	TGC of this batch	TGC deste lote	TGC dieser Charge	该批次 TGC	このロットの TGC
+FCA de referencia de la especie	Reference FCR of the species	FCA de referência da espécie	Referenz-FCR der Art	该品种参考饵料系数	種の参考 FCR
+FCA de este lote	FCR of this batch	FCA deste lote	FCR dieser Charge	该批次饵料系数	このロットの FCR
+Temperatura media reciente	Recent mean temperature	Temperatura média recente	Mittlere Temperatur zuletzt	近期平均温度	最近の平均水温
+Si el crecimiento varía un 10 %	If growth varies by 10 %	Se o crescimento variar 10 %	Wenn das Wachstum um 10 % abweicht	若生长浮动 10 %	成長が 10 % 変わった場合
+Pesa una muestra cada semana o dos para que sea más exacta.	Weigh a sample every week or two to make it more accurate.	Pese uma amostra a cada uma ou duas semanas para ficar mais exata.	Wiege alle ein bis zwei Wochen eine Probe, damit es genauer wird.	每一两周称一次样，结果会更准确。	1〜2 週間ごとに標本を量ると、より正確になります。
+Supone el mismo precio del alimento y ningún otro gasto nuevo. Pesa una muestra cada semana o dos para que sea más exacta.	Assumes the same feed price and no other new expenses. Weigh a sample every week or two to make it more accurate.	Supõe o mesmo preço da ração e nenhum outro gasto novo. Pese uma amostra a cada uma ou duas semanas para ficar mais exata.	Nimmt denselben Futterpreis und keine weiteren Ausgaben an. Wiege alle ein bis zwei Wochen eine Probe, damit es genauer wird.	假设饲料价格不变且无其他新支出。每一两周称一次样，结果会更准确。	飼料価格が同じで新しい支出がないと仮定しています。1〜2 週間ごとに標本を量ると、より正確になります。
+Pon el precio del alimento y de la semilla en «Editar» y suma tus otros gastos para ver cuánto te cuesta cada kilo.	Enter the feed and seed prices in “Edit” and add your other expenses to see what each kilo costs you.	Informe o preço da ração e dos alevinos em «Editar» e some seus outros gastos para ver quanto custa cada quilo.	Trage Futter- und Besatzpreis unter „Bearbeiten“ ein und füge weitere Ausgaben hinzu, um die Kosten pro Kilo zu sehen.	在“编辑”中填写饲料和苗种价格并添加其他支出，即可看到每公斤成本。	「編集」で飼料と種苗の価格を入れ、他の支出を加えると 1 kg あたりのコストが分かります。
+Anota lo que apliques y su tiempo de retiro; te aviso si aún no puedes cosechar.	Note what you apply and its withdrawal period; I'll warn you if you can't harvest yet.	Anote o que aplicar e a carência; aviso se ainda não puder colher.	Notiere Behandlungen und Wartezeit; ich warne dich, wenn du noch nicht ernten darfst.	记录所用药品及休药期；若尚不能收获会提醒你。	使ったものと休薬期間を記録すると、まだ収穫できない場合に知らせます。
+El lote ya llegó al peso de cosecha.	The batch has reached harvest weight.	O lote já chegou ao peso de colheita.	Die Charge hat das Erntegewicht erreicht.	该批次已达到收获体重。	このロットは収穫体重に達しました。
+La temperatura está fuera del óptimo: la estimación es menos confiable.	Temperature is outside the optimum: the estimate is less reliable.	A temperatura está fora do ótimo: a estimativa é menos confiável.	Die Temperatur liegt außerhalb des Optimums: Die Schätzung ist weniger verlässlich.	温度不在最适范围：估计的可靠性较低。	水温が最適範囲外のため、予測の信頼性は下がります。
+{0}: en retiro hasta el {1}. No coseches antes.	{0}: in withdrawal until {1}. Do not harvest before then.	{0}: em carência até {1}. Não colha antes.	{0}: Wartezeit bis {1}. Vorher nicht ernten.	{0}：休药期至 {1}，此前请勿收获。	{0}：{1} まで休薬期間です。それまで収穫しないでください。
+Escribe los animales y el peso de la cosecha.	Enter the number of animals and the harvest weight.	Informe os animais e o peso da colheita.	Gib Anzahl und Erntegewicht ein.	请填写收获数量和重量。	収穫した尾数と重量を入力してください。
+Archivo exportado.	File exported.	Arquivo exportado.	Datei exportiert.	文件已导出。	ファイルを書き出しました。
+Listo para cosechar	Ready to harvest	Pronto para colher	Erntereif	可以收获	収穫できます
+Hora	Time	Hora	Uhrzeit	时间	時刻
+Cosechado	Harvested	Colhido	Geerntet	已收获	収穫済み
+Privacidad	Privacy	Privacidade	Datenschutz	隐私	プライバシー
+Aquapp funciona sin internet: no tiene anuncios ni rastreadores, y tus lotes y registros no salen de este dispositivo. Solo salen si tú exportas o compartes un archivo.	Aquapp works offline: it has no ads or trackers, and your batches and records never leave this device. They only leave if you export or share a file.	Aquapp funciona sem internet: não tem anúncios nem rastreadores, e seus lotes e registros não saem deste dispositivo. Só saem se você exportar ou compartilhar um arquivo.	Aquapp funktioniert ohne Internet: keine Werbung, keine Tracker, und deine Chargen und Einträge verlassen dieses Gerät nicht, außer du exportierst oder teilst eine Datei.	Aquapp 无需联网：没有广告和跟踪器，你的批次和记录不会离开本设备，除非你自己导出或分享文件。	Aquapp はオフラインで動作し、広告も追跡もありません。ロットと記録は、自分でファイルを書き出すか共有しない限り、この端末の外に出ません。
+Opacidad del widget	Widget opacity	Opacidade do widget	Deckkraft des Widgets	小组件不透明度	ウィジェットの不透明度
+día {0}	day {0}	dia {0}	Tag {0}	第 {0} 天	{0} 日目
+hoy	today	hoje	heute	今天	今日
+ayer	yesterday	ontem	gestern	昨天	昨日
+hace {0} días	{0} days ago	há {0} dias	vor {0} Tagen	{0} 天前	{0} 日前

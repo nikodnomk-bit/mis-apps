@@ -17,15 +17,46 @@ import org.json.JSONObject;
 /**
  * Widget de pantalla de inicio de Aquapp. Empieza en 4x2 y se estira a 2x3, 2x4 o más.
  * Muestra lo que la app guardó la última vez que se usó: la sección donde quedaste con su dato principal,
- * el lote en marcha y una recomendación basada en los rangos de la app. No se conecta a internet.
+ * los lotes en marcha (con › se pasa al siguiente), su última medición de agua y una recomendación basada en los rangos de la app. No se conecta a internet.
  * Si el perfil tiene contraseña o huella, solo muestra un aviso neutro (salvo que el usuario lo permita en Ajustes).
  */
 public class AquappWidget extends AppWidgetProvider {
 
+    static final String ACCION_SIG = "co.cardumen.app.WIDGET_SIGUIENTE";
     static final String PREFS = "aquapp_widget";
     private static final int[] KV = {R.id.wg_k1v, R.id.wg_k2v, R.id.wg_k3v};
     private static final int[] KL = {R.id.wg_k1l, R.id.wg_k2l, R.id.wg_k3l};
     private static final int[] KC = {R.id.wg_k1, R.id.wg_k2, R.id.wg_k3};
+
+    @Override
+    public void onReceive(Context c, Intent i) {
+        if (ACCION_SIG.equals(i.getAction())) {
+            try {
+                prefs(c).edit().putInt("lote", prefs(c).getInt("lote", 0) + 1).commit();
+                refrescar(c);
+            } catch (Exception ignored) {
+            }
+            return;
+        }
+        super.onReceive(c, i);
+    }
+
+    /** Días entre una fecha yyyy-MM-dd y hoy, o -1 si no se entiende. */
+    private static int diasDesde(String f) {
+        try {
+            java.text.SimpleDateFormat x = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US);
+            x.setTimeZone(java.util.TimeZone.getTimeZone("UTC"));
+            java.util.Calendar h = java.util.Calendar.getInstance();
+            String hoy = String.format(java.util.Locale.US, "%04d-%02d-%02d", h.get(java.util.Calendar.YEAR), h.get(java.util.Calendar.MONTH) + 1, h.get(java.util.Calendar.DAY_OF_MONTH));
+            return (int) Math.round((x.parse(hoy).getTime() - x.parse(f).getTime()) / 86400000.0);
+        } catch (Exception e) {
+            return -1;
+        }
+    }
+
+    private static String hace(JSONObject l, int d) {
+        return d < 0 ? "" : d == 0 ? l.optString("hoy", "hoy") : d == 1 ? l.optString("ayer", "ayer") : l.optString("hace", "hace {0} días").replace("{0}", String.valueOf(d));
+    }
 
     @Override
     public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
@@ -103,6 +134,23 @@ public class AquappWidget extends AppWidgetProvider {
         if (l == null) l = new JSONObject();
         boolean prot = d.optBoolean("prot", false), vacio = d.length() == 0;
         JSONObject ult = d.optJSONObject("ult"), lote = d.optJSONObject("lote"), rec = d.optJSONObject("rec"), btn = d.optJSONObject("btn");
+        // Lote que se está viendo; con la flecha se pasa al siguiente.
+        JSONArray ls = d.optJSONArray("lotes");
+        int nl = ls == null ? 0 : ls.length(), vl = nl == 0 ? 0 : Math.floorMod(prefs(c).getInt("lote", 0), nl);
+        String agua = "", cos = "";
+        try {
+            if (nl > 0) {
+                JSONObject x = ls.getJSONObject(vl);
+                int dc = diasDesde(x.optString("f"));
+                lote = new JSONObject(x.toString()).put("t", x.optString("t") + (dc < 0 ? "" : " · " + l.optString("dia", "día {0}").replace("{0}", String.valueOf(dc))));
+                rec = x.optJSONObject("rec");
+                btn = new JSONObject().put("r", x.optString("btn"));
+                cos = x.optString("cos");
+                JSONObject w = x.optJSONObject("agua");
+                if (w != null) agua = w.optString("t") + " (" + hace(l, diasDesde(w.optString("f"))) + ")";
+            }
+        } catch (org.json.JSONException ignored) {
+        }
 
         for (int id : ids) {
             Bundle op = m.getAppWidgetOptions(id);
@@ -153,6 +201,19 @@ public class AquappWidget extends AppWidgetProvider {
             if (hayLote) {
                 v.setTextViewText(R.id.wg_lote_t, lote.optString("t"));
                 v.setTextColor(R.id.wg_lote_t, suave);
+                v.setViewVisibility(R.id.wg_sig, nl > 1 ? View.VISIBLE : View.GONE);
+                if (nl > 1) {
+                    v.setTextViewText(R.id.wg_sig, (vl + 1) + "/" + nl + "  ›");
+                    v.setTextColor(R.id.wg_sig, acento);
+                    v.setOnClickPendingIntent(R.id.wg_sig, PendingIntent.getBroadcast(c, 7500, new Intent(c, AquappWidget.class).setAction(ACCION_SIG),
+                            PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
+                }
+                v.setViewVisibility(R.id.wg_agua, !agua.isEmpty() && alto >= (horizontal ? 130 : 230) ? View.VISIBLE : View.GONE);
+                v.setTextViewText(R.id.wg_agua, agua);
+                v.setTextColor(R.id.wg_agua, tinta);
+                v.setViewVisibility(R.id.wg_cos, !cos.isEmpty() && alto >= (horizontal ? 175 : 300) ? View.VISIBLE : View.GONE);
+                v.setTextViewText(R.id.wg_cos, cos);
+                v.setTextColor(R.id.wg_cos, suave);
                 JSONArray k = lote.optJSONArray("k");
                 int caben = (horizontal ? ancho / 2 : ancho) >= 170 ? 3 : 2;
                 for (int i = 0; i < 3; i++) {
