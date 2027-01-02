@@ -259,8 +259,8 @@ public class MisFinanzasWidget extends AppWidgetProvider {
                 int lineas = !movs ? 0 : compacto ? 1 : Math.min(3, m3.toString().split("\n").length);
                 filas = 38 + lineas * 16 + (precios ? 16 : 0) + (acum ? 18 : 0) + (bal ? 19 : 0) + (gen ? compacto ? 19 : 37 : 0) + (dinv ? 17 : 0) + (pre ? 20 : 0) + (meta ? 17 : 0);
                 // Si el mes no cabe legible, se esconden primero las filas que menos importan.
-                if (mes && alto > 0) {
-                    float falta = (MIN_SEMANA * semanasDelMes(hoy) - libre(alto, z, filas, sp)) / sp;
+                if (alto > 0) {
+                    float falta = ((mes ? MIN_SEMANA * semanasDelMes(hoy) : semana ? 36 : -14 * sp) - libre(alto, z, filas, sp)) / sp;
                     if (falta > 0 && dinv) { dinv = false; filas -= 17; falta -= 17; }
                     if (falta > 0 && meta) { meta = false; filas -= 17; falta -= 17; }
                     if (falta > 0 && precios) { precios = false; filas -= 16; falta -= 16; }

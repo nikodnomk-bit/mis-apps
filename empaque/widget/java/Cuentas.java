@@ -221,7 +221,7 @@ final class Cuentas {
         }
         k.calcularPresupuesto(mismoMes ? base.optJSONObject("pre") : null);
         JSONArray mt = base.optJSONArray("meta");
-        if (mt != null && mt.length() == 2) k.meta = Idioma.t("Meta") + " " + mt.optString(0) + " · " + mt.optInt(1) + " %";
+        if (mt != null && mt.length() == 2) k.meta = Idioma.t("Meta") + " " + mt.optInt(1) + " %: " + mt.optString(0);
         k.deuda = k.fmt(totalDeuda);
         k.inversiones = k.fmt(totalInv);
         Calendar at = Calendar.getInstance();
