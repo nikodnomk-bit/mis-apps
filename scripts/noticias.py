@@ -6,12 +6,12 @@ y guarda solo los últimos 7 días:
     mundo.json      noticias internacionales y videos (los ven todos)
     pais/XX.json    noticias nacionales de cada país (la app baja solo el suyo)
 
-Uso (lo hace GitHub Actions solo cada 3 horas):
+Uso (lo hace GitHub Actions solo cada hora):
     python scripts/noticias.py CARPETA_ANTERIOR CARPETA_SALIDA
 CARPETA_ANTERIOR tiene los archivos de la vez pasada (puede estar vacía).
 Todo es gratuito: no usa claves ni servicios de pago.
 """
-import html, json, os, re, sys, threading, time, urllib.parse, urllib.request, urllib.error
+import html, json, math, os, re, sys, threading, time, unicodedata, urllib.parse, urllib.request, urllib.error
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -23,8 +23,9 @@ DIAS = 7                    # se guarda solo la última semana
 MAX_POR_FUENTE = 60         # tope por cada canal RSS en cada actualización
 MAX_MUNDO = 1300            # tope de noticias internacionales
 MAX_PAIS = 700              # tope de noticias por país
+DIAS_VERIF = 45             # las comprobaciones de bulos salen menos seguido: se guardan 45 días
 MIN_REELS_CANAL = 3         # se conservan al menos los 3 videos más recientes de cada canal
-UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 Nuntius/3.0"
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 Nuntius/3.1"
 
 AHORA = datetime.now(timezone.utc)
 LIMITE = AHORA - timedelta(days=DIAS)
@@ -274,6 +275,112 @@ def mezclar(nuevas, previas, tope):
     return salida[:tope]
 
 
+# ---------- Coberturas: qué notas de medios distintos hablan de lo mismo ----------
+VACIAS = set("""para como pero este esta estos estas entre sobre desde hasta tras ante bajo segun cuando donde quien quienes cual cuales porque
+aunque mientras tambien solo cada todo toda todos todas otro otra otros otras mas menos muy sera seran fue fueron sido esta estan estar tiene tienen
+habia hacer hace hacen puede pueden debe deben dice dijo dicen nuevo nueva nuevos nuevas primer primera parte anos dias mes hoy ayer manana asi aqui
+noticias noticia ultima ultimas hora vivo minuto video fotos conozca estas estos they their them there this that these those with from have been were
+will would could should about after before into over under than then when what where which while who whom your more most some such only other also just
+says said year years news live update updates watch para pela pelo pelos pelas como mais menos muito entre sobre ainda apos diz dizem quem onde quando
+porque seus suas dele dela eles elas isso essa esse esta este foram sera sendo tem ter pode podem novo nova novos novas anos dias hoje ontem""".split())
+
+
+def palabras(txt):
+    t = unicodedata.normalize("NFD", txt.lower())
+    t = "".join(c for c in t if unicodedata.category(c) != "Mn")
+    return [w[:7] for w in re.findall(r"[a-z0-9]{3,}", t) if w not in VACIAS and (len(w) > 3 or w.isdigit() is False)]
+
+
+def agrupar(notas, horas=48, umbral=0.34):
+    """Agrupa por parecido del titular y el resumen (TF-IDF y coseno) notas del mismo idioma publicadas con
+    menos de 48 horas de diferencia. Devuelve listas de índices con al menos dos medios distintos."""
+    desde = AHORA - timedelta(hours=96)
+    ids = [i for i, n in enumerate(notas) if (fecha(n["d"]) or AHORA) >= desde]
+    tit = {i: set(palabras(notas[i]["t"])) for i in ids}
+    res = {i: set(palabras(notas[i].get("r", "")[:180])) for i in ids}
+    df, total = {}, {}
+    for i in ids:
+        total[notas[i]["lang"]] = total.get(notas[i]["lang"], 0) + 1
+        for w in tit[i] | res[i]:
+            df[notas[i]["lang"], w] = df.get((notas[i]["lang"], w), 0) + 1
+    vec = {}
+    for i in ids:
+        l = notas[i]["lang"]
+        v = {w: (1.0 if w in tit[i] else 0.35) * math.log(1 + total[l] / df[l, w]) for w in tit[i] | res[i]}
+        m = math.sqrt(sum(x * x for x in v.values())) or 1
+        vec[i] = {w: x / m for w, x in v.items()}
+    grupos, indice = [], {}
+    for i in sorted(ids, key=lambda k: notas[k]["d"]):       # de la más vieja a la más nueva
+        l, di, votos = notas[i]["lang"], fecha(notas[i]["d"]), {}
+        for w in tit[i]:
+            if df[l, w] > max(12, total[l] * 0.06):
+                continue
+            for g in indice.get((l, w), ()):
+                votos[g] = votos.get(g, 0) + 1
+        mejor, mp = None, umbral
+        for g in votos:
+            G = grupos[g]
+            if abs((di - G["d"]).total_seconds()) > horas * 3600 or len(tit[i] & G["tit"]) < 2:
+                continue
+            p = sum(x * G["c"].get(w, 0) for w, x in vec[i].items()) / G["m"]
+            if p > mp:
+                mejor, mp = g, p
+        if mejor is None:
+            mejor = len(grupos)
+            grupos.append({"n": [], "c": {}, "m": 1, "d": di, "tit": set()})
+        G = grupos[mejor]
+        G["n"].append(i)
+        G["d"] = di
+        for w, x in vec[i].items():
+            G["c"][w] = G["c"].get(w, 0) + x
+        G["m"] = math.sqrt(sum(x * x for x in G["c"].values())) or 1
+        for w in tit[i] - G["tit"]:
+            G["tit"].add(w)
+            indice.setdefault((l, w), set()).add(mejor)
+    salida = []
+    for G in grupos:
+        if len({notas[i]["f"] for i in G["n"]}) > 1:
+            # Primero la nota más parecida al conjunto (con una pequeña ventaja si trae imagen y resumen): es la que lo representa.
+            cerca = {i: sum(x * G["c"].get(w, 0) for w, x in vec[i].items()) / G["m"] + .05 * ("i" in notas[i]) + .05 * ("r" in notas[i]) for i in G["n"]}
+            salida.append(sorted(G["n"], key=lambda i: -cerca[i]))
+    return salida
+
+
+PESO = {"nacional": 1.5, "mundo": 1.3, "economia": 1, "salud": .8, "ciencia": .6, "ambiente": .6, "tecnologia": .4, "actualidad": .8}
+LIGERO = re.compile(r"\b(cap[ií]tulo|telenovela|reality|estreno|taquilla|netflix|trailer|far[aá]ndula|hor[oó]scopo|famos[oa]s?|celebridad|influencer|"
+                    r"resultados? de|ganadores?|box office|movie|novela|bbb|receta|look|outfit)\b", re.I)
+
+
+def portada(notas, grupos, tope=18):
+    """Lo esencial del día: pesa cuántos medios distintos cuentan el hecho, lo reciente y el tema. Para la app y el widget."""
+    usado, cand = set(), []
+    for g in grupos:
+        medios = {notas[i]["f"] for i in g}
+        cand.append((g[0], len(medios), max(notas[i]["d"] for i in g)))
+        usado.update(g)
+    for i, n in enumerate(notas[:400]):
+        if i not in usado:
+            cand.append((i, 1, n["d"]))
+    puntos = []
+    for i, m, d in cand:
+        n, h = notas[i], (AHORA - (fecha(d) or AHORA)).total_seconds() / 3600
+        if h > 30 or n["tema"] in ("deportes", "becas", "acuicultura", "motor") or LIGERO.search(n["t"]):
+            continue
+        puntos.append((2 * math.log2(m) + PESO.get(n["tema"], .2) - h / 12 + (.5 if n["reg"] == "nacional" else 0), i, m))
+    salida, cuenta, medios, tits = [], {}, {}, []
+    for _, i, m in sorted(puntos, reverse=True):
+        n, w = notas[i], set(palabras(notas[i]["t"]))
+        if cuenta.get((n["tema"], n["lang"]), 0) >= 5 or medios.get(n["f"], 0) >= 3 or any(len(w & x) >= 3 for x in tits):
+            continue
+        cuenta[n["tema"], n["lang"]] = cuenta.get((n["tema"], n["lang"]), 0) + 1
+        medios[n["f"]] = medios.get(n["f"], 0) + 1
+        tits.append(w)
+        salida.append({k: n[k] for k in ("t", "u", "r", "i", "f", "tema", "lang", "reg", "d") if k in n} | {"n": m})
+        if len(salida) >= tope:
+            break
+    return salida
+
+
 def guardar(ruta, datos):
     os.makedirs(os.path.dirname(ruta), exist_ok=True)
     with open(ruta, "w", encoding="utf-8") as fh:
@@ -314,6 +421,7 @@ def main():
             tareas.append((dict(f, idioma=f.get("idioma", p["idioma"])), "nacional", cod))
     with ThreadPoolExecutor(8) as ex:
         resultados = list(ex.map(rss, tareas))
+        comprob = list(ex.map(rss, [(dict(f, tema="verificacion"), "verificacion", f["pa"]) for f in fuentes.get("verificacion", [])]))
         videos = [v for lote in ex.map(yt, fuentes["reels"]) for v in lote]
 
     por_pais = {}
@@ -323,17 +431,32 @@ def main():
 
     actualizado = AHORA.strftime("%Y-%m-%dT%H:%M:%SZ")
     resumen = []
+    noticias = mezclar(inter, mundo_prev.get("noticias", []), MAX_MUNDO)
     for cod, p in fuentes["paises"].items():
         prev = leer_json(os.path.join(previa, "pais", cod + ".json")) if previa else {}
         lista = mezclar(por_pais.get(cod, []), prev.get("noticias", []), MAX_PAIS)
+        juntas = lista + noticias
+        grupos = agrupar(juntas)
         guardar(os.path.join(salida, "pais", cod + ".json"),
-                {"version": 3, "actualizado": actualizado, "pais": cod, "nombre": p["nombre"], "dias": DIAS, "noticias": lista})
+                {"version": 4, "actualizado": actualizado, "pais": cod, "nombre": p["nombre"], "dias": DIAS, "noticias": lista,
+                 "grupos": [[juntas[i]["u"] for i in g[:12]] for g in grupos]})
+        guardar(os.path.join(salida, "portada", cod + ".json"), {"actualizado": actualizado, "noticias": portada(juntas, grupos)})
         temas = {}
         for n in lista:
             temas[n["tema"]] = temas.get(n["tema"], 0) + 1
         resumen.append(f"{cod}: {len(lista)} noticias · " + ", ".join(f"{k} {v}" for k, v in sorted(temas.items(), key=lambda x: -x[1])))
 
-    noticias = mezclar(inter, mundo_prev.get("noticias", []), MAX_MUNDO)
+    grupos = agrupar(noticias)
+    guardar(os.path.join(salida, "portada", "XX.json"), {"actualizado": actualizado, "noticias": portada(noticias, grupos)})
+
+    # Comprobaciones de bulos: se guardan más tiempo porque salen menos seguido.
+    vistos, verif = set(), []
+    for n in sorted([x for _, l in comprob for x in l] + mundo_prev.get("verificacion", []), key=lambda n: n["d"], reverse=True):
+        k = n["u"].split("?")[0].rstrip("/")
+        if k not in vistos and (fecha(n["d"]) or AHORA) >= AHORA - timedelta(days=DIAS_VERIF):
+            vistos.add(k)
+            verif.append(n)
+    verif = verif[:300]
 
     # Reels: última semana, más los 3 videos más recientes de cada canal
     por_id, reels, cuenta = set(), [], {}
@@ -348,13 +471,14 @@ def main():
             reels.append(v)
 
     guardar(os.path.join(salida, "mundo.json"), {
-        "version": 3, "actualizado": actualizado, "dias": DIAS,
+        "version": 4, "actualizado": actualizado, "dias": DIAS, "verificacion": verif,
+        "grupos": [[noticias[i]["u"] for i in g[:12]] for g in grupos],
         "paises": {k: p["nombre"] for k, p in fuentes["paises"].items()},
         "noticias": noticias, "reels": reels, "canales": cache,
     })
     print("\n".join(sorted(estado)))
     print("\n" + "\n".join(resumen))
-    print(f"\nInternacional: {len(noticias)} noticias y {len(reels)} videos ({sum(v['corto'] for v in reels)} cortos).")
+    print(f"\nInternacional: {len(noticias)} noticias y {len(reels)} videos ({sum(v['corto'] for v in reels)} cortos). Comprobaciones: {len(verif)}.")
     if not noticias:
         sys.exit("No se obtuvo ninguna noticia internacional.")
 

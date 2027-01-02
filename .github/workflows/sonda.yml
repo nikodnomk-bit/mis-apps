@@ -2,13 +2,17 @@ name: Sonda de fuentes (temporal)
 on:
   push:
     branches: [noticias-v4]
-    paths: ["scripts/sonda/**", ".github/workflows/sonda.yml"]
+    paths: ["scripts/noticias.py", "noticias/fuentes.json", ".github/workflows/sonda.yml"]
 permissions:
-  contents: read
+  contents: write
 jobs:
   sonda:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/sonda/probar.py
+      - run: |
+          mkdir -p /tmp/anterior; git fetch --depth 1 origin datos-v3 && git --work-tree=/tmp/anterior checkout origin/datos-v3 -- . ; git reset -q; git checkout -q HEAD -- .
+          time python3 scripts/noticias.py /tmp/anterior /tmp/salida > /tmp/informe.txt; cp /tmp/informe.txt /tmp/salida/ || true
+      - run: |
+          cd /tmp/salida && git init -q -b datos-prueba && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm prueba && git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" datos-prueba
